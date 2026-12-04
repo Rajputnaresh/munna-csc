@@ -25,6 +25,7 @@
       --navy-2: #142B47;
       --sbi-blue: #1D4ED8;
       --gold: #C88A2E;
+      --gold-text: #8B5712;
       --gold-bright: #E5A93B;
       --gold-light: #F4C46B;
       --gold-bg: #FDF6E7;
@@ -54,6 +55,9 @@
 
     a { color: inherit; text-decoration: none; }
     svg { flex-shrink: 0; }
+    :focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
+    input::placeholder { color: #526071; opacity: 1; }
+    .inline-error { color: #B91C1C; font-size: 0.8rem; font-weight: 700; margin-top: 8px; display: none; }
 
     /* Header */
     header {
@@ -185,7 +189,7 @@
       gap: 6px;
       font-size: 0.76rem;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--gold-text);
       letter-spacing: 0.04em;
       margin-bottom: 6px;
     }
@@ -617,13 +621,33 @@
     .app-tab.active svg { color: var(--gold); }
     .app-tab.wa-tab { color: var(--wa); }
 
+    .mobile-lang-btn {
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     @media (max-width: 859px) {
-      .nav-inner { height: 62px; padding: 0 14px; gap: 10px; }
+      .nav-inner { height: 62px; padding: 0 14px; gap: 8px; }
       .nav-links { display: none; }
       .mobile-back, .mobile-poster-btn { display: inline-flex; }
-      .brand { flex: 1 1 auto; gap: 10px; }
-      .brand-title { font-size: 1.02rem; }
-      .brand-sub { font-size: 0.64rem; }
+      .brand { flex: 1 1 auto; gap: 8px; }
+      .brand-title { font-size: 1rem; }
+      .brand-sub { font-size: 0.7rem; }
+      .mobile-poster-btn span { display: none; }
+      .mobile-poster-btn { width: 44px; padding: 0; justify-content: center; }
       .qr-standee { position: static; }
       .chip { min-height: 44px; padding: 0 14px; font-size: 0.84rem; }
       #clearRecentBtn { min-height: 44px; padding: 0 12px !important; display: inline-flex; align-items: center; }
@@ -660,14 +684,17 @@
           <div class="brand-sub">SBI Payments • Dynamic UPI Desk</div>
         </div>
       </a>
-      <a class="mobile-poster-btn" href="poster.html">
+      <a class="mobile-poster-btn" href="poster.html" aria-label="Printable A4 Poster">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         <span>Poster</span>
       </a>
+      <button type="button" class="mobile-lang-btn" id="langToggle" aria-label="Switch Language">
+        <span id="langToggleText">हिंदी</span>
+      </button>
       <nav class="nav-links">
-        <a class="nav-pill" href="index.html">Website</a>
-        <a class="nav-pill active" href="pay.html">UPI Pay QR</a>
-        <a class="nav-pill" href="poster.html">A4 Poster</a>
+        <a class="nav-pill" href="index.html" data-i18n="navWeb">Website</a>
+        <a class="nav-pill active" href="pay.html" data-i18n="navPay">UPI Pay QR</a>
+        <a class="nav-pill" href="poster.html" data-i18n="navPoster">A4 Poster</a>
       </nav>
     </div>
   </header>
@@ -677,17 +704,17 @@
     <section class="card">
       <div class="kicker">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span>INSTANT DYNAMIC UPI GENERATOR</span>
+        <span data-i18n="kicker">INSTANT DYNAMIC UPI GENERATOR</span>
       </div>
-      <h1>Create Dynamic Payment QR</h1>
-      <p class="lead">Enter any amount &amp; service below—the QR updates live with the exact amount pre-locked for GPay, PhonePe, Paytm, BHIM &amp; YONO SBI.</p>
+      <h1 data-i18n="h1Title">Create Dynamic Payment QR</h1>
+      <p class="lead" data-i18n="lead">Enter any amount &amp; service below—the QR updates live with the exact amount pre-locked for GPay, PhonePe, Paytm, BHIM &amp; YONO SBI.</p>
 
       <div class="amount-box">
         <span class="rupee-prefix">₹</span>
-        <input type="number" id="amountInput" class="amount-input" placeholder="0 (or leave open)" min="0" step="1" />
+        <input type="number" id="amountInput" class="amount-input" placeholder="0 (or leave open)" data-i18n-placeholder="amtPh" min="0" step="1" />
       </div>
 
-      <div class="chip-label">Quick Amounts</div>
+      <div class="chip-label" data-i18n="quickAmtLbl">Quick Amounts</div>
       <div class="chips" id="amountChips">
         <button type="button" class="chip" data-am="50">₹50</button>
         <button type="button" class="chip" data-am="100">₹100</button>
@@ -695,10 +722,10 @@
         <button type="button" class="chip" data-am="200">₹200</button>
         <button type="button" class="chip" data-am="500">₹500</button>
         <button type="button" class="chip" data-am="1000">₹1,000</button>
-        <button type="button" class="chip" data-am="">Any Amount</button>
+        <button type="button" class="chip" data-am="" data-i18n="anyAmt">Any Amount</button>
       </div>
 
-      <div class="chip-label">Service Presets (Auto-Fills Note)</div>
+      <div class="chip-label" data-i18n="presetsLbl">Service Presets (Auto-Fills Note)</div>
       <div class="chips" id="serviceChips">
         <button type="button" class="chip" data-tn="Aadhaar PVC Card" data-am="50">Aadhaar PVC</button>
         <button type="button" class="chip" data-tn="PAN PVC Card" data-am="50">PAN PVC</button>
@@ -712,23 +739,24 @@
 
       <div class="field-grid">
         <div class="field full">
-          <label for="noteInput">Service / Payment Note (Appears in Customer's UPI App)</label>
+          <label for="noteInput" data-i18n="lblNote">Service / Payment Note (Appears in Customer's UPI App)</label>
           <input type="text" id="noteInput" class="input" maxlength="50" placeholder="e.g. Aadhaar PVC Card, Domicile Ref 4821" />
         </div>
         <div class="field">
-          <label for="custNameInput">Customer Name (Optional)</label>
+          <label for="custNameInput" data-i18n="lblCust">Customer Name (Optional)</label>
           <input type="text" id="custNameInput" class="input" placeholder="e.g. Rajesh Sharma" />
         </div>
         <div class="field">
-          <label for="custPhoneInput">Customer WhatsApp (Optional — sends request directly)</label>
+          <label for="custPhoneInput" data-i18n="lblPhone">Customer WhatsApp (Optional — sends request directly)</label>
           <input type="tel" id="custPhoneInput" class="input" placeholder="10-digit mobile" />
         </div>
       </div>
+      <div class="inline-error" id="payError" role="alert"></div>
 
       <div class="recent-wrap" id="recentWrap" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <div class="chip-label" style="margin: 0;">Recent Counter QR Requests</div>
-          <button type="button" id="clearRecentBtn" style="border: none; background: none; font-size: 0.75rem; color: var(--muted); cursor: pointer; font-weight: 600;">Clear</button>
+          <div class="chip-label" style="margin: 0;" data-i18n="recentLbl">Recent Counter QR Requests</div>
+          <button type="button" id="clearRecentBtn" style="border: none; background: none; font-size: 0.75rem; color: var(--muted); cursor: pointer; font-weight: 600;" data-i18n="btnClear">Clear</button>
         </div>
         <div class="recent-list" id="recentList"></div>
       </div>
@@ -758,7 +786,7 @@
         <div>
           <div class="upi-id-row">
             <span class="upi-id-text">SBIBHIM.INSTANT60130926539525412@sbipay</span>
-            <button type="button" id="copyUpiBtn" style="border: none; background: var(--navy); color: #fff; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">Copy</button>
+            <button type="button" id="copyUpiBtn" style="border: none; background: var(--navy); color: #fff; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer;" data-i18n="btnCopy">Copy</button>
           </div>
         </div>
 
@@ -777,15 +805,15 @@
           </a>
           <button type="button" class="btn btn-navy" id="waRequestBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span>WhatsApp QR</span>
+            <span data-i18n="btnWaQr">WhatsApp QR</span>
           </button>
           <button type="button" class="btn btn-outline" id="downloadPngBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Save QR PNG</span>
+            <span data-i18n="btnSavePng">Save QR PNG</span>
           </button>
           <button type="button" class="btn btn-outline full-btn" id="fullscreenBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-            <span>Open Counter Fullscreen Display</span>
+            <span data-i18n="btnFullscreen">Open Counter Fullscreen Display</span>
           </button>
         </div>
       </div>
@@ -793,15 +821,15 @@
   </main>
 
   <!-- Counter Fullscreen QR Modal -->
-  <div class="fs-overlay" id="fsOverlay">
+  <div class="fs-overlay" id="fsOverlay" role="dialog" aria-modal="true" aria-labelledby="fsTitle" aria-hidden="true">
     <div class="fs-card">
-      <div style="font-size: 0.78rem; font-weight: 800; color: var(--gold); letter-spacing: 0.05em;">SBI PAYMENTS • VERIFIED MERCHANT</div>
-      <div style="font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-top: 2px;">Munna CSC Khour</div>
+      <div style="font-size: 0.78rem; font-weight: 800; color: var(--gold-text); letter-spacing: 0.05em;">SBI PAYMENTS • VERIFIED MERCHANT</div>
+      <div id="fsTitle" style="font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-top: 2px;">Munna CSC Khour</div>
       <div class="dynamic-amount-badge" id="fsAmount" style="margin-top: 10px; font-size: 1.45rem;">Scan &amp; Pay</div>
       <div id="fsNote" style="font-size: 0.9rem; color: var(--muted); font-weight: 600;"></div>
       <canvas id="fsCanvas" width="560" height="560"></canvas>
       <div style="font-size: 0.76rem; font-weight: 700; color: var(--navy); margin-bottom: 16px;">SBIBHIM.INSTANT60130926539525412@sbipay</div>
-      <button type="button" class="btn btn-navy" style="width: 100%;" id="closeFsBtn">Close Display</button>
+      <button type="button" class="btn btn-navy" style="width: 100%;" id="closeFsBtn" data-i18n="btnCloseFs">Close Display</button>
     </div>
   </div>
 
@@ -809,15 +837,15 @@
   <nav class="app-tabbar" aria-label="Mobile App Navigation">
     <a class="app-tab" href="index.html">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1V9.5z"/></svg>
-      <span>Home</span>
+      <span data-i18n="tabHome">Home</span>
     </a>
     <a class="app-tab" href="index.html#directory">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>Services</span>
+      <span data-i18n="tabServices">Services</span>
     </a>
     <a class="app-tab active" href="pay.html" aria-current="page">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-      <span>UPI Pay</span>
+      <span data-i18n="tabPay">UPI Pay</span>
     </a>
     <a class="app-tab wa-tab" href="https://wa.me/919419256218?text=Namaste%20Munna%20CSC%20Khour%2C%20I%20need%20help%20with%20a%20payment." target="_blank" rel="noopener">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -881,6 +909,9 @@
     }
 
     function drawBrandedQr(canvas, text) {
+      if (typeof qrcode !== "function") {
+        throw new Error("QR generator unavailable");
+      }
       const qr = qrcode(0, "H");
       qr.addData(text);
       qr.make();
@@ -932,22 +963,90 @@
       ctx.fillText("M", size / 2, size / 2 + 2);
     }
 
+    const I18N = {
+      en: {
+        navWeb: "Website", navPay: "UPI Pay QR", navPoster: "A4 Poster",
+        kicker: "INSTANT DYNAMIC UPI GENERATOR",
+        h1Title: "Create Dynamic Payment QR",
+        lead: "Enter any amount & service below—the QR updates live with the exact amount pre-locked for GPay, PhonePe, Paytm, BHIM & YONO SBI.",
+        amtPh: "0 (or leave open)", quickAmtLbl: "Quick Amounts", anyAmt: "Any Amount",
+        presetsLbl: "Service Presets (Auto-Fills Note)",
+        lblNote: "Service / Payment Note (Appears in Customer's UPI App)",
+        lblCust: "Customer Name (Optional)",
+        lblPhone: "Customer WhatsApp (Optional — sends request directly)",
+        recentLbl: "Recent Counter QR Requests", btnClear: "Clear",
+        btnCopy: "Copy", btnWaQr: "WhatsApp QR", btnSavePng: "Save QR PNG",
+        btnFullscreen: "Open Counter Fullscreen Display", btnCloseFs: "Close Display",
+        tabHome: "Home", tabServices: "Services", tabPay: "UPI Pay",
+        toggleBtn: "हिंदी",
+        openBadge: "Open Amount • Scan & Pay", fsOpen: "Scan & Pay Any Amount",
+        payOpen: "Open UPI App to Pay"
+      },
+      hi: {
+        navWeb: "वेबसाइट", navPay: "UPI भुगतान QR", navPoster: "A4 पोस्टर",
+        kicker: "तुरंत डायनामिक UPI QR जनरेटर",
+        h1Title: "डायनामिक पेमेंट QR बनाएं",
+        lead: "नीचे राशि और सेवा लिखें — GPay, PhonePe, Paytm, BHIM और YONO SBI के लिए सटीक राशि वाला QR तुरंत तैयार होगा।",
+        amtPh: "0 (या खाली छोड़ें)", quickAmtLbl: "त्वरित राशि", anyAmt: "कोई भी राशि",
+        presetsLbl: "सेवा प्रीसेट (नोट अपने आप भरेगा)",
+        lblNote: "सेवा / भुगतान विवरण (ग्राहक के UPI ऐप में दिखेगा)",
+        lblCust: "ग्राहक का नाम (वैकल्पिक)",
+        lblPhone: "ग्राहक WhatsApp नंबर (वैकल्पिक — सीधा लिंक भेजें)",
+        recentLbl: "हाल के काउंटर QR अनुरोध", btnClear: "साफ करें",
+        btnCopy: "कॉपी", btnWaQr: "WhatsApp QR", btnSavePng: "QR PNG सेव",
+        btnFullscreen: "काउंटर फुलस्क्रीन दिखाएं", btnCloseFs: "बंद करें",
+        tabHome: "होम", tabServices: "सेवाएं", tabPay: "UPI पे",
+        toggleBtn: "English",
+        openBadge: "कोई भी राशि • स्कैन व पे करें", fsOpen: "कोई भी राशि स्कैन करें",
+        payOpen: "UPI ऐप से भुगतान करें"
+      }
+    };
+    let currentLang = new URLSearchParams(window.location.search).get("lang") || localStorage.getItem("munna_csc_lang") || "en";
+    if (!["en", "hi"].includes(currentLang)) currentLang = "en";
+
+    function applyLang() {
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem("munna_csc_lang", currentLang); } catch (_) {}
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-placeholder");
+        if (dict[k]) el.setAttribute("placeholder", dict[k]);
+      });
+      document.getElementById("langToggleText").textContent = dict.toggleBtn;
+      updateQR();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      applyLang();
+      showToast(currentLang === "hi" ? "हिंदी भाषा चालू की गई" : "Switched to English");
+    });
+
     function updateQR() {
       const { uri, amount, tn } = buildUpiUri();
-      drawBrandedQr(qrCanvas, uri);
-      drawBrandedQr(fsCanvas, uri);
+      try {
+        drawBrandedQr(qrCanvas, uri);
+        drawBrandedQr(fsCanvas, uri);
+      } catch (_) {
+        notePreview.textContent = currentLang === "hi" ? "QR लोड नहीं हो सका — कृपया पेज रिफ्रेश करें" : "QR library unavailable — please reload";
+      }
 
       const formatted = amount > 0
         ? `₹${amount.toLocaleString("en-IN", { minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 })}`
         : "";
+      const dict = I18N[currentLang];
 
-      amountBadge.textContent = amount > 0 ? `Pay ${formatted}` : "Open Amount • Scan & Pay";
-      document.getElementById("fsAmount").textContent = amount > 0 ? `Pay ${formatted}` : "Scan & Pay Any Amount";
+      amountBadge.textContent = amount > 0 ? `${currentLang === "hi" ? "भुगतान" : "Pay"} ${formatted}` : dict.openBadge;
+      document.getElementById("fsAmount").textContent = amount > 0 ? `${currentLang === "hi" ? "भुगतान" : "Pay"} ${formatted}` : dict.fsOpen;
       notePreview.textContent = tn;
       document.getElementById("fsNote").textContent = tn;
 
       upiDirectLink.href = uri;
-      payAppLabel.textContent = amount > 0 ? `Pay ${formatted} via UPI App` : "Open UPI App to Pay";
+      payAppLabel.textContent = amount > 0 ? (currentLang === "hi" ? `UPI ऐप से ${formatted} दें` : `Pay ${formatted} via UPI App`) : dict.payOpen;
     }
 
     function saveRecent(amount, tn, cust) {
@@ -969,19 +1068,28 @@
       list.forEach(item => {
         const div = document.createElement("div");
         div.className = "recent-item";
-        div.innerHTML = `
-          <div>
-            <strong style="color: var(--navy);">${item.tn || "Payment"}</strong>
-            ${item.cust ? `<span style="color: var(--muted);"> • ${item.cust}</span>` : ""}
-          </div>
-          <strong style="color: var(--teal);">${item.amount > 0 ? "₹" + item.amount : "Open"}</strong>
-        `;
+        const left = document.createElement("div");
+        const titleEl = document.createElement("strong");
+        titleEl.style.color = "var(--navy)";
+        titleEl.textContent = item.tn || "Payment";
+        left.appendChild(titleEl);
+        if (item.cust) {
+          const custSpan = document.createElement("span");
+          custSpan.style.color = "var(--muted)";
+          custSpan.textContent = ` • ${item.cust}`;
+          left.appendChild(custSpan);
+        }
+        const amtEl = document.createElement("strong");
+        amtEl.style.color = "var(--teal)";
+        amtEl.textContent = item.amount > 0 ? "₹" + item.amount : "Open";
+        div.appendChild(left);
+        div.appendChild(amtEl);
         div.addEventListener("click", () => {
           amountInput.value = item.amount || "";
           noteInput.value = item.tn || "";
           custNameInput.value = item.cust || "";
           updateQR();
-          showToast("Loaded recent QR");
+          showToast(currentLang === "hi" ? "पिछला QR लोड हुआ" : "Loaded recent QR");
         });
         container.appendChild(div);
       });
@@ -1074,13 +1182,36 @@
     });
 
     // Send Payment Request on WhatsApp
+    const payError = document.getElementById("payError");
+    function clearPayError() {
+      payError.style.display = "none";
+      payError.textContent = "";
+      custPhoneInput.removeAttribute("aria-invalid");
+    }
+    custPhoneInput.addEventListener("input", clearPayError);
+
     document.getElementById("waRequestBtn").addEventListener("click", () => {
+      clearPayError();
+      const rawPhone = custPhoneInput.value.replace(/\D/g, "");
+      let targetPhone = "";
+      if (rawPhone) {
+        if (rawPhone.length === 10) targetPhone = "91" + rawPhone;
+        else if (rawPhone.length === 12 && rawPhone.startsWith("91")) targetPhone = rawPhone;
+        else {
+          payError.textContent = currentLang === "hi"
+            ? "कृपया सही 10 अंकों का मोबाइल नंबर डालें या खाली छोड़ें।"
+            : "Please enter a valid 10-digit WhatsApp number or leave it blank.";
+          payError.style.display = "block";
+          custPhoneInput.setAttribute("aria-invalid", "true");
+          custPhoneInput.focus();
+          return;
+        }
+      }
+
       const { uri, amount, tn } = buildUpiUri();
       saveRecent(amount, noteInput.value.trim(), custNameInput.value.trim());
 
       const cust = custNameInput.value.trim();
-      const rawPhone = custPhoneInput.value.replace(/\D/g, "");
-      const targetPhone = rawPhone.length === 10 ? "91" + rawPhone : rawPhone;
       const amtStr = amount > 0 ? `Rs. ${amount.toLocaleString("en-IN")}` : "your due amount";
 
       const msg = [
@@ -1100,20 +1231,60 @@
       window.open(waUrl, "_blank", "noopener");
     });
 
-    // Copy UPI ID
-    document.getElementById("copyUpiBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(VPA);
-      showToast("SBI UPI ID copied!");
+    // Copy UPI ID with Fallback
+    document.getElementById("copyUpiBtn").addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(VPA);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = VPA;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showToast(currentLang === "hi" ? "SBI UPI ID कॉपी हुई!" : "SBI UPI ID copied!");
+      } catch (_) {
+        showToast(currentLang === "hi" ? "कॉपी नहीं हो सका" : "Copy blocked — please select and copy");
+      }
     });
 
-    // Fullscreen Display
-    document.getElementById("fullscreenBtn").addEventListener("click", () => {
+    // Fullscreen Display with Focus Trap, Esc & inert
+    const fsOverlay = document.getElementById("fsOverlay");
+    let lastFsTrigger = null;
+    function setFsInert(isInert) {
+      document.querySelectorAll("body > header, body > main, body > nav.app-tabbar").forEach(el => {
+        el.inert = isInert;
+      });
+      document.body.style.overflow = isInert ? "hidden" : "";
+    }
+    function closeFullscreen() {
+      if (!fsOverlay.classList.contains("open")) return;
+      fsOverlay.classList.remove("open");
+      fsOverlay.setAttribute("aria-hidden", "true");
+      setFsInert(false);
+      lastFsTrigger?.focus?.();
+      lastFsTrigger = null;
+    }
+    document.getElementById("fullscreenBtn").addEventListener("click", (e) => {
+      lastFsTrigger = e.currentTarget;
       const { amount } = buildUpiUri();
       saveRecent(amount, noteInput.value.trim(), custNameInput.value.trim());
-      document.getElementById("fsOverlay").classList.add("open");
+      setFsInert(true);
+      fsOverlay.classList.add("open");
+      fsOverlay.setAttribute("aria-hidden", "false");
+      document.getElementById("closeFsBtn").focus();
     });
-    document.getElementById("closeFsBtn").addEventListener("click", () => {
-      document.getElementById("fsOverlay").classList.remove("open");
+    document.getElementById("closeFsBtn").addEventListener("click", closeFullscreen);
+    fsOverlay.addEventListener("click", (e) => {
+      if (e.target === fsOverlay) closeFullscreen();
+    });
+    fsOverlay.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeFullscreen(); return; }
+      if (e.key === "Tab") { e.preventDefault(); document.getElementById("closeFsBtn").focus(); }
     });
 
     // Chips listeners
@@ -1141,9 +1312,12 @@
       renderRecent();
     });
 
-    [amountInput, noteInput, custNameInput].forEach(el => el.addEventListener("input", updateQR));
+    [amountInput, noteInput, custNameInput].forEach(el => el.addEventListener("input", () => {
+      if (Number(amountInput.value) < 0) amountInput.value = "0";
+      updateQR();
+    }));
 
-    // Read URL Query Params (e.g. from Counter CRM or Website Drawer)
+    // Read URL Query Params (e.g. from Website Drawer)
     const qp = new URLSearchParams(window.location.search);
     if (qp.get("am")) amountInput.value = qp.get("am");
     if (qp.get("tn")) noteInput.value = qp.get("tn");
@@ -1151,7 +1325,7 @@
     if (qp.get("phone")) custPhoneInput.value = qp.get("phone");
 
     renderRecent();
-    updateQR();
+    applyLang();
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

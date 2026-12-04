@@ -23,6 +23,7 @@
       --navy: #0B192C;
       --navy-2: #142B47;
       --gold: #C88A2E;
+      --gold-text: #8B5712;
       --gold-bright: #E5A93B;
       --gold-light: #F4C46B;
       --gold-bg: #FDF6E7;
@@ -53,7 +54,7 @@
       line-height: 1.56;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      padding-bottom: 84px;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     }
 
     @media (min-width: 860px) {
@@ -587,7 +588,7 @@
       gap: 6px;
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--gold-text);
       margin-bottom: 6px;
       letter-spacing: 0.04em;
     }
@@ -696,7 +697,7 @@
       justify-content: space-between;
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--gold-text);
       padding-top: 12px;
       border-top: 1px solid #F1EDE4;
     }
@@ -1328,7 +1329,7 @@
       gap: 5px;
       transition: color 160ms ease;
     }
-    .footer-tools a:hover { color: var(--gold); }
+    .footer-tools a:hover { color: var(--gold-text); }
 
     /* Interactive Document Readiness Slide-Over Drawer */
     .drawer-backdrop {
@@ -1556,21 +1557,19 @@
     .app-tab.active svg { color: var(--gold); }
     .app-tab.wa-tab { color: var(--wa); }
 
+    .btn-nav-sm { height: 38px; padding: 0 13px; }
+    .btn-xs { height: 30px; padding: 0 10px; font-size: 0.76rem; }
+
     /* Mobile & Tablet Ergonomics, Header Fit & >=44px Touch Targets */
     @media (max-width: 859px) {
-      .btn, .filter-pill { min-height: 44px; }
+      .btn, .filter-pill, .btn-nav-sm, .btn-xs { min-height: 44px; height: auto; }
       #langToggle, #pwaInstallBtn, .nav-actions .btn-wa { min-height: 44px; height: 44px; }
-      #copyPhoneBtn, #shareShopBtn {
-        min-height: 44px !important;
-        height: auto !important;
-        min-width: 44px;
-        padding: 0 14px !important;
-        font-size: 0.82rem !important;
-      }
+      #copyPhoneBtn, #shareShopBtn { min-width: 44px; padding: 0 14px; font-size: 0.82rem; }
       .footer-tools { gap: 8px 16px; }
       .footer-tools a { min-height: 44px; padding: 6px 4px; }
       .kbd-hint { display: none; }
       .search-input { padding-right: 16px; }
+      .toast { bottom: 84px; }
     }
 
     @media (max-width: 639px) {
@@ -1583,8 +1582,8 @@
       .brand-name { font-size: 1.04rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .brand-sub { display: none; }
       .nav-actions { flex-shrink: 0; gap: 6px; }
-      .nav-actions .btn-wa { width: 44px; padding: 0 !important; justify-content: center; }
-      .nav-actions .btn-wa span { display: none; }
+      .nav-actions .btn-wa, #pwaInstallBtn { width: 44px; padding: 0; justify-content: center; }
+      .nav-actions .btn-wa span, #pwaInstallBtn span { display: none; }
       .hero { padding: 26px 0 36px; }
       .hero-float-card {
         position: static;
@@ -1598,6 +1597,10 @@
       .svc-item { padding: 15px 14px; }
       .visit-card { padding: 20px 16px; }
       .lic-section { padding: 24px 16px; }
+    }
+    @media (max-width: 479px) {
+      .hero-metrics { gap: 10px; }
+      .metric-box { flex-direction: column; gap: 6px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1647,15 +1650,15 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="btn btn-outline" style="height: 38px; padding: 0 12px; display: none;" id="pwaInstallBtn" type="button" title="Install Munna CSC App">
+        <button class="btn btn-outline btn-nav-sm" style="display: none;" id="pwaInstallBtn" type="button" title="Install Munna CSC App" aria-label="Install Munna CSC App">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Install</span>
+          <span data-i18n="installApp">Install</span>
         </button>
-        <button class="btn btn-outline" style="height: 38px; padding: 0 13px;" id="langToggle" type="button">
+        <button class="btn btn-outline btn-nav-sm" id="langToggle" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span id="langToggleText">हिंदी</span>
         </button>
-        <a class="btn btn-wa btn-sheen" style="height: 38px; padding: 0 14px;" href="https://wa.me/919419256218?text=Namaste%20Munna%20CSC%20Khour%2C%20I%20need%20help%20with%20a%20service." target="_blank" rel="noopener">
+        <a class="btn btn-wa btn-sheen btn-nav-sm" href="https://wa.me/919419256218?text=Namaste%20Munna%20CSC%20Khour%2C%20I%20need%20help%20with%20a%20service." target="_blank" rel="noopener" aria-label="Message on WhatsApp">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           <span>WhatsApp</span>
         </a>
@@ -1910,27 +1913,27 @@
           </div>
 
           <div class="filter-row" id="categoryTabs" role="tablist">
-            <button class="filter-pill active" data-cat="all" type="button">
+            <button class="filter-pill active" data-cat="all" type="button" role="tab" aria-selected="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
               <span data-i18n="catAll">All Services</span>
             </button>
-            <button class="filter-pill" data-cat="govt" type="button">
+            <button class="filter-pill" data-cat="govt" type="button" role="tab" aria-selected="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               <span data-i18n="catGovt">Government &amp; Identity</span>
             </button>
-            <button class="filter-pill" data-cat="apps" type="button">
+            <button class="filter-pill" data-cat="apps" type="button" role="tab" aria-selected="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               <span data-i18n="catApps">Online Apps &amp; Payments</span>
             </button>
-            <button class="filter-pill" data-cat="finance" type="button">
+            <button class="filter-pill" data-cat="finance" type="button" role="tab" aria-selected="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 0 0-9.95 9h19.9A10 10 0 0 0 12 2Z"/><path d="M12 11v8a2 2 0 0 1-4 0"/></svg>
               <span data-i18n="catFin">Financial, LIC &amp; Tax</span>
             </button>
-            <button class="filter-pill" data-cat="travel" type="button">
+            <button class="filter-pill" data-cat="travel" type="button" role="tab" aria-selected="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
               <span data-i18n="catTravel">Travel &amp; Hotels</span>
             </button>
-            <button class="filter-pill" data-cat="docs" type="button">
+            <button class="filter-pill" data-cat="docs" type="button" role="tab" aria-selected="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
               <span data-i18n="catDocs">Printing &amp; Document Work</span>
             </button>
@@ -2137,13 +2140,13 @@
               <div class="visit-lbl" data-i18n="vPhoneLbl">Phone &amp; WhatsApp</div>
               <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap;">
                 <span class="visit-val" style="margin-top: 0;">+91 9419256218</span>
-                <button type="button" id="copyPhoneBtn" class="btn btn-outline" style="height: 30px; padding: 0 10px; font-size: 0.76rem;">
+                <button type="button" id="copyPhoneBtn" class="btn btn-outline btn-xs">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span>Copy</span>
+                  <span data-i18n="btnCopy">Copy</span>
                 </button>
-                <button type="button" id="shareShopBtn" class="btn btn-outline" style="height: 30px; padding: 0 10px; font-size: 0.76rem;">
+                <button type="button" id="shareShopBtn" class="btn btn-outline btn-xs">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                  <span>Share</span>
+                  <span data-i18n="btnShare">Share</span>
                 </button>
               </div>
             </div>
@@ -2163,28 +2166,28 @@
 
         <div class="reveal" style="transition-delay: 100ms;">
           <div class="faq-item open">
-            <button type="button" class="faq-btn">
+            <button type="button" class="faq-btn" aria-expanded="true">
               <span data-i18n="fq1">Is biometric Aadhaar update available at Munna CSC Khour?</span>
               <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="faq-body-wrap"><div class="faq-body-inner"><div class="faq-body" data-i18n="fa1">Yes. We operate a Government-Authorized Aadhaar Center offering new Aadhaar enrollment, biometric &amp; demographic updates, and address/mobile linking (Mon–Sat, 10 AM – 8 PM).</div></div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn">
+            <button type="button" class="faq-btn" aria-expanded="false">
               <span data-i18n="fq2">Can I send PDFs or photos on WhatsApp before coming?</span>
               <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="faq-body-wrap"><div class="faq-body-inner"><div class="faq-body" data-i18n="fa2">Yes! Send your files to 9419256218 on WhatsApp before visiting for printouts, PVC cards, portal photo/signature resizing, or exam forms so your work is ready faster.</div></div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn">
+            <button type="button" class="faq-btn" aria-expanded="false">
               <span data-i18n="fq3">Do you handle urgent IRCTC train &amp; domestic/international flights?</span>
               <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="faq-body-wrap"><div class="faq-body-inner"><div class="faq-body" data-i18n="fa3">Yes, we book domestic &amp; international flights, IRCTC train tickets, intercity buses, and hotels with instant digital tickets sent to your WhatsApp.</div></div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-btn">
+            <button type="button" class="faq-btn" aria-expanded="false">
               <span data-i18n="fq4">Can I pay LIC premiums and renew vehicle insurance here?</span>
               <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
@@ -2203,9 +2206,9 @@
         <span data-i18n="footerCopy">© Munna CSC Khour • Authorized Aadhaar Center, CSC Digital Seva &amp; LIC Agent</span>
       </div>
       <div class="footer-tools">
-        <a href="pay.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dynamic UPI QR</a>
-        <a href="poster.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Printable A4 Poster</a>
-        <a href="https://share.google/CBUksULEj8CdGu1ei" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Google Business Profile</a>
+        <a href="pay.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span data-i18n="footQr">Dynamic UPI QR</span></a>
+        <a href="poster.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span data-i18n="footPoster">Printable A4 Poster</span></a>
+        <a href="https://share.google/CBUksULEj8CdGu1ei" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="footMaps">Google Business Profile</span></a>
       </div>
     </div>
   </footer>
@@ -2343,6 +2346,12 @@
         tabHome: "Home",
         tabServices: "Services",
         tabPay: "UPI Pay",
+        installApp: "Install",
+        btnCopy: "Copy",
+        btnShare: "Share",
+        footQr: "Dynamic UPI QR",
+        footPoster: "Printable A4 Poster",
+        footMaps: "Google Business Profile",
         drawerPayCta: "Pay Advance / Fee via UPI QR",
         authHeroTag: "UIDAI & LIC Authorized",
         heroTitle: "Khour’s Trusted Aadhaar, CSC & LIC Desk.",
@@ -2550,6 +2559,12 @@
         tabHome: "होम",
         tabServices: "सेवाएं",
         tabPay: "UPI पे",
+        installApp: "इंस्टॉल",
+        btnCopy: "कॉपी",
+        btnShare: "शेयर",
+        footQr: "डायनामिक UPI QR",
+        footPoster: "प्रिंटेबल A4 पोस्टर",
+        footMaps: "गूगल बिज़नेस प्रोफ़ाइल",
         toggleBtn: "English",
         docsSuffix: "दस्तावेज",
         checkBtn: "दस्तावेज जांचें",
@@ -2560,11 +2575,14 @@
       }
     };
 
-    let currentLang = "en";
+    let currentLang = new URLSearchParams(window.location.search).get("lang") || localStorage.getItem("munna_csc_lang") || "en";
+    if (!["en", "hi"].includes(currentLang)) currentLang = "en";
     let currentCat = "all";
     let searchQuery = "";
     let showAllMobile = false;
+    let wasCompactMobile = window.innerWidth < 640;
     let activeService = null;
+    let lastDrawerTrigger = null;
     let selectedQuoteType = "New LIC Policy";
     let toastTimer = null;
 
@@ -2757,7 +2775,15 @@
       document.getElementById("drawerPayBtn").href = `pay.html?tn=${encodeURIComponent(activeService.en.title.slice(0, 48))}`;
     }
 
+    function setBackgroundInert(isInert) {
+      document.querySelectorAll("body > header, body > section, body > footer, body > nav.app-tabbar").forEach(el => {
+        el.inert = isInert;
+      });
+      document.body.style.overflow = isInert ? "hidden" : "";
+    }
+
     function openDrawer(service) {
+      lastDrawerTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       activeService = service;
       const item = service[currentLang];
       drawerBadge.textContent = item.badge;
@@ -2779,31 +2805,56 @@
       });
 
       updateDrawerProgress();
+      setBackgroundInert(true);
       drawerBackdrop.classList.add("open");
       drawerBackdrop.setAttribute("aria-hidden", "false");
+      document.getElementById("drawerClose").focus();
     }
 
     function closeDrawer() {
+      if (!drawerBackdrop.classList.contains("open")) return;
       drawerBackdrop.classList.remove("open");
       drawerBackdrop.setAttribute("aria-hidden", "true");
+      setBackgroundInert(false);
+      lastDrawerTrigger?.focus?.();
+      lastDrawerTrigger = null;
     }
 
     document.getElementById("drawerClose").addEventListener("click", closeDrawer);
     drawerBackdrop.addEventListener("click", (e) => {
       if (e.target === drawerBackdrop) closeDrawer();
     });
+    drawerBackdrop.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab" || !drawerBackdrop.classList.contains("open")) return;
+      const focusables = [...drawerBackdrop.querySelectorAll("button, a[href], input:not([disabled]), [tabindex]:not([tabindex='-1'])")].filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
 
     window.jumpToCategory = (cat) => {
       currentCat = cat;
       document.querySelectorAll(".filter-pill").forEach(p => {
-        p.classList.toggle("active", p.dataset.cat === cat);
+        const active = p.dataset.cat === cat;
+        p.classList.toggle("active", active);
+        p.setAttribute("aria-selected", String(active));
       });
+      showAllMobile = false;
       renderServices();
       document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
     };
 
     function applyLang() {
       const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem("munna_csc_lang", currentLang); } catch (_) {}
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
@@ -2832,7 +2883,11 @@
     });
 
     window.addEventListener("resize", () => {
-      renderServices();
+      const nowCompact = window.innerWidth < 640;
+      if (nowCompact !== wasCompactMobile) {
+        wasCompactMobile = nowCompact;
+        renderServices();
+      }
     });
 
     searchInput.addEventListener("input", (e) => {
@@ -2844,8 +2899,12 @@
     document.getElementById("categoryTabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-pill");
       if (!btn) return;
-      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".filter-pill").forEach(p => {
+        p.classList.remove("active");
+        p.setAttribute("aria-selected", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
       currentCat = btn.dataset.cat;
       showAllMobile = false;
       renderServices();
@@ -2870,14 +2929,35 @@
     // Fluid Grid-Rows FAQ Accordion
     document.querySelectorAll(".faq-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        btn.closest(".faq-item").classList.toggle("open");
+        const item = btn.closest(".faq-item");
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
       });
     });
 
+    async function copyTextSafe(text, okMsg) {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showToast(okMsg);
+      } catch (_) {
+        showToast(currentLang === "hi" ? "कॉपी नहीं हो सका — कृपया चुनकर कॉपी करें" : "Copy blocked — please select and copy");
+      }
+    }
+
     // Copy Phone & Share Shop with Toast
     document.getElementById("copyPhoneBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText("9419256218");
-      showToast("Phone number 9419256218 copied!");
+      copyTextSafe("9419256218", currentLang === "hi" ? "फोन नंबर 9419256218 कॉपी हुआ!" : "Phone number 9419256218 copied!");
     });
 
     document.getElementById("shareShopBtn").addEventListener("click", async () => {
@@ -2889,8 +2969,7 @@
       if (navigator.share) {
         try { await navigator.share(shareData); } catch (_) {}
       } else {
-        navigator.clipboard?.writeText("Munna CSC Khour — Call/WhatsApp: 9419256218 | Maps: https://share.google/CBUksULEj8CdGu1ei");
-        showToast("Shop link & number copied!");
+        copyTextSafe("Munna CSC Khour — Call/WhatsApp: 9419256218 | Maps: https://share.google/CBUksULEj8CdGu1ei", currentLang === "hi" ? "दुकान का लिंक और नंबर कॉपी हुआ!" : "Shop link & number copied!");
       }
     });
 
