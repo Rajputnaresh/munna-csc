@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Munna CSC Khour — Counter Desk &amp; LIC Renewal CRM</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B192C'/%3E%3Cpath d='M32 8L52 16V31C52 43.5 43.3 53.8 32 57C20.7 53.8 12 43.5 12 31V16L32 8Z' fill='%2313294B' stroke='%23E5A93B' stroke-width='3'/%3E%3Cpath d='M21 41V23L32 33L43 23V41' fill='none' stroke='%23FFFFFF' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --bg-warm: #F2EDE3;
+      --surface: #FFFFFF;
+      --navy: #0B192C;
+      --navy-soft: #162D4A;
+      --gold: #E5A93B;
+      --gold-hover: #D49626;
+      --gold-ink: #0B192C;   /* #0B192C on #E5A93B = 8.46:1 */
+      --teal: #0F766E;       /* 5.47:1 vs #FFFFFF */
+      --teal-hover: #115E59;
+      --wa: #15803D;         /* 5.02:1 vs #FFFFFF — reserved strictly for WhatsApp */
+      --wa-hover: #166534;
+      --danger: #B91C1C;     /* 6.47:1 vs #FFFFFF */
+      --danger-bg: #FEE2E2;
+      --danger-ink: #991B1B; /* 6.80:1 vs #FEE2E2 */
+      --ink: #0F172A;
+      --muted: #475569;      /* 7.58:1 vs #FFFFFF */
+      --border: #D6CFC2;
+      --control-border: #78716C; /* 4.80:1 vs #FFFFFF, 4.56:1 vs #FAF9F6 (passes WCAG 1.4.11) */
+      --radius: 12px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: #FDE68A; color: var(--navy); }
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+    @media (min-width: 960px) { body { padding-bottom: 48px; } }
+    body.modal-open { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    svg { flex-shrink: 0; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--navy);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      z-index: 120;
+    }
+    .skip-link:focus { left: 12px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header (Static on Mobile; Sticky on Desktop >=960px) */
+    header {
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 2px solid var(--gold);
+      position: static;
+      z-index: 30;
+    }
+    @media (min-width: 960px) { header { position: sticky; top: 0; } }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-title {
+      font-family: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .brand-tag { font-size: 0.72rem; color: #CBD5E1; font-weight: 500; }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .nav-pill {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .nav-pill:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .nav-pill[aria-current="page"] {
+      background: var(--gold);
+      color: var(--gold-ink);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    .nav-pill:focus-visible { outline-color: var(--gold); }
+    #helpBtn { min-width: 40px; }
+    @media (max-width: 959px) {
+      .nav-pill { min-height: 44px; }
+      #helpBtn { min-width: 44px; }
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 18px 0;
+    }
+
+    /* Demo Notice Banner */
+    .demo-banner {
+      background: #FEF3C7;
+      border: 1px solid #D97706;
+      color: #78350F;
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Compact Operate Bar */
+    .operate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-bottom: 14px;
+    }
+
+    .operate-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .operate-head h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .drawer-tally {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .tally-sep { color: var(--border); }
+    .tally-cash { color: var(--navy); }
+    .tally-upi { color: var(--teal); }
+
+    .storage-cue {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .head-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    /* Data Menu Popover (Anchors left on small screens so zero viewport clipping!) */
+    .data-menu-wrap { position: relative; }
+    .data-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: min(240px, calc(100vw - 36px));
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(11, 25, 44, 0.16);
+      display: none;
+      z-index: 45;
+    }
+    @media (max-width: 959px) {
+      .data-dropdown { left: 0; right: auto; }
+    }
+    .data-dropdown.open { display: grid; gap: 4px; }
+    .data-item {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .data-item:hover, .data-item:focus-visible { background: var(--bg-warm); }
+    .data-divider { height: 1px; background: var(--border); margin: 2px 4px; }
+
+    /* Buttons */
+    .btn {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 100ms var(--ease-out), background 150ms ease, border-color 150ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-soft); }
+
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-hover); }
+
+    .btn-gold { background: var(--gold); color: var(--gold-ink); }
+    .btn-gold:hover { background: var(--gold-hover); }
+
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-hover); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--control-border);
+    }
+    .btn-outline:hover { background: var(--bg-warm); }
+
+    .btn-danger-ghost {
+      background: var(--surface);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .btn-danger-ghost:hover { background: var(--danger-bg); }
+
+    .btn-sm { min-height: 36px; padding: 0 11px; font-size: 0.78rem; border-radius: 8px; }
+
+    .icon-close-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 10px;
+      flex: 0 0 44px;
+    }
+
+    /* Clickable Operational KPI Filter Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
+
+    .kpi-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .kpi-btn:hover { border-color: var(--navy); }
+    .kpi-btn[aria-pressed="true"] {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(11, 25, 44, 0.14);
+      background: #FFFDF8;
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .kpi-val {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .kpi-hint { font-size: 0.72rem; font-weight: 600; color: var(--teal); margin-top: 2px; }
+
+    /* Mode Tabs */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      background: #E8E2D5;
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
+      width: 100%;
+    }
+    @media (min-width: 560px) { .mode-tabs { width: auto; } }
+
+    .mode-tab {
+      flex: 1 1 auto;
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .mode-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(11, 25, 44, 0.08);
+    }
+
+    .tab-count {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg-warm);
+      color: var(--navy);
+    }
+
+    .shortcut-hints {
+      display: none;
+      font-size: 0.76rem;
+      color: var(--muted);
+      gap: 10px;
+      align-items: center;
+    }
+    @media (min-width: 960px) { .shortcut-hints { display: flex; } }
+    kbd {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 22px rgba(11, 25, 44, 0.04);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .input, .select {
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1.5px solid var(--control-border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .input::placeholder { color: #526071; }
+    .input[aria-invalid="true"], .select[aria-invalid="true"] {
+      border-color: var(--danger);
+      background: #FFFBFB;
+    }
+    .search-flex { flex: 1 1 220px; }
+
+    .quick-chip {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--control-border);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quick-chip[aria-pressed="true"] {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    @media (max-width: 959px) { .quick-chip { min-height: 44px; } }
+
+    /* Desktop Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      text-align: left;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 10px;
+      border-bottom: 1.5px solid var(--border);
+      background: #FAF8F3;
+    }
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #EFEAE0;
+      vertical-align: middle;
+    }
+    tbody tr:hover { background: #FDFBF7; }
+    tr:last-child td { border-bottom: none; }
+
+    .num { font-variant-numeric: tabular-nums; }
+    .cust-name { font-weight: 700; color: var(--navy); overflow-wrap: anywhere; }
+    .cust-meta { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .note-line { font-size: 0.76rem; color: #7C2D12; background: #FFEDD5; padding: 2px 7px; border-radius: 6px; display: inline-block; margin-top: 3px; font-weight: 600; max-width: 100%; overflow-wrap: anywhere; }
+    .reminded-tag { font-size: 0.72rem; color: var(--teal); font-weight: 700; margin-top: 2px; }
+
+    /* Inline Status Select */
+    .status-select {
+      min-height: 36px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+    .st-Applied { background: #DBEAFE; color: #1E3A8A; border-color: #93C5FD; }
+    .st-InProcess { background: #FEF3C7; color: #78350F; border-color: #FCD34D; }
+    .st-Ready { background: #DCFCE7; color: #14532D; border-color: #86EFAC; }
+    .st-Delivered { background: #E2E8F0; color: #334155; border-color: #CBD5E1; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-overdue { background: var(--danger-bg); color: var(--danger-ink); }
+    .b-soon { background: #FEF3C7; color: #78350F; }
+    .b-ok { background: #DCFCE7; color: #14532D; }
+
+    .due-text { color: var(--danger); font-weight: 700; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+    .paid-text { color: var(--teal); font-weight: 700; font-size: 0.78rem; }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Stacked Cards on Mobile & Tablet (<960px) */
+    @media (max-width: 959px) {
+      .panel { padding: 12px; }
+      table, thead, tbody, th, td, tr { display: block; width: 100%; }
+      thead { display: none; }
+      tbody {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      @media (min-width: 640px) {
+        tbody { grid-template-columns: 1fr 1fr; }
+      }
+      tr {
+        min-width: 0;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      td { padding: 5px 0; border-bottom: none; min-width: 0; }
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 2px;
+      }
+      td.td-actions::before { display: none; }
+      .row-actions {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .row-actions .btn-sm { min-height: 44px; flex: 1 1 auto; }
+      .status-select { min-height: 44px; width: 100%; }
+      .desktop-only-add { display: none; }
+    }
+
+    /* Mobile Thumb-Zone Bottom Bar (<960px) */
+    .mobile-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--border);
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      z-index: 40;
+    }
+    @media (min-width: 960px) { .mobile-bottom-bar { display: none; } }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Modal Dialogs */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 44, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .modal-box h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .modal-section-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #EFEAE0;
+      margin-top: 4px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 540px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .full { grid-column: 1 / -1; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .field .input, .field .select { width: 100%; }
+
+    .match-hint, .pay-history-box {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: none;
+    }
+
+    .fee-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .fee-chip {
+      min-height: 32px;
+      padding: 2px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--control-border);
+      background: var(--bg);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fee-chip:hover { background: var(--bg-warm); }
+
+    /* Collect Mode Radio Segmented Pills */
+    .mode-radio-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mode-radio-label {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 10px;
+      border: 1.5px solid var(--control-border);
+      background: var(--bg);
+      color: var(--navy);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 10px;
+    }
+    .mode-radio-label:has(input:checked) {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .mode-radio-label input { accent-color: var(--gold); width: 16px; height: 16px; }
+
+    .field-error {
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast (Below Modal z-index: 60 so it never covers open modal actions) */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 14px 36px rgba(11, 25, 44, 0.34);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 55;
+      max-width: calc(100vw - 24px);
+      transition: opacity 200ms ease, transform 220ms var(--ease-out);
+    }
+    @media (min-width: 960px) { .toast { bottom: 22px; } }
+    .toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+
+    .toast-action {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--gold);
+      color: var(--gold-ink);
+      border: none;
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 959px) {
+      .btn, .btn-sm, .fee-chip, .toast-action, .input, .select { min-height: 44px; }
+    }
+
+    .print-header { display: none; }
+
+    /* Clean Print Stylesheet */
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, .skip-link, .demo-banner, .head-tools, .storage-cue, .kpi-grid, .mode-bar, .toolbar, .row-actions, .mobile-bottom-bar, .toast, .modal-bg, .empty button {
+        display: none !important;
+      }
+      body.tab-renewals #todayTally { display: none !important; }
+      .print-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 2px solid #0B192C;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .panel { border: none; box-shadow: none; padding: 0; }
+      .table-wrap { overflow: visible; }
+      table { display: table !important; width: 100% !important; font-size: 11px !important; }
+      thead { display: table-header-group !important; }
+      tbody { display: table-row-group !important; }
+      tr { display: table-row !important; break-inside: avoid; border: none !important; padding: 0 !important; }
+      th, td { display: table-cell !important; border-bottom: 1px solid #CBD5E1 !important; padding: 6px !important; }
+      td::before { display: none !important; }
+      th:last-child, td:last-child { display: none !important; }
+      .status-select { min-height: auto !important; width: auto !important; border: none; background: transparent !important; padding: 0; appearance: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" id="skipLink" href="#mainContent" data-i18n="skipLink">Skip to counter queue</a>
+
+  <header id="siteHeader">
+    <div class="nav-inner">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="border-radius: 10px; border: 1.5px solid #E5A93B;">
+          <rect width="64" height="64" fill="#0B192C"/>
+          <path d="M32 7L53 15.5V31.5C53 44.5 44 54.8 32 58C20 54.8 11 44.5 11 31.5V15.5L32 7Z" fill="#13294B" stroke="#E5A93B" stroke-width="2.6"/>
+          <path d="M21 41V22.5L32 33L43 22.5V41" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="46" cy="46" r="7.5" fill="#15803D" stroke="#0B192C" stroke-width="2"/>
+          <path d="M43 46.2L45.1 48.3L49.4 44" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-title" data-i18n="brandTitle">Munna CSC Khour</div>
+          <div class="brand-tag" data-i18n="brandSub">Internal Counter Desk &amp; LIC CRM</div>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Munna CSC Suite">
+          <a class="nav-pill" href="index.html" data-i18n="navWeb">Website</a>
+          <a class="nav-pill" href="pay.html" data-i18n="navPay">UPI QR</a>
+          <a class="nav-pill" href="counter.html" aria-current="page" data-i18n="navCrm">Counter CRM</a>
+          <a class="nav-pill" href="poster.html" data-i18n="navPoster">Poster</a>
+        </nav>
+        <button type="button" class="nav-pill" id="langToggle" aria-label="Switch language">हिंदी</button>
+        <button type="button" class="nav-pill" id="helpBtn" aria-label="Sync and keyboard shortcuts help">?</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent">
+    <div class="print-header">
+      <strong id="printSheetTitle" style="font-size: 16px; color: #0B192C;">Munna CSC Khour — Counter Queue</strong>
+      <span id="printSheetDate" style="font-size: 12px; color: #475569;"></span>
+    </div>
+
+    <!-- Dismissible Demo Banner -->
+    <div class="demo-banner" id="demoBanner" style="display: none;" role="status">
+      <span data-i18n="demoBannerText">Sample counter records are active so you can test workflows.</span>
+      <button type="button" class="btn btn-outline btn-sm" id="removeDemoBtn" data-i18n="removeDemoBtn">Remove sample rows</button>
+    </div>
+
+    <!-- Single-Row Operate Header -->
+    <div class="operate-head">
+      <div class="operate-title-group">
+        <h1 data-i18n="pageTitle">Counter Desk &amp; LIC CRM</h1>
+        <span class="drawer-tally" id="todayTally" title="Application fees recorded today">
+          <span class="tally-cash" id="tallyCash">Today Cash: ₹0</span>
+          <span class="tally-sep">|</span>
+          <span class="tally-upi" id="tallyUpi">UPI: ₹0</span>
+        </span>
+        <span class="storage-cue" id="backupStatus">
+          <span id="backupLabel">Local device storage • Backup recommended</span>
+        </span>
+      </div>
+
+      <div class="head-tools">
+        <div class="data-menu-wrap">
+          <button type="button" class="btn btn-outline" id="dataMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="dataDropdown">
+            <span data-i18n="dataMenuLabel">Backup &amp; Export</span> ▾
+          </button>
+          <div class="data-dropdown" id="dataDropdown" role="menu">
+            <button type="button" class="data-item" id="backupJsonBtn" role="menuitem" data-i18n="menuBackup">Download Backup (JSON)</button>
+            <button type="button" class="data-item" id="restoreJsonBtn" role="menuitem" data-i18n="menuRestore">Restore from Backup...</button>
+            <div class="data-divider"></div>
+            <button type="button" class="data-item" id="exportCsvBtn" role="menuitem" data-i18n="menuCsv">Export Filtered CSV (Excel)</button>
+            <button type="button" class="data-item" id="printSheetBtn" role="menuitem" data-i18n="menuPrint">Print Counter Sheet</button>
+          </div>
+          <input type="file" id="restoreFileInput" accept=".json,application/json,text/plain" class="sr-only" />
+        </div>
+        <button class="btn btn-primary desktop-only-add" id="openAddBtn" type="button" data-i18n="addJobBtn">+ New Application</button>
+      </div>
+    </div>
+
+    <!-- Clickable Operational KPI Filter Strip -->
+    <section class="kpi-grid" aria-label="Operational summary filters">
+      <button type="button" class="kpi-btn" id="kpiPendingBtn" aria-pressed="false">
+        <div class="kpi-top"><span data-i18n="kpiPendingLbl">Pending Jobs</span><span data-i18n="kpiFilterWord">Filter</span></div>
+        <div class="kpi-val" id="kpiPending">0</div>
+        <div class="kpi-hint" data-i18n="kpiPendingHint">Applied / In Process</div>
+      </button>
+      <button type="button" class="kpi-btn" id="kpiReadyBtn" aria-pressed="false">
+        <div class="kpi-top"><span data-i18n="kpiReadyLbl">Ready for Pickup</span><span data-i18n="kpiFilterWord">Filter</span></div>
+        <div class="kpi-val" id="kpiReady">0</div>
+        <div class="kpi-hint" data-i18n="kpiReadyHint">Notify via WhatsApp</div>
+      </button>
+      <button type="button" class="kpi-btn" id="kpiBalanceBtn" aria-pressed="false">
+        <div class="kpi-top"><span data-i18n="kpiBalLbl">Balance Receivable</span><span data-i18n="kpiFilterWord">Filter</span></div>
+        <div class="kpi-val" id="kpiBalance">₹0</div>
+        <div class="kpi-hint" data-i18n="kpiBalHint">Collect Cash / UPI</div>
+      </button>
+      <button type="button" class="kpi-btn" id="kpiRenewalsBtn" aria-pressed="false">
+        <div class="kpi-top"><span data-i18n="kpiRenLbl">Renewals ≤ 30d</span><span data-i18n="kpiOpenTabWord">Open Tab</span></div>
+        <div class="kpi-val" id="kpiRenewals">0</div>
+        <div class="kpi-hint" data-i18n="kpiRenHint">LIC &amp; Motor due/overdue</div>
+      </button>
+    </section>
+
+    <!-- WAI-ARIA Mode Tabs -->
+    <div class="mode-bar">
+      <div class="mode-tabs" role="tablist" aria-label="Counter Desk Views">
+        <button class="mode-tab" id="tabJobs" role="tab" aria-selected="true" aria-controls="jobsPanel" type="button">
+          <span data-i18n="tabJobsLbl">Applications Queue</span>
+          <span class="tab-count" id="countJobs">0</span>
+        </button>
+        <button class="mode-tab" id="tabRenewals" role="tab" aria-selected="false" aria-controls="renewalsPanel" tabindex="-1" type="button">
+          <span data-i18n="tabRenLbl">LIC &amp; Insurance Renewals</span>
+          <span class="tab-count" id="countRenewals">0</span>
+        </button>
+      </div>
+      <div class="shortcut-hints" aria-hidden="true">
+        <span><kbd>/</kbd> <span data-i18n="hintSearch">Search</span></span>
+        <span><kbd>N</kbd> <span data-i18n="hintNew">New</span></span>
+        <span><kbd>1</kbd> / <kbd>2</kbd> <span data-i18n="hintTabs">Tabs</span></span>
+      </div>
+    </div>
+
+    <!-- Jobs Panel -->
+    <section class="panel" id="jobsPanel" role="tabpanel" aria-labelledby="tabJobs">
+      <div class="toolbar">
+        <input type="search" id="jobSearch" class="input search-flex" aria-label="Search applications by customer, phone, service or reference" placeholder="Search customer, phone, service, ref or notes..." />
+        <select id="jobStatusFilter" class="select" aria-label="Filter applications by status">
+          <option value="all" data-i18n="stOptAll">All Statuses</option>
+          <option value="pending" data-i18n="stOptPending">Pending (Applied + In Process)</option>
+          <option value="Applied" data-i18n="stOptApplied">Applied</option>
+          <option value="In Process" data-i18n="stOptProcess">In Process</option>
+          <option value="Ready" data-i18n="stOptReady">Ready for Pickup</option>
+          <option value="Delivered" data-i18n="stOptDelivered">Delivered</option>
+        </select>
+        <button type="button" class="quick-chip" id="todayOnlyBtn" aria-pressed="false" data-i18n="chipToday">Today</button>
+        <button type="button" class="quick-chip" id="balanceOnlyBtn" aria-pressed="false" data-i18n="chipBalance">Balance Due</button>
+      </div>
+
+      <div class="table-wrap" id="jobsTableWrap" role="region" aria-label="Applications Queue Table">
+        <table>
+          <caption class="sr-only">Counter applications and payment balances</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="thCust">Customer</th>
+              <th scope="col" data-i18n="thSvc">Service &amp; Ref</th>
+              <th scope="col" data-i18n="thStage">Stage</th>
+              <th scope="col" data-i18n="thFee">Fee / Balance</th>
+              <th scope="col" data-i18n="thAct">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="jobsBody"></tbody>
+        </table>
+        <div class="empty" id="jobsEmpty" role="status" aria-live="polite" style="display: none;"></div>
+      </div>
+    </section>
+
+    <!-- Renewals Panel -->
+    <section class="panel" id="renewalsPanel" role="tabpanel" aria-labelledby="tabRenewals" hidden>
+      <div class="toolbar">
+        <input type="search" id="renSearch" class="input search-flex" aria-label="Search renewals by policyholder, phone, type or policy number" placeholder="Search policyholder, phone, policy no. or vehicle no..." />
+        <button type="button" class="quick-chip" id="dueSoonOnlyBtn" aria-pressed="false" data-i18n="chipDueSoon">Due ≤ 30d / Overdue</button>
+      </div>
+
+      <div class="table-wrap" id="renTableWrap" role="region" aria-label="LIC and Vehicle Renewals Table">
+        <table>
+          <caption class="sr-only">LIC and vehicle insurance renewals</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="thHolder">Policyholder</th>
+              <th scope="col" data-i18n="thPolicy">Policy / Vehicle &amp; Cycle</th>
+              <th scope="col" data-i18n="thDue">Due Date</th>
+              <th scope="col" data-i18n="thPrem">Premium</th>
+              <th scope="col" data-i18n="thAct">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="renewalsBody"></tbody>
+        </table>
+        <div class="empty" id="renewalsEmpty" role="status" aria-live="polite" style="display: none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Thumb-Zone Bottom Bar (<960px) -->
+  <div class="mobile-bottom-bar" id="mobileBottomBar">
+    <button type="button" class="btn btn-primary" id="mobileAddBtn" style="min-height: 44px;" data-i18n="addJobBtn">+ New Application</button>
+    <a class="btn btn-gold" href="pay.html" style="min-height: 44px;" data-i18n="navPay">UPI QR</a>
+  </div>
+
+  <datalist id="knownCustomersList"></datalist>
+
+  <!-- Add / Edit Job Modal -->
+  <div class="modal-bg" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="jobModalTitle" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="jobModalTitle">New Counter Application</h2>
+        <button type="button" class="btn btn-outline icon-close-btn" data-close-modal aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="jobForm" novalidate>
+        <input type="hidden" name="editId" id="jEditId" />
+        <div class="form-grid">
+          <div class="modal-section-lbl full" data-i18n="secCust">1. Customer</div>
+          <div class="field">
+            <label for="jPhone" data-i18n="lblPhone">Mobile / WhatsApp (or pick name) *</label>
+            <input class="input" id="jPhone" name="phone" type="text" inputmode="tel" list="knownCustomersList" required placeholder="Type mobile or name" />
+          </div>
+          <div class="field">
+            <label for="jName" data-i18n="lblCustName">Customer Name *</label>
+            <input class="input" id="jName" name="name" required placeholder="e.g. Rajesh Sharma" />
+          </div>
+          <div class="match-hint full" id="jCustomerMatch"></div>
+
+          <div class="modal-section-lbl full" data-i18n="secSvc">2. Service Details</div>
+          <div class="field full">
+            <label for="jService" data-i18n="lblSvc">Service *</label>
+            <select class="select" id="jService" name="service">
+              <optgroup label="Identity &amp; Aadhaar">
+                <option>Authorized Aadhaar Enrollment / Update</option>
+                <option>Aadhaar PVC / PAN PVC Card</option>
+                <option>PAN Card (NSDL / UTIITSL)</option>
+                <option>Passport Application / Renewal</option>
+                <option>Voter ID (EPIC)</option>
+              </optgroup>
+              <optgroup label="Tehsil, Defence &amp; Welfare">
+                <option>Domicile / Category Certificate</option>
+                <option>SPARSH / Jeevan Pramaan (DLC)</option>
+                <option>Ayushman / ABHA / Ration Card (JKPDS)</option>
+                <option>Land Records (Jamabandi / Fard)</option>
+              </optgroup>
+              <optgroup label="Forms, Travel, Tax &amp; Bills">
+                <option>JKSSB / Agniveer / Exam Form</option>
+                <option>University / School Fee Payment</option>
+                <option>Parivahan (DL / Token Tax / e-Challan)</option>
+                <option>ITR Filing / GST Assistance</option>
+                <option>Flight / IRCTC / Hotel Booking</option>
+                <option value="Other CSC Service">Other CSC Service (Custom)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field full" id="jCustomServiceWrap" style="display: none;">
+            <label for="jCustomService" data-i18n="lblCustomSvc">Custom Service Name *</label>
+            <input class="input" id="jCustomService" placeholder="e.g. Affidavit Typing / Character Certificate" />
+          </div>
+          <div class="field">
+            <label for="jRef" data-i18n="lblRef">Portal Slip / Ref No.</label>
+            <input class="input" id="jRef" name="ref" placeholder="e.g. JK-DOM-4821" />
+          </div>
+          <div class="field">
+            <label for="jStatus" data-i18n="lblStage">Stage</label>
+            <select class="select" id="jStatus" name="status">
+              <option value="Applied" data-i18n="stOptApplied">Applied</option>
+              <option value="In Process" data-i18n="stOptProcess">In Process</option>
+              <option value="Ready" data-i18n="stOptReady">Ready for Pickup</option>
+              <option value="Delivered" data-i18n="stOptDelivered">Delivered</option>
+            </select>
+          </div>
+
+          <div class="modal-section-lbl full" data-i18n="secPay">3. Fee &amp; Payment</div>
+          <div class="field">
+            <label for="jFee" data-i18n="lblFee">Total Fee (₹) *</label>
+            <input class="input num" id="jFee" name="fee" type="number" min="0" step="1" placeholder="e.g. 150" required />
+            <div class="fee-presets" id="jFeePresets">
+              <button type="button" class="fee-chip" data-fee="50">₹50</button>
+              <button type="button" class="fee-chip" data-fee="100">₹100</button>
+              <button type="button" class="fee-chip" data-fee="150">₹150</button>
+              <button type="button" class="fee-chip" data-fee="200">₹200</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="jPaid" style="display: flex; justify-content: space-between; align-items: center;">
+              <span data-i18n="lblPaid">Paid Now (₹)</span>
+              <button type="button" id="jFullPaidBtn" class="fee-chip" data-i18n="btnFullPaid">Full Paid</button>
+            </label>
+            <input class="input num" id="jPaid" name="paid" type="number" min="0" step="1" value="0" placeholder="0" />
+          </div>
+          <div class="pay-history-box full" id="jPaymentHistory"></div>
+          <div class="field">
+            <label for="jPaidMode" data-i18n="lblPaidMode">Payment Mode</label>
+            <select class="select" id="jPaidMode" name="paidMode">
+              <option value="Cash" data-i18n="modeCash">Cash</option>
+              <option value="UPI" data-i18n="modeUpi">UPI (SBI QR)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="jNotes" data-i18n="lblNotes">Counter Notes / Blocker</label>
+            <input class="input" id="jNotes" name="notes" placeholder="e.g. Patwari sign pending" />
+          </div>
+        </div>
+        <div class="field-error" id="jobFormError" role="alert"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-danger-ghost" id="jModalDeleteBtn" style="display: none;" data-i18n="btnDeleteRec">Delete Record</button>
+          <div style="display: flex; gap: 8px; margin-left: auto;">
+            <button type="button" class="btn btn-outline" data-close-modal data-i18n="btnCancel">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="jSubmitBtn">Save Application</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Renewal Modal -->
+  <div class="modal-bg" id="renewalModal" role="dialog" aria-modal="true" aria-labelledby="renewalModalTitle" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="renewalModalTitle">New LIC / Insurance Policy</h2>
+        <button type="button" class="btn btn-outline icon-close-btn" data-close-modal aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="renewalForm" novalidate>
+        <input type="hidden" name="editId" id="rEditId" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="rPhone" data-i18n="lblPhone">Mobile / WhatsApp (or pick name) *</label>
+            <input class="input" id="rPhone" name="phone" type="text" inputmode="tel" list="knownCustomersList" required placeholder="Type mobile or name" />
+          </div>
+          <div class="field">
+            <label for="rName" data-i18n="lblHolderName">Policyholder Name *</label>
+            <input class="input" id="rName" name="name" required placeholder="e.g. Subedar Baldev Singh" />
+          </div>
+          <div class="field">
+            <label for="rType" data-i18n="lblPolType">Policy Type</label>
+            <select class="select" id="rType" name="type">
+              <option>LIC Life Policy</option>
+              <option>Two-Wheeler Insurance</option>
+              <option>Four-Wheeler / Commercial</option>
+              <option>Health Insurance</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rPolicyNo" data-i18n="lblPolNo">Policy / Vehicle No. *</label>
+            <input class="input" id="rPolicyNo" name="policyNo" required placeholder="e.g. 142891044 or JK02-XX-1234" />
+          </div>
+          <div class="field">
+            <label for="rDueDate" data-i18n="lblDueDate">Next Due Date *</label>
+            <input class="input" id="rDueDate" name="dueDate" type="date" required />
+          </div>
+          <div class="field">
+            <label for="rCycle" data-i18n="lblCycle">Renewal Cycle</label>
+            <select class="select" id="rCycle" name="cycle">
+              <option value="12" data-i18n="cyc12">Annual (12 months)</option>
+              <option value="6" data-i18n="cyc6">Half-Yearly (6 months)</option>
+              <option value="3" data-i18n="cyc3">Quarterly (3 months)</option>
+              <option value="1" data-i18n="cyc1">Monthly (1 month)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rPremium" data-i18n="lblPrem">Premium Amount (₹) *</label>
+            <input class="input num" id="rPremium" name="premium" type="number" min="0" step="1" placeholder="e.g. 14800" required />
+          </div>
+          <div class="field">
+            <label for="rNotes" data-i18n="lblPolNotes">Policy Notes (Optional)</label>
+            <input class="input" id="rNotes" name="notes" placeholder="e.g. Grace period 15d" />
+          </div>
+        </div>
+        <div class="field-error" id="renFormError" role="alert"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-danger-ghost" id="rModalDeleteBtn" style="display: none;" data-i18n="btnDeletePol">Delete Policy</button>
+          <div style="display: flex; gap: 8px; margin-left: auto;">
+            <button type="button" class="btn btn-outline" data-close-modal data-i18n="btnCancel">Cancel</button>
+            <button type="submit" class="btn btn-gold" id="rSubmitBtn">Save Policy</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Collect Balance Modal (Explicit Radio Choice — Enter respects active mode!) -->
+  <div class="modal-bg" id="collectModal" role="dialog" aria-modal="true" aria-labelledby="collectModalTitle" aria-hidden="true">
+    <div class="modal-box" style="max-width: 440px;">
+      <div class="modal-head">
+        <h2 id="collectModalTitle" data-i18n="collectTitle">Collect Balance</h2>
+        <button type="button" class="btn btn-outline icon-close-btn" data-close-modal aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p id="collectSummary" style="font-size: 0.9rem; color: var(--muted); margin-bottom: 14px;"></p>
+      <form id="collectForm" novalidate>
+        <input type="hidden" id="cJobId" />
+        <div class="field" style="margin-bottom: 12px;">
+          <label for="cAmount" data-i18n="lblCollectAmt">Amount Received Now (₹) *</label>
+          <input class="input num" id="cAmount" type="number" min="1" step="1" required />
+        </div>
+        <div class="mode-radio-row" role="radiogroup" aria-label="Collection payment mode">
+          <label class="mode-radio-label">
+            <input type="radio" name="cMode" value="Cash" checked />
+            <span data-i18n="modeCash">Cash</span>
+          </label>
+          <label class="mode-radio-label">
+            <input type="radio" name="cMode" value="UPI" />
+            <span data-i18n="modeUpi">UPI (SBI QR)</span>
+          </label>
+        </div>
+        <div class="field-error" id="collectError" role="alert"></div>
+        <button type="submit" id="collectConfirmBtn" class="btn btn-primary" style="width: 100%; margin-bottom: 8px;" data-i18n="btnConfirmPay">Confirm &amp; Record Payment</button>
+        <a class="btn btn-outline" id="collectUpiLink" href="#" target="_blank" rel="noopener noreferrer" style="width: 100%; margin-bottom: 6px;" data-i18n="btnOpenUpi">Show Dynamic UPI QR ↗</a>
+        <div style="font-size: 0.74rem; color: var(--muted); text-align: center; margin-bottom: 10px;" data-i18n="collectHint">Opening UPI QR displays the scan code; click Confirm above after customer pays.</div>
+        <button type="button" class="btn btn-outline" style="width: 100%;" data-close-modal data-i18n="btnCancel">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Safe Restore Preview Modal -->
+  <div class="modal-bg" id="restoreModal" role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle" aria-describedby="restorePreviewText" aria-hidden="true">
+    <div class="modal-box" style="max-width: 470px;">
+      <div class="modal-head">
+        <h2 id="restoreModalTitle" data-i18n="restoreTitle">Restore from Backup JSON</h2>
+        <button type="button" class="btn btn-outline icon-close-btn" data-close-modal aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="restorePreviewText" style="font-size: 0.88rem; color: var(--ink); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 16px; white-space: pre-line;"></div>
+      <div style="display: grid; gap: 8px;">
+        <button type="button" class="btn btn-primary" id="restoreMergeBtn" data-i18n="btnRestoreMerge">Merge New Records (Keep Existing)</button>
+        <button type="button" class="btn btn-danger-ghost" id="restoreReplaceBtn" data-i18n="btnRestoreReplace">Replace All Records (with Undo)</button>
+        <button type="button" class="btn btn-outline" data-close-modal data-i18n="btnCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help, PC-to-Phone Sync & Shortcuts Modal -->
+  <div class="modal-bg" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle" aria-hidden="true">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-head">
+        <h2 id="helpModalTitle" tabindex="-1" data-i18n="helpTitle">Counter Guide &amp; Multi-Device Sync</h2>
+        <button type="button" class="btn btn-outline icon-close-btn" id="helpModalCloseBtn" data-close-modal aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div style="display: grid; gap: 12px; font-size: 0.88rem; color: var(--muted); margin-bottom: 16px;">
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+          <strong style="color: var(--navy); display: block; margin-bottom: 4px;" data-i18n="helpSyncHead">Local Browser Storage (PC ↔ Phone Sync)</strong>
+          <span data-i18n="helpSyncBody">All entries save instantly on this device's browser with zero cloud lag. To move data to your phone before leaving the shop, open Backup & Export → Download Backup (JSON), send the file to yourself on WhatsApp, and open it via Restore on your phone.</span>
+        </div>
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+          <strong style="color: var(--navy); display: block; margin-bottom: 4px;" data-i18n="helpLedHead">LIC Renewed ↻ &amp; Cash/UPI Tally</strong>
+          <span data-i18n="helpLedBody">Tapping Renewed ↻ advances the policy due date by its cycle (clamped safely on month-ends). Today Cash | UPI tracks all Application fee payments recorded today by mode.</span>
+        </div>
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+          <strong style="color: var(--navy); display: block; margin-bottom: 4px;" data-i18n="helpKeyHead">Keyboard Shortcuts (Desktop)</strong>
+          <span data-i18n="helpKeyBody">/ Focus search · N New entry · 1 / 2 Switch tabs · Esc Close dialog</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" style="width: 100%;" data-close-modal data-i18n="btnGotIt">Got It</button>
+    </div>
+  </div>
+
+  <!-- Toast with Undo / Quick Action -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <span id="toastSlot"></span>
+  </div>
+
+  <script>
+    const JOBS_KEY = "munna_csc_jobs_v2";
+    const REN_KEY = "munna_csc_renewals_v2";
+    const BACKUP_KEY = "munna_csc_last_backup_v1";
+    const LANG_KEY = "munna_csc_crm_lang_v1";
+    const MAPS_LINK = "https://share.google/CBUksULEj8CdGu1ei";
+
+    const I18N = {
+      en: {
+        docTitle: "Munna CSC Khour — Counter Desk & LIC Renewal CRM",
+        skipLink: "Skip to counter queue",
+        brandTitle: "Munna CSC Khour",
+        brandSub: "Internal Counter Desk & LIC CRM",
+        navWeb: "Website",
+        navPay: "UPI QR",
+        navCrm: "Counter CRM",
+        navPoster: "Poster",
+        demoBannerText: "Sample counter records are active so you can test workflows.",
+        removeDemoBtn: "Remove sample rows",
+        pageTitle: "Counter Desk & LIC CRM",
+        tallyCash: "Today Cash",
+        tallyUpi: "UPI",
+        backupLocal: "Local device storage • Backup recommended",
+        backupLast: "Local storage • Backup:",
+        dataMenuLabel: "Backup & Export",
+        menuBackup: "Download Backup (JSON)",
+        menuRestore: "Restore from Backup...",
+        menuCsv: "Export Filtered CSV (Excel)",
+        menuPrint: "Print Counter Sheet",
+        addJobBtn: "+ New Application",
+        addRenBtn: "+ New Renewal",
+        kpiPendingLbl: "Pending Jobs",
+        kpiPendingHint: "Applied / In Process",
+        kpiReadyLbl: "Ready for Pickup",
+        kpiReadyHint: "Notify via WhatsApp",
+        kpiBalLbl: "Balance Receivable",
+        kpiBalHint: "Collect Cash / UPI",
+        kpiRenLbl: "Renewals ≤ 30d",
+        kpiRenHint: "LIC & Motor due/overdue",
+        kpiFilterWord: "Filter",
+        kpiOpenTabWord: "Open Tab",
+        tabJobsLbl: "Applications Queue",
+        tabRenLbl: "LIC & Insurance Renewals",
+        hintSearch: "Search",
+        hintNew: "New",
+        hintTabs: "Tabs",
+        phJobSearch: "Search customer, phone, service, ref or notes...",
+        phRenSearch: "Search policyholder, phone, policy no. or vehicle no...",
+        stOptAll: "All Statuses",
+        stOptPending: "Pending (Applied + In Process)",
+        stOptApplied: "Applied",
+        stOptProcess: "In Process",
+        stOptReady: "Ready for Pickup",
+        stOptDelivered: "Delivered",
+        chipToday: "Today",
+        chipBalance: "Balance Due",
+        chipDueSoon: "Due ≤ 30d / Overdue",
+        thCust: "Customer",
+        thSvc: "Service & Ref",
+        thStage: "Stage",
+        thFee: "Fee / Balance",
+        thAct: "Actions",
+        thHolder: "Policyholder",
+        thPolicy: "Policy / Vehicle & Cycle",
+        thDue: "Due Date",
+        thPrem: "Premium",
+        dlCustomer: "Customer",
+        dlService: "Service & Ref",
+        dlStage: "Stage",
+        dlFee: "Fee / Balance",
+        dlHolder: "Policyholder",
+        dlPolicy: "Policy / Vehicle & Cycle",
+        dlDue: "Due Date",
+        dlPrem: "Premium",
+        noSlipRef: "No slip ref yet",
+        duePrefix: "Due:",
+        paidWord: "Paid ✓",
+        btnCollect: "Collect",
+        btnUpiQr: "UPI QR",
+        btnWa: "WhatsApp",
+        btnEdit: "Edit",
+        btnRenewed: "Renewed ↻",
+        remindedPrefix: "Reminded:",
+        emptyFilteredJobs: "No matching applications.",
+        emptyNoJobs: "No counter applications yet. Press N or click + New Application to log your first walk-in.",
+        emptyFilteredRens: "No matching policies.",
+        emptyNoRens: "No LIC or vehicle policies logged yet. Press N or click + New Renewal to add your first policy.",
+        btnClearFilters: "Clear filters",
+        secCust: "1. Customer",
+        secSvc: "2. Service Details",
+        secPay: "3. Fee & Payment",
+        lblPhone: "Mobile / WhatsApp (or pick name) *",
+        lblCustName: "Customer Name *",
+        lblSvc: "Service *",
+        lblCustomSvc: "Custom Service Name *",
+        lblRef: "Portal Slip / Ref No.",
+        lblStage: "Stage",
+        lblFee: "Total Fee (₹) *",
+        lblPaid: "Paid Now (₹)",
+        btnFullPaid: "Full Paid",
+        lblPaidMode: "Payment Mode",
+        lblNotes: "Counter Notes / Blocker",
+        modeCash: "Cash",
+        modeUpi: "UPI (SBI QR)",
+        btnDeleteRec: "Delete Record",
+        btnDeletePol: "Delete Policy",
+        btnCancel: "Cancel",
+        mdlNewJob: "New Counter Application",
+        mdlEditJob: "Edit Application",
+        btnSaveJob: "Save Application",
+        btnUpdateJob: "Update Application",
+        mdlNewRen: "New LIC / Insurance Policy",
+        mdlEditRen: "Edit Policy Renewal",
+        btnSaveRen: "Save Policy",
+        btnUpdateRen: "Update Policy",
+        lblHolderName: "Policyholder Name *",
+        lblPolType: "Policy Type",
+        lblPolNo: "Policy / Vehicle No. *",
+        lblDueDate: "Next Due Date *",
+        lblCycle: "Renewal Cycle",
+        cyc12: "Annual (12 months)",
+        cyc6: "Half-Yearly (6 months)",
+        cyc3: "Quarterly (3 months)",
+        cyc1: "Monthly (1 month)",
+        lblPrem: "Premium Amount (₹) *",
+        lblPolNotes: "Policy Notes (Optional)",
+        collectTitle: "Collect Balance",
+        lblCollectAmt: "Amount Received Now (₹) *",
+        btnConfirmPay: "Confirm & Record Payment",
+        btnOpenUpi: "Show Dynamic UPI QR ↗",
+        collectHint: "Opening UPI QR displays the scan code; click Confirm above after customer pays.",
+        restoreTitle: "Restore from Backup JSON",
+        btnRestoreMerge: "Merge New Records (Keep Existing)",
+        btnRestoreReplace: "Replace All Records (with Undo)",
+        helpTitle: "Counter Guide & Multi-Device Sync",
+        helpSyncHead: "Local Browser Storage (PC ↔ Phone Sync)",
+        helpSyncBody: "All entries save instantly on this device's browser with zero cloud lag. To move data to your phone before leaving the shop, open Backup & Export → Download Backup (JSON), send the file to yourself on WhatsApp, and open it via Restore on your phone.",
+        helpLedHead: "LIC Renewed ↻ & Cash/UPI Tally",
+        helpLedBody: "Tapping Renewed ↻ advances the policy due date by its cycle (clamped safely on month-ends). Today Cash | UPI tracks all Application fee payments recorded today by mode.",
+        helpKeyHead: "Keyboard Shortcuts (Desktop)",
+        helpKeyBody: "/ Focus search · N New entry · 1 / 2 Switch tabs · Esc Close dialog",
+        btnGotIt: "Got It",
+        toggleBtn: "हिंदी",
+        ageToday: "Today",
+        ageYesterday: "Yesterday",
+        ageDaysAgo: "d ago",
+        cycWords: { 12: "Annual", 6: "Half-Yearly", 3: "Quarterly", 1: "Monthly" },
+        dueToday: "Due TODAY",
+        dueOverdue: "Overdue by ",
+        dueIn: "Due in ",
+        inDays: "In ",
+        errPhone: "Enter a valid 10-digit Indian mobile number (starts with 6–9).",
+        errName: "Please enter the customer's name.",
+        errHolderName: "Please enter the policyholder's name.",
+        errCustomSvc: "Please enter the custom service name.",
+        errFee: "Enter a valid total fee (₹0 or more).",
+        errPaid: "Paid amount cannot be negative or exceed the total fee.",
+        errPolNo: "Enter the Policy or Vehicle Registration number.",
+        errDueDate: "Select a renewal due date.",
+        errPrem: "Enter a valid premium amount.",
+        toastUndo: "Undo",
+        toastNotifyWa: "Notify on WhatsApp"
+      },
+      hi: {
+        docTitle: "मुन्ना CSC खौड़ — काउंटर डेस्क और LIC CRM",
+        skipLink: "काउंटर कतार पर जाएं",
+        brandTitle: "मुन्ना CSC खौड़",
+        brandSub: "काउंटर डेस्क और LIC CRM",
+        navWeb: "वेबसाइट",
+        navPay: "UPI QR",
+        navCrm: "काउंटर CRM",
+        navPoster: "पोस्टर",
+        demoBannerText: "टेस्ट करने के लिए सैंपल रिकॉर्ड चालू हैं।",
+        removeDemoBtn: "सैंपल हटाएं",
+        pageTitle: "काउंटर डेस्क और LIC CRM",
+        tallyCash: "आज नकद",
+        tallyUpi: "UPI",
+        backupLocal: "लोकल ब्राउज़र स्टोरेज • बैकअप लें",
+        backupLast: "लोकल स्टोरेज • बैकअप:",
+        dataMenuLabel: "बैकअप और CSV",
+        menuBackup: "बैकअप डाउनलोड (JSON)",
+        menuRestore: "बैकअप से रीस्टोर करें...",
+        menuCsv: "फ़िल्टर CSV एक्सपोर्ट (Excel)",
+        menuPrint: "काउंटर शीट प्रिंट करें",
+        addJobBtn: "+ नया आवेदन",
+        addRenBtn: "+ नई पॉलिसी",
+        kpiPendingLbl: "बाकी काम",
+        kpiPendingHint: "लंबित / प्रक्रिया में",
+        kpiReadyLbl: "तैयार दस्तावेज",
+        kpiReadyHint: "WhatsApp पर बताएं",
+        kpiBalLbl: "बाकी बकाया",
+        kpiBalHint: "नकद / UPI लें",
+        kpiRenLbl: "रिन्यूअल ≤ 30 दिन",
+        kpiRenHint: "LIC और वाहन बीमा",
+        kpiFilterWord: "फ़िल्टर",
+        kpiOpenTabWord: "खोलें",
+        tabJobsLbl: "आवेदन कतार",
+        tabRenLbl: "LIC और बीमा रिन्यूअल",
+        hintSearch: "खोजें",
+        hintNew: "नया",
+        hintTabs: "टैब",
+        phJobSearch: "नाम, मोबाइल, सेवा, रेफ़ या नोट्स खोजें...",
+        phRenSearch: "पॉलिसीधारक, मोबाइल, पॉलिसी या गाड़ी नं. खोजें...",
+        stOptAll: "सभी स्थितियां",
+        stOptPending: "बाकी (लंबित + प्रक्रिया में)",
+        stOptApplied: "लंबित (Applied)",
+        stOptProcess: "प्रक्रिया में",
+        stOptReady: "तैयार (Ready)",
+        stOptDelivered: "वितरित (Delivered)",
+        chipToday: "आज",
+        chipBalance: "बकाया बाकी",
+        chipDueSoon: "30 दिन में / बकाया",
+        thCust: "ग्राहक",
+        thSvc: "सेवा और रेफ़",
+        thStage: "स्थिति",
+        thFee: "फीस / बकाया",
+        thAct: "कार्रवाई",
+        thHolder: "पॉलिसीधारक",
+        thPolicy: "पॉलिसी / गाड़ी और अवधि",
+        thDue: "देय तिथि",
+        thPrem: "प्रीमियम",
+        dlCustomer: "ग्राहक",
+        dlService: "सेवा और रेफ़",
+        dlStage: "स्थिति",
+        dlFee: "फीस / बकाया",
+        dlHolder: "पॉलिसीधारक",
+        dlPolicy: "पॉलिसी / गाड़ी और अवधि",
+        dlDue: "देय तिथि",
+        dlPrem: "प्रीमियम",
+        noSlipRef: "स्लिप नं. अभी नहीं",
+        duePrefix: "बकाया:",
+        paidWord: "जमा ✓",
+        btnCollect: "लें",
+        btnUpiQr: "UPI QR",
+        btnWa: "WhatsApp",
+        btnEdit: "बदलें",
+        btnRenewed: "रिन्यू ↻",
+        remindedPrefix: "याद दिलाया:",
+        emptyFilteredJobs: "कोई मिलता आवेदन नहीं मिला।",
+        emptyNoJobs: "अभी कोई आवेदन नहीं है। नया जोड़ने के लिए N दबाएं या + नया आवेदन पर क्लिक करें।",
+        emptyFilteredRens: "कोई मिलती पॉलिसी नहीं मिली।",
+        emptyNoRens: "अभी कोई LIC या वाहन पॉलिसी नहीं है। नई पॉलिसी जोड़ें।",
+        btnClearFilters: "फ़िल्टर हटाएं",
+        secCust: "1. ग्राहक विवरण",
+        secSvc: "2. सेवा विवरण",
+        secPay: "3. फीस और भुगतान",
+        lblPhone: "मोबाइल / WhatsApp (या नाम चुनें) *",
+        lblCustName: "ग्राहक का नाम *",
+        lblSvc: "सेवा *",
+        lblCustomSvc: "अन्य सेवा का नाम *",
+        lblRef: "पोर्टल स्लिप / रेफ़ नं.",
+        lblStage: "स्थिति",
+        lblFee: "कुल फीस (₹) *",
+        lblPaid: "अभी जमा (₹)",
+        btnFullPaid: "पूरा जमा",
+        lblPaidMode: "भुगतान माध्यम",
+        lblNotes: "नोट्स / पेंडिंग कारण",
+        modeCash: "नकद (Cash)",
+        modeUpi: "UPI (SBI QR)",
+        btnDeleteRec: "रिकॉर्ड हटाएं",
+        btnDeletePol: "पॉलिसी हटाएं",
+        btnCancel: "रद्द करें",
+        mdlNewJob: "नया काउंटर आवेदन",
+        mdlEditJob: "आवेदन बदलें",
+        btnSaveJob: "आवेदन सहेजें",
+        btnUpdateJob: "अपडेट करें",
+        mdlNewRen: "नई LIC / बीमा पॉलिसी",
+        mdlEditRen: "पॉलिसी बदलें",
+        btnSaveRen: "पॉलिसी सहेजें",
+        btnUpdateRen: "पॉलिसी अपडेट करें",
+        lblHolderName: "पॉलिसीधारक का नाम *",
+        lblPolType: "पॉलिसी प्रकार",
+        lblPolNo: "पॉलिसी / गाड़ी नं. *",
+        lblDueDate: "अगली देय तिथि *",
+        lblCycle: "रिन्यूअल अवधि",
+        cyc12: "वार्षिक (12 महीने)",
+        cyc6: "अर्ध-वार्षिक (6 महीने)",
+        cyc3: "त्रैमासिक (3 महीने)",
+        cyc1: "मासिक (1 महीना)",
+        lblPrem: "प्रीमियम राशि (₹) *",
+        lblPolNotes: "पॉलिसी नोट्स (वैकल्पिक)",
+        collectTitle: "बकाया जमा करें",
+        lblCollectAmt: "अभी प्राप्त राशि (₹) *",
+        btnConfirmPay: "भुगतान दर्ज करें",
+        btnOpenUpi: "डायनामिक UPI QR दिखाएं ↗",
+        collectHint: "UPI QR खोलने पर स्कैन कोड दिखेगा; ग्राहक के भुगतान के बाद ऊपर पुष्टि करें।",
+        restoreTitle: "बैकअप JSON से रीस्टोर करें",
+        btnRestoreMerge: "नए रिकॉर्ड जोड़ें (पुराने सुरक्षित रहें)",
+        btnRestoreReplace: "सभी रिकॉर्ड बदलें (Undo सहित)",
+        helpTitle: "काउंटर गाइड और मल्टी-डिवाइस सिंक",
+        helpSyncHead: "लोकल ब्राउज़र स्टोरेज (PC ↔ फ़ोन सिंक)",
+        helpSyncBody: "सभी एंट्री तुरंत इसी डिवाइस के ब्राउज़र में सेव होती हैं। दुकान से निकलते समय फ़ोन पर डेटा लेने के लिए बैकअप और CSV → बैकअप डाउनलोड (JSON) करके WhatsApp पर खुद को भेजें और फ़ोन पर रीस्टोर करें।",
+        helpLedHead: "LIC रिन्यू ↻ और नकद/UPI हिसाब",
+        helpLedBody: "रिन्यू ↻ पर क्लिक करने से अगली तारीख अपने आप आगे बढ़ जाती है। आज नकद | UPI में आज दर्ज सभी आवेदन फीस दिखती हैं।",
+        helpKeyHead: "कीबोर्ड शॉर्टकट (डेस्कटॉप)",
+        helpKeyBody: "/ खोजें · N नया जोड़ें · 1 / 2 टैब बदलें · Esc डायलॉग बंद करें",
+        btnGotIt: "समझ गया",
+        toggleBtn: "English",
+        ageToday: "आज",
+        ageYesterday: "कल",
+        ageDaysAgo: " दिन पहले",
+        cycWords: { 12: "वार्षिक", 6: "छमाही", 3: "तिमाही", 1: "मासिक" },
+        dueToday: "आज देय",
+        dueOverdue: "बकाया ",
+        dueIn: "बाकी ",
+        inDays: "शेष ",
+        errPhone: "सही 10 अंकों का भारतीय मोबाइल नंबर डालें (6–9 से शुरू)।",
+        errName: "कृपया ग्राहक का नाम लिखें।",
+        errHolderName: "कृपया पॉलिसीधारक का नाम लिखें।",
+        errCustomSvc: "कृपया सेवा का नाम लिखें।",
+        errFee: "सही कुल फीस डालें (₹0 या अधिक)।",
+        errPaid: "जमा राशि 0 से कम या कुल फीस से अधिक नहीं हो सकती।",
+        errPolNo: "पॉलिसी या गाड़ी का रजिस्ट्रेशन नंबर लिखें।",
+        errDueDate: "अगली देय तिथि चुनें।",
+        errPrem: "सही प्रीमियम राशि डालें।",
+        toastUndo: "वापस लें",
+        toastNotifyWa: "WhatsApp भेजें"
+      }
+    };
+
+    function formatLocalIso(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function todayPlusLocal(days) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + days);
+      return formatLocalIso(d);
+    }
+
+    function addMonthsLocal(dateStr, months) {
+      const [y, m, day] = String(dateStr || formatLocalIso(new Date())).split("-").map(Number);
+      const targetMonthIdx = (m || 1) - 1 + Number(months || 12);
+      const lastDay = new Date(y, targetMonthIdx + 1, 0, 12, 0, 0).getDate();
+      return formatLocalIso(new Date(y, targetMonthIdx, Math.min(day || 1, lastDay), 12, 0, 0));
+    }
+
+    function formatDisplayDate(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return "—";
+      const [y, m, day] = dateStr.split("-").map(Number);
+      return new Date(y, m - 1, day).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function daysUntil(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      const [y, m, day] = dateStr.split("-").map(Number);
+      return Math.round((new Date(y, m - 1, day) - now) / 86400000);
+    }
+
+    function ageLabel(dateStr) {
+      const t = I18N[currentLang];
+      const diff = daysUntil(dateStr);
+      if (diff === null) return "";
+      if (diff === 0) return t.ageToday;
+      if (diff === -1) return t.ageYesterday;
+      if (diff < 0) return `${Math.abs(diff)}${t.ageDaysAgo}`;
+      return formatDisplayDate(dateStr);
+    }
+
+    function normalizeIndianPhone(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+      if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+      return digits;
+    }
+
+    function isValidIndianPhone(digits) {
+      return /^[6-9]\d{9}$/.test(digits);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function uid() {
+      return (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function summarizeModes(payments, fallbackMode) {
+      if (!Array.isArray(payments) || !payments.length) return fallbackMode || "Cash";
+      const modes = new Set(payments.filter(p => Number(p.amount) > 0).map(p => p.mode === "UPI" ? "UPI" : "Cash"));
+      if (modes.size > 1) return "Cash + UPI";
+      return modes.values().next().value || fallbackMode || "Cash";
+    }
+
+    function sanitizeJob(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const fee = Math.max(0, Number(raw.fee) || 0);
+      const paid = Math.min(fee, Math.max(0, Number(raw.paid) || 0));
+      const allowedStatuses = ["Applied", "In Process", "Ready", "Delivered"];
+      const createdAt = typeof raw.createdAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.createdAt) ? raw.createdAt : formatLocalIso(new Date());
+      const fallbackMode = raw.paidMode === "UPI" ? "UPI" : "Cash";
+      const fallbackDate = typeof raw.paidAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.paidAt) ? raw.paidAt : createdAt;
+      let payments = Array.isArray(raw.payments)
+        ? raw.payments.filter(p => p && Number(p.amount) > 0).map(p => ({
+            amount: Number(p.amount),
+            mode: p.mode === "UPI" ? "UPI" : "Cash",
+            date: typeof p.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : fallbackDate
+          }))
+        : (paid > 0 ? [{ amount: paid, mode: fallbackMode, date: fallbackDate }] : []);
+      return {
+        id: raw.id || uid(),
+        isDemo: Boolean(raw.isDemo),
+        createdAt,
+        name: String(raw.name || "Customer").slice(0, 80),
+        phone: normalizeIndianPhone(raw.phone),
+        service: String(raw.service || "Other CSC Service").slice(0, 100),
+        ref: String(raw.ref || "").slice(0, 40),
+        status: allowedStatuses.includes(raw.status) ? raw.status : "Applied",
+        fee,
+        paid,
+        paidMode: summarizeModes(payments, fallbackMode),
+        paidAt: typeof raw.paidAt === "string" ? raw.paidAt : "",
+        payments,
+        notes: String(raw.notes || "").slice(0, 120)
+      };
+    }
+
+    function sanitizeRenewal(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      return {
+        id: raw.id || uid(),
+        isDemo: Boolean(raw.isDemo),
+        name: String(raw.name || "Policyholder").slice(0, 80),
+        phone: normalizeIndianPhone(raw.phone),
+        type: String(raw.type || "LIC Life Policy").slice(0, 60),
+        policyNo: String(raw.policyNo || "").slice(0, 50),
+        dueDate: typeof raw.dueDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.dueDate) ? raw.dueDate : todayPlusLocal(30),
+        cycle: [1, 3, 6, 12].includes(Number(raw.cycle)) ? Number(raw.cycle) : 12,
+        premium: Math.max(0, Number(raw.premium) || 0),
+        notes: String(raw.notes || "").slice(0, 100),
+        lastReminded: typeof raw.lastReminded === "string" ? raw.lastReminded : ""
+      };
+    }
+
+    const DEFAULT_JOBS = [
+      { id: "demo-1", isDemo: true, createdAt: todayPlusLocal(-2), name: "Rajesh Sharma", phone: "9419112233", service: "Domicile / Category Certificate", ref: "JK-DOM-8941", status: "Ready", fee: 150, paid: 50, paidMode: "Cash", paidAt: todayPlusLocal(-2), payments: [{ amount: 50, mode: "Cash", date: todayPlusLocal(-2) }], notes: "Ready to print & deliver" },
+      { id: "demo-2", isDemo: true, createdAt: todayPlusLocal(-1), name: "Subedar Baldev Singh", phone: "9419223344", service: "SPARSH / Jeevan Pramaan (DLC)", ref: "DLC-2026-112", status: "In Process", fee: 100, paid: 100, paidMode: "UPI", paidAt: todayPlusLocal(-1), payments: [{ amount: 100, mode: "UPI", date: todayPlusLocal(-1) }], notes: "PPO synced" },
+      { id: "demo-3", isDemo: true, createdAt: todayPlusLocal(0), name: "Ankita Verma", phone: "9419334455", service: "JKSSB / Agniveer / Exam Form", ref: "JKSSB-44219", status: "Applied", fee: 200, paid: 100, paidMode: "Cash", paidAt: todayPlusLocal(0), payments: [{ amount: 100, mode: "Cash", date: todayPlusLocal(0) }], notes: "Admit card awaited" }
+    ];
+
+    const DEFAULT_RENEWALS = [
+      { id: "demo-r1", isDemo: true, name: "Rakesh Kumar", phone: "9419445566", type: "LIC Life Policy", policyNo: "145829011", dueDate: todayPlusLocal(5), cycle: 12, premium: 14800, notes: "", lastReminded: "" },
+      { id: "demo-r2", isDemo: true, name: "Surinder Singh", phone: "9419556677", type: "Four-Wheeler / Commercial", policyNo: "JK02-CW-4821", dueDate: todayPlusLocal(18), cycle: 12, premium: 6400, notes: "", lastReminded: "" }
+    ];
+
+    function safeLoad(key, fallback, sanitizer) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback.map(x => ({ ...x }));
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return fallback.map(x => ({ ...x }));
+        return parsed.map(sanitizer).filter(Boolean);
+      } catch (_) {
+        return fallback.map(x => ({ ...x }));
+      }
+    }
+
+    let jobs = safeLoad(JOBS_KEY, DEFAULT_JOBS, sanitizeJob);
+    let renewals = safeLoad(REN_KEY, DEFAULT_RENEWALS, sanitizeRenewal);
+    let currentLang = localStorage.getItem(LANG_KEY) === "hi" ? "hi" : "en";
+    let activeTab = "jobs";
+    let balanceOnly = false;
+    let todayOnly = false;
+    let dueSoonOnly = false;
+    let pendingRestoreData = null;
+    let activeModalId = null;
+    let lastTriggerEl = null;
+    let toastTimer = null;
+    let knownCustomersMap = new Map();
+    let autofilledNameFor = "";
+
+    function persist() {
+      try {
+        localStorage.setItem(JOBS_KEY, JSON.stringify(jobs));
+        localStorage.setItem(REN_KEY, JSON.stringify(renewals));
+      } catch (_) {
+        showToast("Browser storage full — download Backup JSON.");
+      }
+      renderAll();
+    }
+
+    function hideToast() {
+      clearTimeout(toastTimer);
+      document.getElementById("toast").classList.remove("show");
+    }
+
+    function showToast(text, actionCfg) {
+      const toast = document.getElementById("toast");
+      const slot = document.getElementById("toastSlot");
+      document.getElementById("toastText").textContent = text;
+      slot.innerHTML = "";
+      if (actionCfg) {
+        if (actionCfg.href) {
+          const a = document.createElement("a");
+          a.className = "toast-action";
+          a.href = actionCfg.href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = actionCfg.label;
+          slot.appendChild(a);
+        } else if (actionCfg.onClick) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "toast-action";
+          b.textContent = actionCfg.label;
+          b.addEventListener("click", () => {
+            actionCfg.onClick();
+            toast.classList.remove("show");
+          });
+          slot.appendChild(b);
+        }
+      }
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), actionCfg ? 8000 : 3000);
+    }
+
+    function updateBackupLabel() {
+      const t = I18N[currentLang];
+      const ts = localStorage.getItem(BACKUP_KEY);
+      document.getElementById("backupLabel").textContent = ts ? `${t.backupLast} ${ts}` : t.backupLocal;
+    }
+
+    function rebuildCustomerDirectory() {
+      const map = new Map();
+      [...jobs, ...renewals].forEach(rec => {
+        const ph = normalizeIndianPhone(rec.phone);
+        if (isValidIndianPhone(ph) && rec.name && !map.has(ph)) {
+          map.set(ph, rec.name.trim());
+        }
+      });
+      knownCustomersMap = map;
+      const dl = document.getElementById("knownCustomersList");
+      dl.innerHTML = "";
+      map.forEach((name, ph) => {
+        const opt = document.createElement("option");
+        opt.value = `${ph} — ${name}`;
+        dl.appendChild(opt);
+      });
+    }
+
+    function buildJobWaUrl(j) {
+      const ph = normalizeIndianPhone(j.phone);
+      if (!isValidIndianPhone(ph)) return null;
+      const bal = Math.max(0, (Number(j.fee) || 0) - (Number(j.paid) || 0));
+      const isHi = currentLang === "hi";
+      let msg;
+      if (j.status === "Delivered") {
+        msg = isHi
+          ? `नमस्ते ${j.name} जी! मुन्ना CSC खौड़ आने के लिए धन्यवाद। कृपया हमें Google Maps पर 5★ रिव्यू दें: ${MAPS_LINK}`
+          : `Namaste ${j.name}! Thank you for visiting Munna CSC Khour for your ${j.service}. If you were happy with our service, please leave a quick 5-star review on Google Maps: ${MAPS_LINK}`;
+      } else if (j.status === "Ready") {
+        msg = isHi
+          ? `नमस्ते ${j.name} जी! मुन्ना CSC खौड़ में आपका ${j.service}${j.ref ? ` (Ref: ${j.ref})` : ""} तैयार है।${bal > 0 ? ` बकाया: ₹${bal}।` : ""} समय: सोम–शनि, सुबह 10 – रात 8। मैप: ${MAPS_LINK}`
+          : `Namaste ${j.name}! Your ${j.service}${j.ref ? ` (Ref: ${j.ref})` : ""} at Munna CSC Khour is READY for pickup.${bal > 0 ? ` Pending balance: Rs. ${bal}.` : ""} Timings: Mon-Sat, 10 AM - 8 PM. Location: ${MAPS_LINK}`;
+      } else {
+        msg = isHi
+          ? `नमस्ते ${j.name} जी! मुन्ना CSC खौड़ अपडेट: आपका ${j.service}${j.ref ? ` (Ref: ${j.ref})` : ""} अभी ${j.status} में है।${bal > 0 ? ` बकाया: ₹${bal}।` : ""} फोन/WhatsApp: 9419256218`
+          : `Namaste ${j.name}! Update from Munna CSC Khour: Your ${j.service}${j.ref ? ` (Ref: ${j.ref})` : ""} is currently ${j.status}.${bal > 0 ? ` Balance due: Rs. ${bal}.` : ""} Call/WhatsApp: 9419256218.`;
+      }
+      return `https://wa.me/91${ph}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function getFilteredJobs() {
+      const q = document.getElementById("jobSearch").value.trim().toLowerCase();
+      const st = document.getElementById("jobStatusFilter").value;
+      const today = formatLocalIso(new Date());
+
+      return jobs.filter(j => {
+        const bal = Math.max(0, (Number(j.fee) || 0) - Math.max(0, Number(j.paid) || 0));
+        if (balanceOnly && bal <= 0) return false;
+        if (todayOnly && j.createdAt !== today) return false;
+        if (st === "pending" && j.status !== "Applied" && j.status !== "In Process") return false;
+        else if (st !== "all" && st !== "pending" && j.status !== st) return false;
+        if (q && !`${j.name} ${j.phone} ${j.service} ${j.ref || ""} ${j.notes || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function getFilteredRenewals() {
+      const q = document.getElementById("renSearch").value.trim().toLowerCase();
+      return [...renewals]
+        .filter(r => {
+          const d = daysUntil(r.dueDate);
+          if (dueSoonOnly && (d === null || d > 30)) return false;
+          if (q && !`${r.name} ${r.phone} ${r.type} ${r.policyNo} ${r.notes || ""}`.toLowerCase().includes(q)) return false;
+          return true;
+        })
+        .sort((a, b) => String(a.dueDate || "").localeCompare(String(b.dueDate || "")));
+    }
+
+    function renderKPIs() {
+      const t = I18N[currentLang];
+      const today = formatLocalIso(new Date());
+      const pending = jobs.filter(j => j.status === "Applied" || j.status === "In Process").length;
+      const ready = jobs.filter(j => j.status === "Ready").length;
+      const balance = jobs.reduce((acc, j) => acc + Math.max(0, (Number(j.fee) || 0) - Math.max(0, Number(j.paid) || 0)), 0);
+      const due30 = renewals.filter(r => {
+        const d = daysUntil(r.dueDate);
+        return d !== null && d <= 30;
+      }).length;
+
+      let cashToday = 0;
+      let upiToday = 0;
+      jobs.forEach(j => {
+        if (Array.isArray(j.payments) && j.payments.length) {
+          j.payments.forEach(p => {
+            if (p.date === today && Number(p.amount) > 0) {
+              if (p.mode === "UPI") upiToday += Number(p.amount);
+              else cashToday += Number(p.amount);
+            }
+          });
+        } else if (j.paidAt === today && Number(j.paid) > 0) {
+          if (j.paidMode === "UPI") upiToday += Number(j.paid);
+          else cashToday += Number(j.paid);
+        }
+      });
+
+      document.getElementById("tallyCash").textContent = `${t.tallyCash}: ₹${cashToday.toLocaleString("en-IN")}`;
+      document.getElementById("tallyUpi").textContent = `${t.tallyUpi}: ₹${upiToday.toLocaleString("en-IN")}`;
+      document.getElementById("kpiPending").textContent = pending;
+      document.getElementById("kpiReady").textContent = ready;
+      document.getElementById("kpiBalance").textContent = "₹" + balance.toLocaleString("en-IN");
+      document.getElementById("kpiRenewals").textContent = due30;
+      document.getElementById("countJobs").textContent = jobs.length;
+      document.getElementById("countRenewals").textContent = renewals.length;
+
+      const hasDemo = jobs.some(j => j.isDemo) || renewals.some(r => r.isDemo);
+      document.getElementById("demoBanner").style.display = hasDemo ? "flex" : "none";
+
+      const st = document.getElementById("jobStatusFilter").value;
+      document.getElementById("kpiPendingBtn").setAttribute("aria-pressed", String(activeTab === "jobs" && st === "pending" && !balanceOnly && !todayOnly));
+      document.getElementById("kpiReadyBtn").setAttribute("aria-pressed", String(activeTab === "jobs" && st === "Ready" && !balanceOnly && !todayOnly));
+      document.getElementById("kpiBalanceBtn").setAttribute("aria-pressed", String(activeTab === "jobs" && balanceOnly && !todayOnly));
+      document.getElementById("kpiRenewalsBtn").setAttribute("aria-pressed", String(activeTab === "renewals" && dueSoonOnly));
+    }
+
+    function statusCss(st) {
+      if (st === "Applied") return "st-Applied";
+      if (st === "In Process") return "st-InProcess";
+      if (st === "Ready") return "st-Ready";
+      return "st-Delivered";
+    }
+
+    function syncTableTabIndex(wrapId) {
+      const wrap = document.getElementById(wrapId);
+      if (!wrap) return;
+      if (window.innerWidth >= 960 && wrap.scrollWidth > wrap.clientWidth + 2) {
+        wrap.setAttribute("tabindex", "0");
+      } else {
+        wrap.removeAttribute("tabindex");
+      }
+    }
+
+    function renderJobs() {
+      const t = I18N[currentLang];
+      const q = document.getElementById("jobSearch").value.trim();
+      const st = document.getElementById("jobStatusFilter").value;
+      const isFiltered = Boolean(q || st !== "all" || balanceOnly || todayOnly);
+      const filtered = getFilteredJobs();
+
+      const body = document.getElementById("jobsBody");
+      const empty = document.getElementById("jobsEmpty");
+      body.innerHTML = "";
+
+      if (filtered.length === 0) {
+        empty.style.display = "block";
+        empty.textContent = "";
+        if (isFiltered && jobs.length > 0) {
+          empty.appendChild(document.createTextNode(t.emptyFilteredJobs + " "));
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-outline btn-sm";
+          btn.textContent = t.btnClearFilters;
+          btn.addEventListener("click", () => {
+            document.getElementById("jobSearch").value = "";
+            document.getElementById("jobStatusFilter").value = "all";
+            balanceOnly = false;
+            todayOnly = false;
+            document.getElementById("balanceOnlyBtn").setAttribute("aria-pressed", "false");
+            document.getElementById("todayOnlyBtn").setAttribute("aria-pressed", "false");
+            renderAll();
+          });
+          empty.appendChild(btn);
+        } else {
+          empty.textContent = t.emptyNoJobs;
+        }
+        syncTableTabIndex("jobsTableWrap");
+        return;
+      }
+      empty.style.display = "none";
+
+      filtered.forEach(j => {
+        const fee = Number(j.fee) || 0;
+        const paid = Math.min(fee, Math.max(0, Number(j.paid) || 0));
+        const bal = Math.max(0, fee - paid);
+        const waUrl = buildJobWaUrl(j);
+        const upiUrl = `pay.html?am=${bal}&tn=${encodeURIComponent(j.service + (j.ref ? " " + j.ref : ""))}&cust=${encodeURIComponent(j.name)}&phone=${encodeURIComponent(j.phone)}`;
+        const age = ageLabel(j.createdAt);
+        const modeDisp = summarizeModes(j.payments, j.paidMode);
+        const phDisp = normalizeIndianPhone(j.phone);
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td data-label="${esc(t.dlCustomer)}">
+            <div class="cust-name">${esc(j.name)}</div>
+            <div class="cust-meta">${phDisp ? "+91 " + esc(phDisp) : "—"}${age ? " · " + esc(age) : ""}</div>
+          </td>
+          <td data-label="${esc(t.dlService)}">
+            <div style="font-weight: 600;">${esc(j.service)}</div>
+            <div class="cust-meta">${esc(j.ref || t.noSlipRef)}</div>
+            ${j.notes ? `<div class="note-line">${esc(j.notes)}</div>` : ""}
+          </td>
+          <td data-label="${esc(t.dlStage)}">
+            <select class="status-select ${statusCss(j.status)}" data-job-status="${esc(j.id)}" aria-label="${esc(t.dlStage)}: ${esc(j.name)}">
+              <option value="Applied"${j.status === "Applied" ? " selected" : ""}>${esc(t.stOptApplied)}</option>
+              <option value="In Process"${j.status === "In Process" ? " selected" : ""}>${esc(t.stOptProcess)}</option>
+              <option value="Ready"${j.status === "Ready" ? " selected" : ""}>${esc(t.stOptReady)}</option>
+              <option value="Delivered"${j.status === "Delivered" ? " selected" : ""}>${esc(t.stOptDelivered)}</option>
+            </select>
+          </td>
+          <td data-label="${esc(t.dlFee)}">
+            <div class="num" style="font-weight: 700;">₹${fee.toLocaleString("en-IN")}</div>
+            ${bal > 0
+              ? `<div class="due-text">${esc(t.duePrefix)} ₹${bal.toLocaleString("en-IN")}${paid > 0 ? ` (${esc(modeDisp)})` : ""}</div>`
+              : `<div class="paid-text">${esc(t.paidWord)} (${esc(modeDisp)})</div>`}
+          </td>
+          <td class="td-actions" data-label="${esc(t.thAct)}">
+            <div class="row-actions">
+              ${bal > 0 ? `<button type="button" class="btn btn-primary btn-sm" data-collect-job="${esc(j.id)}">${esc(t.btnCollect)} ₹${bal.toLocaleString("en-IN")}</button>` : ""}
+              ${bal > 0 ? `<a class="btn btn-outline btn-sm" href="${upiUrl}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.btnUpiQr)}: ${esc(j.name)}">${esc(t.btnUpiQr)}</a>` : ""}
+              ${waUrl ? `<a class="btn btn-wa btn-sm" href="${waUrl}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.btnWa)}: ${esc(j.name)}">${esc(t.btnWa)}</a>` : ""}
+              <button type="button" class="btn btn-outline btn-sm" data-edit-job="${esc(j.id)}" aria-label="${esc(t.btnEdit)}: ${esc(j.name)}">${esc(t.btnEdit)}</button>
+            </div>
+          </td>
+        `;
+        body.appendChild(tr);
+      });
+      syncTableTabIndex("jobsTableWrap");
+    }
+
+    function renderRenewals() {
+      const t = I18N[currentLang];
+      const q = document.getElementById("renSearch").value.trim();
+      const isFiltered = Boolean(q || dueSoonOnly);
+      const sorted = getFilteredRenewals();
+
+      const body = document.getElementById("renewalsBody");
+      const empty = document.getElementById("renewalsEmpty");
+      body.innerHTML = "";
+
+      if (sorted.length === 0) {
+        empty.style.display = "block";
+        empty.textContent = "";
+        if (isFiltered && renewals.length > 0) {
+          empty.appendChild(document.createTextNode(t.emptyFilteredRens + " "));
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-outline btn-sm";
+          btn.textContent = t.btnClearFilters;
+          btn.addEventListener("click", () => {
+            document.getElementById("renSearch").value = "";
+            dueSoonOnly = false;
+            document.getElementById("dueSoonOnlyBtn").setAttribute("aria-pressed", "false");
+            renderAll();
+          });
+          empty.appendChild(btn);
+        } else {
+          empty.textContent = t.emptyNoRens;
+        }
+        syncTableTabIndex("renTableWrap");
+        return;
+      }
+      empty.style.display = "none";
+
+      sorted.forEach(r => {
+        const diff = daysUntil(r.dueDate);
+        let badgeHtml = `<span class="badge b-ok">—</span>`;
+        if (diff !== null) {
+          if (diff < 0) badgeHtml = `<span class="badge b-overdue">${esc(t.dueOverdue)}${Math.abs(diff)}d</span>`;
+          else if (diff === 0) badgeHtml = `<span class="badge b-overdue">${esc(t.dueToday)}</span>`;
+          else if (diff <= 30) badgeHtml = `<span class="badge b-soon">${esc(t.dueIn)}${diff}d</span>`;
+          else badgeHtml = `<span class="badge b-ok">${esc(t.inDays)}${diff}d</span>`;
+        }
+
+        const dispDate = formatDisplayDate(r.dueDate);
+        const prem = Number(r.premium) || 0;
+        const ph = normalizeIndianPhone(r.phone);
+        const waMsg = encodeURIComponent(
+          currentLang === "hi"
+            ? `नमस्ते ${r.name} जी! मुन्ना CSC खौड़ (LIC और बीमा डेस्क) से याद दिलाना है: आपकी ${r.type} (${r.policyNo}) का ₹${prem.toLocaleString("en-IN")} प्रीमियम ${dispDate} को देय है। फोन/WhatsApp: 9419256218`
+            : `Namaste ${r.name}! Reminder from Munna CSC Khour (LIC & Insurance Desk): Your ${r.type} (${r.policyNo}) renewal of Rs. ${prem.toLocaleString("en-IN")} is due on ${dispDate}. Call/WhatsApp 9419256218 to renew smoothly.`
+        );
+        const waUrl = isValidIndianPhone(ph) ? `https://wa.me/91${ph}?text=${waMsg}` : null;
+        const upiUrl = `pay.html?am=${prem}&tn=${encodeURIComponent(r.type + " " + r.policyNo)}&cust=${encodeURIComponent(r.name)}&phone=${encodeURIComponent(ph)}`;
+        const cycLabel = t.cycWords[Number(r.cycle)] || t.cycWords[12];
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td data-label="${esc(t.dlHolder)}">
+            <div class="cust-name">${esc(r.name)}</div>
+            <div class="cust-meta">${ph ? "+91 " + esc(ph) : "—"}</div>
+          </td>
+          <td data-label="${esc(t.dlPolicy)}">
+            <div style="font-weight: 600;">${esc(r.type)}</div>
+            <div class="cust-meta">${esc(r.policyNo)} · ${esc(cycLabel)}</div>
+            ${r.notes ? `<div class="note-line">${esc(r.notes)}</div>` : ""}
+            ${r.lastReminded ? `<div class="reminded-tag">${esc(t.remindedPrefix)} ${esc(ageLabel(r.lastReminded))}</div>` : ""}
+          </td>
+          <td data-label="${esc(t.dlDue)}">
+            <div class="num" style="font-weight: 700;">${esc(dispDate)}</div>
+            ${badgeHtml}
+          </td>
+          <td data-label="${esc(t.dlPrem)}" class="num" style="font-weight: 700;">₹${prem.toLocaleString("en-IN")}</td>
+          <td class="td-actions" data-label="${esc(t.thAct)}">
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-rollover-ren="${esc(r.id)}" aria-label="${esc(t.btnRenewed)}: ${esc(r.name)}">${esc(t.btnRenewed)}</button>
+              <a class="btn btn-outline btn-sm" href="${upiUrl}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.btnUpiQr)}: ${esc(r.name)}">${esc(t.btnUpiQr)}</a>
+              ${waUrl ? `<a class="btn btn-wa btn-sm" data-remind-ren="${esc(r.id)}" href="${waUrl}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.btnWa)}: ${esc(r.name)}">${esc(t.btnWa)}</a>` : ""}
+              <button type="button" class="btn btn-outline btn-sm" data-edit-ren="${esc(r.id)}" aria-label="${esc(t.btnEdit)}: ${esc(r.name)}">${esc(t.btnEdit)}</button>
+            </div>
+          </td>
+        `;
+        body.appendChild(tr);
+      });
+      syncTableTabIndex("renTableWrap");
+    }
+
+    function renderAll() {
+      rebuildCustomerDirectory();
+      renderKPIs();
+      renderJobs();
+      renderRenewals();
+    }
+
+    function applyLang() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = t.docTitle;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      document.getElementById("jobSearch").placeholder = t.phJobSearch;
+      document.getElementById("renSearch").placeholder = t.phRenSearch;
+      document.getElementById("langToggle").textContent = t.toggleBtn;
+      const addLbl = activeTab === "jobs" ? t.addJobBtn : t.addRenBtn;
+      document.getElementById("openAddBtn").textContent = addLbl;
+      document.getElementById("mobileAddBtn").textContent = addLbl;
+      document.getElementById("printSheetTitle").textContent = activeTab === "jobs"
+        ? `${t.brandTitle} — ${t.tabJobsLbl}`
+        : `${t.brandTitle} — ${t.tabRenLbl}`;
+      document.getElementById("printSheetDate").textContent = formatDisplayDate(formatLocalIso(new Date()));
+      updateBackupLabel();
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const isJobs = tab === "jobs";
+      document.body.classList.toggle("tab-renewals", !isJobs);
+      document.getElementById("tabJobs").setAttribute("aria-selected", String(isJobs));
+      document.getElementById("tabJobs").tabIndex = isJobs ? 0 : -1;
+      document.getElementById("tabRenewals").setAttribute("aria-selected", String(!isJobs));
+      document.getElementById("tabRenewals").tabIndex = isJobs ? -1 : 0;
+      document.getElementById("jobsPanel").hidden = !isJobs;
+      document.getElementById("renewalsPanel").hidden = isJobs;
+      const t = I18N[currentLang];
+      const addLbl = isJobs ? t.addJobBtn : t.addRenBtn;
+      document.getElementById("openAddBtn").textContent = addLbl;
+      document.getElementById("mobileAddBtn").textContent = addLbl;
+      document.getElementById("printSheetTitle").textContent = isJobs
+        ? `${t.brandTitle} — ${t.tabJobsLbl}`
+        : `${t.brandTitle} — ${t.tabRenLbl}`;
+      renderKPIs();
+      syncTableTabIndex(isJobs ? "jobsTableWrap" : "renTableWrap");
+    }
+
+    // Strict Modal Focus Trap + Background Inert (including skip-link & toast)
+    function getFocusableIn(container) {
+      return [...container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter(el => el.offsetParent !== null);
+    }
+
+    function setBackgroundInert(flag) {
+      const els = [
+        document.getElementById("skipLink"),
+        document.getElementById("siteHeader"),
+        document.getElementById("mainContent"),
+        document.getElementById("mobileBottomBar"),
+        document.getElementById("toast")
+      ];
+      els.forEach(el => {
+        if (!el) return;
+        if (flag) el.setAttribute("inert", "");
+        else el.removeAttribute("inert");
+      });
+    }
+
+    function clearFormErrors() {
+      ["jobFormError", "renFormError", "collectError"].forEach(id => {
+        const el = document.getElementById(id);
+        el.style.display = "none";
+        el.textContent = "";
+      });
+      document.querySelectorAll("[aria-invalid='true']").forEach(el => {
+        el.removeAttribute("aria-invalid");
+        el.removeAttribute("aria-describedby");
+      });
+    }
+
+    function flagFieldError(errId, inputId, msg) {
+      const err = document.getElementById(errId);
+      err.textContent = msg;
+      err.style.display = "block";
+      const inp = document.getElementById(inputId);
+      if (inp) {
+        inp.setAttribute("aria-invalid", "true");
+        inp.setAttribute("aria-describedby", errId);
+        inp.focus();
+      }
+    }
+
+    function openModal(id, focusId, explicitTrigger) {
+      hideToast();
+      if (!activeModalId) lastTriggerEl = explicitTrigger || document.activeElement;
+      activeModalId = id;
+      setBackgroundInert(true);
+      const m = document.getElementById(id);
+      m.classList.add("open");
+      m.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      setTimeout(() => document.getElementById(focusId)?.focus(), 20);
+    }
+
+    function closeModals(overrideFocusSelector) {
+      if (!activeModalId) return;
+      ["jobModal", "renewalModal", "collectModal", "restoreModal", "helpModal"].forEach(id => {
+        const m = document.getElementById(id);
+        m.classList.remove("open");
+        m.setAttribute("aria-hidden", "true");
+      });
+      pendingRestoreData = null;
+      activeModalId = null;
+      setBackgroundInert(false);
+      document.body.classList.remove("modal-open");
+      const fallbackTrigger = lastTriggerEl;
+      lastTriggerEl = null;
+
+      if (overrideFocusSelector) {
+        const nextFocus = document.querySelector(overrideFocusSelector);
+        if (nextFocus && typeof nextFocus.focus === "function") {
+          nextFocus.focus();
+          return;
+        }
+      }
+      if (fallbackTrigger && document.body.contains(fallbackTrigger) && typeof fallbackTrigger.focus === "function") {
+        fallbackTrigger.focus();
+      } else {
+        document.getElementById("openAddBtn")?.focus();
+      }
+    }
+
+    // Modal Tab Trap
+    document.addEventListener("keydown", (e) => {
+      if (activeModalId && e.key === "Tab") {
+        const box = document.querySelector(`#${activeModalId} .modal-box`);
+        const focusables = getFocusableIn(box);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !box.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    function syncCustomServiceInput() {
+      const sel = document.getElementById("jService").value;
+      document.getElementById("jCustomServiceWrap").style.display = sel === "Other CSC Service" ? "block" : "none";
+    }
+
+    function openJobModal(job) {
+      const t = I18N[currentLang];
+      const form = document.getElementById("jobForm");
+      form.reset();
+      clearFormErrors();
+      autofilledNameFor = "";
+      document.getElementById("jCustomerMatch").style.display = "none";
+      const payHistEl = document.getElementById("jPaymentHistory");
+      payHistEl.style.display = "none";
+      const delBtn = document.getElementById("jModalDeleteBtn");
+      const sel = document.getElementById("jService");
+
+      if (job) {
+        document.getElementById("jobModalTitle").textContent = t.mdlEditJob;
+        document.getElementById("jSubmitBtn").textContent = t.btnUpdateJob;
+        document.getElementById("jEditId").value = job.id;
+        document.getElementById("jName").value = job.name || "";
+        document.getElementById("jPhone").value = normalizeIndianPhone(job.phone);
+        const hasOpt = [...sel.options].some(o => o.value === job.service || o.text === job.service);
+        if (hasOpt) {
+          sel.value = job.service;
+          document.getElementById("jCustomService").value = "";
+        } else {
+          sel.value = "Other CSC Service";
+          document.getElementById("jCustomService").value = job.service || "";
+        }
+        document.getElementById("jRef").value = job.ref || "";
+        document.getElementById("jStatus").value = job.status || "Applied";
+        document.getElementById("jFee").value = job.fee ?? "";
+        document.getElementById("jPaid").value = job.paid ?? 0;
+        const lastMode = Array.isArray(job.payments) && job.payments.length
+          ? job.payments[job.payments.length - 1].mode
+          : (job.paidMode === "UPI" ? "UPI" : "Cash");
+        document.getElementById("jPaidMode").value = lastMode;
+        document.getElementById("jNotes").value = job.notes || "";
+        if (Array.isArray(job.payments) && job.payments.length) {
+          payHistEl.textContent = "Payments: " + job.payments.map(p => `₹${Number(p.amount).toLocaleString("en-IN")} ${p.mode} (${formatDisplayDate(p.date)})`).join(" · ");
+          payHistEl.style.display = "block";
+        }
+        delBtn.style.display = "inline-flex";
+      } else {
+        document.getElementById("jobModalTitle").textContent = t.mdlNewJob;
+        document.getElementById("jSubmitBtn").textContent = t.btnSaveJob;
+        document.getElementById("jEditId").value = "";
+        document.getElementById("jPaid").value = "0";
+        document.getElementById("jPaidMode").value = "Cash";
+        document.getElementById("jCustomService").value = "";
+        delBtn.style.display = "none";
+      }
+      syncCustomServiceInput();
+      openModal("jobModal", job ? "jName" : "jPhone");
+    }
+
+    function openRenewalModal(ren) {
+      const t = I18N[currentLang];
+      const form = document.getElementById("renewalForm");
+      form.reset();
+      clearFormErrors();
+      const delBtn = document.getElementById("rModalDeleteBtn");
+      if (ren) {
+        document.getElementById("renewalModalTitle").textContent = t.mdlEditRen;
+        document.getElementById("rSubmitBtn").textContent = t.btnUpdateRen;
+        document.getElementById("rEditId").value = ren.id;
+        document.getElementById("rName").value = ren.name || "";
+        document.getElementById("rPhone").value = normalizeIndianPhone(ren.phone);
+        document.getElementById("rType").value = ren.type || "LIC Life Policy";
+        document.getElementById("rPolicyNo").value = ren.policyNo || "";
+        document.getElementById("rDueDate").value = ren.dueDate || todayPlusLocal(30);
+        document.getElementById("rCycle").value = String(ren.cycle || 12);
+        document.getElementById("rPremium").value = ren.premium ?? "";
+        document.getElementById("rNotes").value = ren.notes || "";
+        delBtn.style.display = "inline-flex";
+      } else {
+        document.getElementById("renewalModalTitle").textContent = t.mdlNewRen;
+        document.getElementById("rSubmitBtn").textContent = t.btnSaveRen;
+        document.getElementById("rEditId").value = "";
+        document.getElementById("rDueDate").value = todayPlusLocal(30);
+        document.getElementById("rCycle").value = "12";
+        delBtn.style.display = "none";
+      }
+      openModal("renewalModal", ren ? "rName" : "rPhone");
+    }
+
+    function updateCollectUpiHref(job) {
+      const raw = Number(document.getElementById("cAmount").value);
+      const fee = Number(job.fee) || 0;
+      const bal = Math.max(0, fee - Math.max(0, Number(job.paid) || 0));
+      const amt = (!isNaN(raw) && raw > 0) ? raw : bal;
+      document.getElementById("collectUpiLink").href = `pay.html?am=${amt}&tn=${encodeURIComponent(job.service + (job.ref ? " " + job.ref : ""))}&cust=${encodeURIComponent(job.name)}&phone=${encodeURIComponent(job.phone)}`;
+    }
+
+    function openCollectModal(job) {
+      clearFormErrors();
+      const fee = Number(job.fee) || 0;
+      const paid = Math.max(0, Number(job.paid) || 0);
+      const bal = Math.max(0, fee - paid);
+      document.getElementById("cJobId").value = job.id;
+      document.getElementById("collectSummary").textContent = `${job.name} — ${job.service}. Pending balance: ₹${bal.toLocaleString("en-IN")} (of ₹${fee.toLocaleString("en-IN")}).`;
+      const amtInput = document.getElementById("cAmount");
+      amtInput.value = bal;
+      amtInput.max = bal;
+      document.querySelector('input[name="cMode"][value="Cash"]').checked = true;
+      updateCollectUpiHref(job);
+      openModal("collectModal", "cAmount");
+    }
+
+    // Datalist Extraction ("9419112233 — Rajesh Sharma" -> "9419112233") & Returning Autofill
+    function handleCustomerPhoneInput(phoneEl, nameEl, matchHintEl, editId) {
+      const raw = phoneEl.value;
+      if (raw.includes(" — ")) {
+        const extracted = normalizeIndianPhone(raw.split(" — ")[0]);
+        phoneEl.value = extracted;
+      }
+      const ph = normalizeIndianPhone(phoneEl.value);
+      const knownName = isValidIndianPhone(ph) ? knownCustomersMap.get(ph) : null;
+
+      if (autofilledNameFor && ph !== autofilledNameFor && nameEl.value === knownCustomersMap.get(autofilledNameFor)) {
+        nameEl.value = "";
+        autofilledNameFor = "";
+      }
+
+      if (knownName) {
+        if (!nameEl.value.trim()) {
+          nameEl.value = knownName;
+          autofilledNameFor = ph;
+        }
+        if (matchHintEl) {
+          const activeJobs = jobs.filter(j => String(j.id) !== String(editId) && normalizeIndianPhone(j.phone) === ph && j.status !== "Delivered").length;
+          matchHintEl.textContent = `Returning customer: ${knownName}${activeJobs ? ` (${activeJobs} active job${activeJobs > 1 ? "s" : ""})` : ""}`;
+          matchHintEl.style.display = "block";
+        }
+      } else if (matchHintEl) {
+        matchHintEl.style.display = "none";
+      }
+    }
+
+    document.getElementById("jPhone").addEventListener("input", () => {
+      handleCustomerPhoneInput(
+        document.getElementById("jPhone"),
+        document.getElementById("jName"),
+        document.getElementById("jCustomerMatch"),
+        document.getElementById("jEditId").value
+      );
+    });
+
+    document.getElementById("rPhone").addEventListener("input", () => {
+      handleCustomerPhoneInput(
+        document.getElementById("rPhone"),
+        document.getElementById("rName"),
+        null,
+        document.getElementById("rEditId").value
+      );
+    });
+
+    document.getElementById("jService").addEventListener("change", syncCustomServiceInput);
+
+    document.getElementById("jFeePresets").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-fee]");
+      if (!btn) return;
+      document.getElementById("jFee").value = btn.dataset.fee;
+    });
+
+    document.getElementById("jFullPaidBtn").addEventListener("click", () => {
+      const feeVal = document.getElementById("jFee").value;
+      if (feeVal !== "") document.getElementById("jPaid").value = feeVal;
+    });
+
+    document.getElementById("cAmount").addEventListener("input", () => {
+      const job = jobs.find(j => String(j.id) === document.getElementById("cJobId").value);
+      if (job) updateCollectUpiHref(job);
+    });
+
+    // Event Delegation on Tables
+    document.getElementById("jobsBody").addEventListener("change", (e) => {
+      const sel = e.target.closest("[data-job-status]");
+      if (!sel) return;
+      const t = I18N[currentLang];
+      const id = sel.dataset.jobStatus;
+      const job = jobs.find(j => String(j.id) === id);
+      if (!job) return;
+      const prevStatus = job.status;
+      job.status = sel.value;
+      persist();
+      document.querySelector(`[data-job-status="${CSS.escape(String(id))}"]`)?.focus();
+      const wa = buildJobWaUrl(job);
+      if (job.status === "Ready" && wa) {
+        showToast(`${job.name} → ${t.stOptReady}`, { label: t.toastNotifyWa, href: wa });
+      } else {
+        showToast(`${job.name} → ${job.status}`, {
+          label: t.toastUndo,
+          onClick: () => { job.status = prevStatus; persist(); }
+        });
+      }
+    });
+
+    document.getElementById("jobsBody").addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit-job]");
+      if (editBtn) {
+        const job = jobs.find(j => String(j.id) === editBtn.dataset.editJob);
+        if (job) openJobModal(job);
+        return;
+      }
+      const collectBtn = e.target.closest("[data-collect-job]");
+      if (collectBtn) {
+        const job = jobs.find(j => String(j.id) === collectBtn.dataset.collectJob);
+        if (job) openCollectModal(job);
+      }
+    });
+
+    document.getElementById("renewalsBody").addEventListener("click", (e) => {
+      const t = I18N[currentLang];
+      const editBtn = e.target.closest("[data-edit-ren]");
+      if (editBtn) {
+        const r = renewals.find(x => String(x.id) === editBtn.dataset.editRen);
+        if (r) openRenewalModal(r);
+        return;
+      }
+      const rollBtn = e.target.closest("[data-rollover-ren]");
+      if (rollBtn) {
+        const id = rollBtn.dataset.rolloverRen;
+        const r = renewals.find(x => String(x.id) === id);
+        if (!r) return;
+        const prevDate = r.dueDate;
+        r.dueDate = addMonthsLocal(r.dueDate, r.cycle || 12);
+        persist();
+        document.querySelector(`[data-rollover-ren="${CSS.escape(String(id))}"]`)?.focus();
+        showToast(`${r.name}: ${formatDisplayDate(r.dueDate)}`, {
+          label: t.toastUndo,
+          onClick: () => { r.dueDate = prevDate; persist(); }
+        });
+        return;
+      }
+      const remLink = e.target.closest("[data-remind-ren]");
+      if (remLink) {
+        const r = renewals.find(x => String(x.id) === remLink.dataset.remindRen);
+        if (r) {
+          r.lastReminded = formatLocalIso(new Date());
+          persist();
+        }
+      }
+    });
+
+    // Job Form Submit (Preserves payments[] history & updates before closing for clean focus restoration)
+    document.getElementById("jobForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearFormErrors();
+      const t = I18N[currentLang];
+
+      const phone = normalizeIndianPhone(document.getElementById("jPhone").value);
+      const name = document.getElementById("jName").value.trim();
+      const rawService = document.getElementById("jService").value;
+      const customService = document.getElementById("jCustomService").value.trim();
+      const service = rawService === "Other CSC Service" ? customService : rawService;
+      const fee = Number(document.getElementById("jFee").value);
+      const paid = Number(document.getElementById("jPaid").value || 0);
+      const chosenMode = document.getElementById("jPaidMode").value === "UPI" ? "UPI" : "Cash";
+
+      if (!isValidIndianPhone(phone)) return flagFieldError("jobFormError", "jPhone", t.errPhone);
+      if (!name) return flagFieldError("jobFormError", "jName", t.errName);
+      if (rawService === "Other CSC Service" && !customService) return flagFieldError("jobFormError", "jCustomService", t.errCustomSvc);
+      if (isNaN(fee) || fee < 0 || document.getElementById("jFee").value === "") return flagFieldError("jobFormError", "jFee", t.errFee);
+      if (isNaN(paid) || paid < 0 || paid > fee) return flagFieldError("jobFormError", "jPaid", t.errPaid);
+
+      const editId = document.getElementById("jEditId").value;
+      const today = formatLocalIso(new Date());
+      const baseFields = {
+        name,
+        phone,
+        service,
+        ref: document.getElementById("jRef").value.trim(),
+        status: document.getElementById("jStatus").value,
+        fee,
+        paid,
+        notes: document.getElementById("jNotes").value.trim(),
+        isDemo: false
+      };
+
+      let savedId = editId;
+      if (editId) {
+        jobs = jobs.map(j => {
+          if (String(j.id) !== editId) return j;
+          const prevPaid = Math.max(0, Number(j.paid) || 0);
+          let payments = Array.isArray(j.payments) ? j.payments.map(p => ({ ...p })) : [];
+          let paidAt = j.paidAt || "";
+
+          if (paid > prevPaid) {
+            payments.push({ amount: paid - prevPaid, mode: chosenMode, date: today });
+            paidAt = today;
+          } else if (paid < prevPaid) {
+            let excess = prevPaid - paid;
+            while (excess > 0 && payments.length) {
+              const last = payments[payments.length - 1];
+              if (last.amount <= excess) {
+                excess -= last.amount;
+                payments.pop();
+              } else {
+                last.amount -= excess;
+                excess = 0;
+              }
+            }
+            if (paid > 0 && !payments.length) payments.push({ amount: paid, mode: chosenMode, date: paidAt || j.createdAt || today });
+            if (paid === 0) paidAt = "";
+          } else if (paid > 0 && payments.length) {
+            // Sync mode when user flips Cash <-> UPI without changing paid amount
+            payments[payments.length - 1].mode = chosenMode;
+          }
+          return { ...j, ...baseFields, paidAt, payments, paidMode: summarizeModes(payments, chosenMode) };
+        });
+        persist();
+        closeModals(`[data-edit-job="${CSS.escape(String(savedId))}"]`);
+        showToast(`${name} — updated`);
+      } else {
+        savedId = uid();
+        const payments = paid > 0 ? [{ amount: paid, mode: chosenMode, date: today }] : [];
+        jobs.unshift({ id: savedId, createdAt: today, ...baseFields, paidAt: paid > 0 ? today : "", payments, paidMode: chosenMode });
+        persist();
+        closeModals(`[data-edit-job="${CSS.escape(String(savedId))}"]`);
+        showToast(`${name} — saved`);
+      }
+    });
+
+    document.getElementById("jModalDeleteBtn").addEventListener("click", () => {
+      const t = I18N[currentLang];
+      const editId = document.getElementById("jEditId").value;
+      const idx = jobs.findIndex(j => String(j.id) === editId);
+      if (idx === -1) return;
+      const removed = jobs[idx];
+      jobs.splice(idx, 1);
+      persist();
+      const nextRowBtn = jobs[idx] ? `[data-edit-job="${CSS.escape(String(jobs[idx].id))}"]` : "#openAddBtn";
+      closeModals(nextRowBtn);
+      showToast(`Deleted ${removed.name}`, {
+        label: t.toastUndo,
+        onClick: () => { jobs.splice(idx, 0, removed); persist(); }
+      });
+    });
+
+    // Renewal Form Submit
+    document.getElementById("renewalForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearFormErrors();
+      const t = I18N[currentLang];
+
+      const phone = normalizeIndianPhone(document.getElementById("rPhone").value);
+      const name = document.getElementById("rName").value.trim();
+      const policyNo = document.getElementById("rPolicyNo").value.trim();
+      const dueDate = document.getElementById("rDueDate").value;
+      const premium = Number(document.getElementById("rPremium").value);
+
+      if (!isValidIndianPhone(phone)) return flagFieldError("renFormError", "rPhone", t.errPhone);
+      if (!name) return flagFieldError("renFormError", "rName", t.errHolderName);
+      if (!policyNo) return flagFieldError("renFormError", "rPolicyNo", t.errPolNo);
+      if (!dueDate) return flagFieldError("renFormError", "rDueDate", t.errDueDate);
+      if (isNaN(premium) || premium < 0 || document.getElementById("rPremium").value === "") return flagFieldError("renFormError", "rPremium", t.errPrem);
+
+      const editId = document.getElementById("rEditId").value;
+      const payload = {
+        name,
+        phone,
+        type: document.getElementById("rType").value,
+        policyNo,
+        dueDate,
+        cycle: Number(document.getElementById("rCycle").value || 12),
+        premium,
+        notes: document.getElementById("rNotes").value.trim(),
+        isDemo: false
+      };
+
+      let savedId = editId;
+      if (editId) {
+        renewals = renewals.map(r => String(r.id) === editId ? { ...r, ...payload } : r);
+        persist();
+        closeModals(`[data-edit-ren="${CSS.escape(String(savedId))}"]`);
+        showToast(`${name} — updated`);
+      } else {
+        savedId = uid();
+        renewals.unshift({ id: savedId, lastReminded: "", ...payload });
+        persist();
+        closeModals(`[data-edit-ren="${CSS.escape(String(savedId))}"]`);
+        showToast(`${name} — saved`);
+      }
+    });
+
+    document.getElementById("rModalDeleteBtn").addEventListener("click", () => {
+      const t = I18N[currentLang];
+      const editId = document.getElementById("rEditId").value;
+      const idx = renewals.findIndex(r => String(r.id) === editId);
+      if (idx === -1) return;
+      const removed = renewals[idx];
+      renewals.splice(idx, 1);
+      persist();
+      const nextRowBtn = renewals[idx] ? `[data-edit-ren="${CSS.escape(String(renewals[idx].id))}"]` : "#openAddBtn";
+      closeModals(nextRowBtn);
+      showToast(`Deleted ${removed.name}`, {
+        label: t.toastUndo,
+        onClick: () => { renewals.splice(idx, 0, removed); persist(); }
+      });
+    });
+
+    // Collect Payment Submit (Explicit Cash/UPI Radio — Enter respects chosen mode!)
+    document.getElementById("collectForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearFormErrors();
+      const t = I18N[currentLang];
+      const id = document.getElementById("cJobId").value;
+      const job = jobs.find(j => String(j.id) === id);
+      if (!job) return;
+      const amt = Number(document.getElementById("cAmount").value);
+      const bal = Math.max(0, (Number(job.fee) || 0) - Math.max(0, Number(job.paid) || 0));
+      if (isNaN(amt) || amt <= 0 || amt > bal) {
+        return flagFieldError("collectError", "cAmount", `₹1 – ₹${bal}`);
+      }
+      const mode = document.querySelector('input[name="cMode"]:checked')?.value === "UPI" ? "UPI" : "Cash";
+      const prev = { paid: job.paid, paidMode: job.paidMode, paidAt: job.paidAt, payments: Array.isArray(job.payments) ? [...job.payments] : [] };
+      const today = formatLocalIso(new Date());
+      job.paid = Math.max(0, Number(job.paid) || 0) + amt;
+      job.paidAt = today;
+      job.payments = [...prev.payments, { amount: amt, mode, date: today }];
+      job.paidMode = summarizeModes(job.payments, mode);
+      persist();
+      closeModals(`[data-edit-job="${CSS.escape(String(job.id))}"]`);
+      showToast(`Collected ₹${amt.toLocaleString("en-IN")} (${mode}) — ${job.name}`, {
+        label: t.toastUndo,
+        onClick: () => {
+          job.paid = prev.paid;
+          job.paidMode = prev.paidMode;
+          job.paidAt = prev.paidAt;
+          job.payments = prev.payments;
+          persist();
+        }
+      });
+    });
+
+    // Safe Demo Removal
+    document.getElementById("removeDemoBtn").addEventListener("click", () => {
+      const t = I18N[currentLang];
+      const removedJobs = jobs.filter(j => j.isDemo);
+      const removedRens = renewals.filter(r => r.isDemo);
+      jobs = jobs.filter(j => !j.isDemo);
+      renewals = renewals.filter(r => !r.isDemo);
+      persist();
+      showToast("Sample rows removed.", {
+        label: t.toastUndo,
+        onClick: () => {
+          jobs = [...removedJobs, ...jobs];
+          renewals = [...removedRens, ...renewals];
+          persist();
+        }
+      });
+    });
+
+    // Data Menu Popover with Full Keyboard ARIA Navigation & Esc Focus Restoration
+    const dataMenuBtn = document.getElementById("dataMenuBtn");
+    const dataDropdown = document.getElementById("dataDropdown");
+    const menuItems = [...dataDropdown.querySelectorAll('[role="menuitem"]')];
+
+    function closeDataMenu(restoreFocus) {
+      dataDropdown.classList.remove("open");
+      dataMenuBtn.setAttribute("aria-expanded", "false");
+      if (restoreFocus) dataMenuBtn.focus();
+    }
+
+    dataMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = dataDropdown.classList.toggle("open");
+      dataMenuBtn.setAttribute("aria-expanded", String(open));
+      if (open && menuItems.length) menuItems[0].focus();
+    });
+
+    dataDropdown.addEventListener("keydown", (e) => {
+      const idx = menuItems.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        menuItems[(idx + 1) % menuItems.length].focus();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        menuItems[(idx - 1 + menuItems.length) % menuItems.length].focus();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        menuItems[0].focus();
+      } else if (e.key === "End") {
+        e.preventDefault();
+        menuItems[menuItems.length - 1].focus();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeDataMenu(true);
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".data-menu-wrap")) closeDataMenu(false);
+    });
+
+    document.getElementById("backupJsonBtn").addEventListener("click", () => {
+      closeDataMenu(true);
+      const snap = { version: 2, exportedAt: new Date().toISOString(), jobs, renewals };
+      const blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `munna-csc-backup-${formatLocalIso(new Date())}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const stamp = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      try { localStorage.setItem(BACKUP_KEY, `${formatDisplayDate(formatLocalIso(new Date()))} ${stamp}`); } catch (_) {}
+      updateBackupLabel();
+      showToast("Backup JSON downloaded!");
+    });
+
+    document.getElementById("restoreJsonBtn").addEventListener("click", () => {
+      closeDataMenu(false);
+      document.getElementById("restoreFileInput").click();
+    });
+
+    document.getElementById("restoreFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onerror = () => showToast("Could not read selected file.");
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          if (!data || !Array.isArray(data.jobs) || !Array.isArray(data.renewals)) {
+            throw new Error("Missing arrays");
+          }
+          const cleanJobs = data.jobs.map(sanitizeJob).filter(Boolean);
+          const cleanRens = data.renewals.map(sanitizeRenewal).filter(Boolean);
+          pendingRestoreData = { jobs: cleanJobs, renewals: cleanRens };
+          const expStamp = data.exportedAt ? `\nBackup date: ${new Date(data.exportedAt).toLocaleString("en-IN")}` : "";
+          document.getElementById("restorePreviewText").textContent =
+            `Current desk: ${jobs.length} applications, ${renewals.length} policies.\nBackup file: ${cleanJobs.length} applications, ${cleanRens.length} policies.${expStamp}`;
+          openModal("restoreModal", "restoreMergeBtn", dataMenuBtn);
+        } catch (_) {
+          showToast("Invalid JSON backup (choose a .json backup file, not CSV).");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("restoreMergeBtn").addEventListener("click", () => {
+      if (!pendingRestoreData) return;
+      const t = I18N[currentLang];
+      const prevJobs = [...jobs];
+      const prevRens = [...renewals];
+      const existingJobIds = new Set(jobs.map(j => String(j.id)));
+      const existingRenIds = new Set(renewals.map(r => String(r.id)));
+      const addedJobs = pendingRestoreData.jobs.filter(j => !existingJobIds.has(String(j.id)));
+      const addedRens = pendingRestoreData.renewals.filter(r => !existingRenIds.has(String(r.id)));
+      const skipped = (pendingRestoreData.jobs.length - addedJobs.length) + (pendingRestoreData.renewals.length - addedRens.length);
+      jobs = [...addedJobs, ...jobs];
+      renewals = [...addedRens, ...renewals];
+      persist();
+      closeModals("#dataMenuBtn");
+      showToast(`Merged +${addedJobs.length} jobs, +${addedRens.length} policies${skipped ? ` (${skipped} existing skipped)` : ""}.`, {
+        label: t.toastUndo,
+        onClick: () => { jobs = prevJobs; renewals = prevRens; persist(); }
+      });
+    });
+
+    document.getElementById("restoreReplaceBtn").addEventListener("click", () => {
+      if (!pendingRestoreData) return;
+      const t = I18N[currentLang];
+      const prevJobs = [...jobs];
+      const prevRens = [...renewals];
+      jobs = pendingRestoreData.jobs;
+      renewals = pendingRestoreData.renewals;
+      persist();
+      closeModals("#dataMenuBtn");
+      showToast(`Replaced with ${jobs.length} jobs & ${renewals.length} policies.`, {
+        label: t.toastUndo,
+        onClick: () => { jobs = prevJobs; renewals = prevRens; persist(); }
+      });
+    });
+
+    // Filtered UTF-8 BOM CSV Export
+    function csvCell(v) {
+      let s = String(v ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      closeDataMenu(true);
+      const targetJobs = getFilteredJobs();
+      const targetRens = getFilteredRenewals();
+      const rows = activeTab === "jobs"
+        ? [["Date","Name","Phone","Service","Ref","Stage","Fee","Paid","Modes","Balance","Notes"], ...targetJobs.map(j => {
+            const fee = Number(j.fee) || 0;
+            const paid = Math.min(fee, Math.max(0, Number(j.paid) || 0));
+            return [j.createdAt || "", j.name, j.phone, j.service, j.ref || "", j.status, fee, paid, summarizeModes(j.payments, j.paidMode), Math.max(0, fee - paid), j.notes || ""];
+          })]
+        : [["Name","Phone","Type","PolicyNo","DueDate","CycleMonths","Premium","LastReminded","Notes"], ...targetRens.map(r => [r.name, r.phone, r.type, r.policyNo, r.dueDate, r.cycle || 12, Number(r.premium) || 0, r.lastReminded || "", r.notes || ""])];
+      const csv = "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `munna-csc-${activeTab}-${formatLocalIso(new Date())}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Exported ${rows.length - 1} ${activeTab} row(s) to CSV.`);
+    });
+
+    document.getElementById("printSheetBtn").addEventListener("click", () => {
+      closeDataMenu(false);
+      window.print();
+    });
+
+    // Consistent Clickable KPI Filters (reset todayOnly; toggle cleanly on repeat click)
+    document.getElementById("kpiPendingBtn").addEventListener("click", () => {
+      const wasActive = document.getElementById("kpiPendingBtn").getAttribute("aria-pressed") === "true";
+      switchTab("jobs");
+      balanceOnly = false; todayOnly = false;
+      document.getElementById("balanceOnlyBtn").setAttribute("aria-pressed", "false");
+      document.getElementById("todayOnlyBtn").setAttribute("aria-pressed", "false");
+      document.getElementById("jobStatusFilter").value = wasActive ? "all" : "pending";
+      renderAll();
+    });
+
+    document.getElementById("kpiReadyBtn").addEventListener("click", () => {
+      const wasActive = document.getElementById("kpiReadyBtn").getAttribute("aria-pressed") === "true";
+      switchTab("jobs");
+      balanceOnly = false; todayOnly = false;
+      document.getElementById("balanceOnlyBtn").setAttribute("aria-pressed", "false");
+      document.getElementById("todayOnlyBtn").setAttribute("aria-pressed", "false");
+      document.getElementById("jobStatusFilter").value = wasActive ? "all" : "Ready";
+      renderAll();
+    });
+
+    document.getElementById("kpiBalanceBtn").addEventListener("click", () => {
+      const wasActive = document.getElementById("kpiBalanceBtn").getAttribute("aria-pressed") === "true";
+      switchTab("jobs");
+      todayOnly = false;
+      document.getElementById("todayOnlyBtn").setAttribute("aria-pressed", "false");
+      document.getElementById("jobStatusFilter").value = "all";
+      balanceOnly = !wasActive;
+      document.getElementById("balanceOnlyBtn").setAttribute("aria-pressed", String(balanceOnly));
+      renderAll();
+    });
+
+    document.getElementById("kpiRenewalsBtn").addEventListener("click", () => {
+      const wasActive = document.getElementById("kpiRenewalsBtn").getAttribute("aria-pressed") === "true";
+      switchTab("renewals");
+      dueSoonOnly = !wasActive;
+      document.getElementById("dueSoonOnlyBtn").setAttribute("aria-pressed", String(dueSoonOnly));
+      renderAll();
+    });
+
+    // Toolbar, Tabs, Lang & Help
+    document.getElementById("tabJobs").addEventListener("click", () => switchTab("jobs"));
+    document.getElementById("tabRenewals").addEventListener("click", () => switchTab("renewals"));
+    document.querySelector(".mode-tabs").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        switchTab(activeTab === "jobs" ? "renewals" : "jobs");
+        document.getElementById(activeTab === "jobs" ? "tabJobs" : "tabRenewals").focus();
+      }
+    });
+
+    document.getElementById("todayOnlyBtn").addEventListener("click", (e) => {
+      todayOnly = !todayOnly;
+      e.currentTarget.setAttribute("aria-pressed", String(todayOnly));
+      renderAll();
+    });
+    document.getElementById("balanceOnlyBtn").addEventListener("click", (e) => {
+      balanceOnly = !balanceOnly;
+      e.currentTarget.setAttribute("aria-pressed", String(balanceOnly));
+      renderAll();
+    });
+    document.getElementById("dueSoonOnlyBtn").addEventListener("click", (e) => {
+      dueSoonOnly = !dueSoonOnly;
+      e.currentTarget.setAttribute("aria-pressed", String(dueSoonOnly));
+      renderAll();
+    });
+
+    const handleNewClick = () => {
+      if (activeTab === "jobs") openJobModal(null);
+      else openRenewalModal(null);
+    };
+    document.getElementById("openAddBtn").addEventListener("click", handleNewClick);
+    document.getElementById("mobileAddBtn").addEventListener("click", handleNewClick);
+
+    document.getElementById("helpBtn").addEventListener("click", () => openModal("helpModal", "helpModalCloseBtn"));
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch (_) {}
+      applyLang();
+      showToast(currentLang === "hi" ? "हिंदी भाषा चालू की गई" : "Switched to English");
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach(b => b.addEventListener("click", () => closeModals()));
+    document.querySelectorAll(".modal-bg").forEach(bg => {
+      bg.addEventListener("click", (e) => { if (e.target === bg) closeModals(); });
+    });
+
+    document.getElementById("jobSearch").addEventListener("input", renderJobs);
+    document.getElementById("jobStatusFilter").addEventListener("change", () => { renderKPIs(); renderJobs(); });
+    document.getElementById("renSearch").addEventListener("input", renderRenewals);
+
+    window.addEventListener("resize", () => {
+      syncTableTabIndex(activeTab === "jobs" ? "jobsTableWrap" : "renTableWrap");
+    });
+
+    // Guarded Global Keyboard Accelerators
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (activeModalId) closeModals();
+        else if (dataDropdown.classList.contains("open")) closeDataMenu(true);
+        return;
+      }
+      if (activeModalId || e.ctrlKey || e.metaKey || e.altKey) return;
+      const inField = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
+      if (inField) return;
+
+      if (e.key === "/") {
+        e.preventDefault();
+        document.getElementById(activeTab === "jobs" ? "jobSearch" : "renSearch").focus();
+      } else if (e.key.toLowerCase() === "n") {
+        e.preventDefault();
+        handleNewClick();
+      } else if (e.key === "1") {
+        switchTab("jobs");
+      } else if (e.key === "2") {
+        switchTab("renewals");
+      }
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>

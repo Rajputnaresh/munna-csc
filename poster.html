@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Munna CSC Khour — Printable A4 Shop Counter Poster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif;
+      background: #E5E0D5;
+      color: #0F172A;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid #0B192C;
+      background: #0B192C;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-ghost { background: #fff; color: #0B192C; }
+
+    .poster {
+      width: 210mm;
+      min-height: 297mm;
+      background: #FAF9F6;
+      border: 3px solid #0B192C;
+      border-radius: 10px;
+      padding: 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(11, 25, 44, 0.18);
+    }
+
+    .top-banner {
+      background: #0B192C;
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 4px solid #C88A2E;
+    }
+
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .banner-emblem {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      border: 2px solid #F4C46B;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .banner-owner {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 2.5px solid #F4C46B;
+      object-fit: cover;
+      object-position: 50% 25%;
+      flex-shrink: 0;
+    }
+
+    .top-banner h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2.05rem;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+    }
+
+    .top-banner .sub {
+      color: #F4C46B;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .p-box {
+      background: #fff;
+      border: 1.5px solid #E5E0D5;
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .p-box.span2 { grid-column: 1 / -1; }
+
+    .p-head {
+      font-family: "Fraunces", serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0B192C;
+      border-bottom: 1.5px solid #F3EFE6;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+    }
+
+    .p-list {
+      list-style: none;
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: #1E293B;
+    }
+    .p-list li { padding-left: 14px; position: relative; }
+    .p-list li::before { content: "✓"; position: absolute; left: 0; color: #16A34A; font-weight: 800; }
+
+    .p-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1E293B;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 12px;
+    }
+
+    .qr-box {
+      background: #fff;
+      border: 2px solid #0B192C;
+      border-radius: 12px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .qr-box img {
+      width: 96px;
+      height: 96px;
+      border-radius: 8px;
+      border: 1px solid #E5E0D5;
+      padding: 3px;
+      background: #fff;
+    }
+
+    .qr-title { font-weight: 800; font-size: 0.85rem; color: #0B192C; }
+    .qr-hi { font-size: 0.7rem; color: #526071; }
+    .qr-meta { font-size: 0.72rem; font-weight: 700; color: #16A34A; word-break: break-all; }
+
+    .foot {
+      background: #0B192C;
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .foot-time { font-size: 0.88rem; font-weight: 700; }
+    .foot-addr { font-size: 0.78rem; color: #CBD5E1; margin-top: 2px; }
+    .foot-phone { font-family: "Fraunces", serif; font-size: 1.55rem; font-weight: 700; color: #F4C46B; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .poster { box-shadow: none; width: 100%; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn btn-ghost" href="index.html">← Back to Website</a>
+    <a class="btn btn-ghost" href="pay.html">Dynamic UPI QR</a>
+    <a class="btn btn-ghost" href="counter.html">Counter CRM</a>
+    <button class="btn" onclick="window.print()">Print / Save as PDF (A4)</button>
+  </div>
+
+  <div class="poster">
+    <div class="top-banner">
+      <div class="banner-left">
+        <svg class="banner-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Munna CSC Khour Logo">
+          <rect width="64" height="64" fill="#0B192C"/>
+          <path d="M32 7L53 15.5V31.5C53 44.5 44 54.8 32 58C20 54.8 11 44.5 11 31.5V15.5L32 7Z" fill="#13294B" stroke="#E5A93B" stroke-width="2.6"/>
+          <path d="M21 41V22.5L32 33L43 22.5V41" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="46" cy="46" r="7.5" fill="#16A34A" stroke="#0B192C" stroke-width="2"/>
+          <path d="M43 46.2L45.1 48.3L49.4 44" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>MUNNA CSC KHOUR</h1>
+          <div class="sub">Government Authorized Aadhaar Center • CSC Digital Seva • Authorized LIC Agent</div>
+        </div>
+      </div>
+      <img class="banner-owner" src="assets/owner-munna.jpg?v=3" alt="Munna — Authorized CSC & LIC Agent" />
+    </div>
+
+    <div class="pillars">
+      <div class="p-box">
+        <div class="p-head">Government &amp; Identity Services</div>
+        <ul class="p-list">
+          <li><strong>Authorized Aadhaar:</strong> New, Biometric, Address &amp; Mobile</li>
+          <li><strong>PAN Card (NSDL/UTIITSL)</strong> &amp; Fresh/Renewal Passport</li>
+          <li><strong>Tehsil &amp; Revenue:</strong> Domicile, SC/ST/OBC/EWS, Income, Land</li>
+          <li><strong>SPARSH Defence Pension</strong> &amp; Jeevan Pramaan (DLC)</li>
+          <li><strong>Health &amp; Welfare:</strong> Ayushman, ABHA, e-Shram, UDID</li>
+          <li><strong>Voter ID</strong> (EPIC) &amp; <strong>Ration Card (JKPDS)</strong> e-KYC</li>
+        </ul>
+      </div>
+
+      <div class="p-box">
+        <div class="p-head">Online Applications &amp; Payments</div>
+        <ul class="p-list">
+          <li><strong>Recruitment Forms:</strong> JKSSB, JKPSC, SSC, IBPS, RRB, Agniveer</li>
+          <li><strong>Admissions:</strong> Sainik School, NVS, Jammu/Cluster Univ, IGNOU</li>
+          <li><strong>Utility Bills:</strong> JPDCL Electricity, Water, Mobile/DTH, FASTag</li>
+          <li><strong>Parivahan:</strong> Token Tax, e-Challan, Driving License &amp; RC</li>
+          <li><strong>PM-KISAN</strong> Registration &amp; Biometric e-KYC</li>
+        </ul>
+      </div>
+
+      <div class="p-box">
+        <div class="p-head">Financial, LIC &amp; Taxation</div>
+        <ul class="p-list">
+          <li><strong>LIC Agent:</strong> New Policies, Premium Payment &amp; Revival</li>
+          <li><strong>Insurance:</strong> 2W, 4W, Commercial Vehicle &amp; Health</li>
+          <li><strong>Taxation:</strong> Income Tax Return (ITR) &amp; GST Assistance</li>
+          <li><strong>AePS Banking:</strong> Cash Withdrawal, Balance &amp; Money Transfer</li>
+        </ul>
+      </div>
+
+      <div class="p-box">
+        <div class="p-head">Travel, Printing &amp; Document Studio</div>
+        <ul class="p-list">
+          <li><strong>Travel:</strong> Domestic/Intl Flights, IRCTC Train, Bus &amp; Hotels</li>
+          <li><strong>Print &amp; Scan:</strong> Color/B&amp;W Print, Photo Print, Bulk Photocopy</li>
+          <li><strong>Portal Digital Work:</strong> PDF Resize, Photo/Signature Formatting</li>
+          <li><strong>All PVC Cards:</strong> Aadhaar PVC, PAN PVC, Voter, DL, RC, Ayushman &amp; Custom ID</li>
+          <li><strong>Finishing:</strong> Lamination &amp; Spiral Binding</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qr-grid">
+      <div class="qr-box" style="border-color: #C88A2E;">
+        <div class="qr-title">SBI UPI Scan &amp; Pay</div>
+        <div class="qr-hi">BHIM • GPay • PhonePe • Paytm</div>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3DSBIBHIM.INSTANT60130926539525412%40sbipay%26pn%3DMunna%2520CSC%2520Khour%26cu%3DINR%26tn%3DMunna%2520CSC%2520Payment%26mode%3D01%26orgid%3D180080%26purpose%3D00" alt="SBI UPI QR" />
+        <div class="qr-meta" style="color: #0B192C;">SBIBHIM...5412@sbipay</div>
+      </div>
+
+      <div class="qr-box">
+        <div class="qr-title">WhatsApp Documents</div>
+        <div class="qr-hi">प्रिंट या फॉर्म के लिए फाइल भेजें</div>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/919419256218" alt="WhatsApp QR" />
+        <div class="qr-meta">+91 9419256218</div>
+      </div>
+
+      <div class="qr-box">
+        <div class="qr-title">Google Maps &amp; 5★</div>
+        <div class="qr-hi">लोकेशन और रिव्यू के लिए स्कैन करें</div>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://share.google/CBUksULEj8CdGu1ei" alt="Google Maps QR" />
+        <div class="qr-meta" style="color: #0B192C;">Munna CSC, Khour</div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div>
+        <div class="foot-time">Mon – Sat: 10:00 AM – 8:00 PM (Sunday Closed / By Appt)</div>
+        <div class="foot-addr">Munna CSC, Khour, District Jammu, Jammu &amp; Kashmir</div>
+      </div>
+      <div class="foot-phone">9419256218</div>
+    </div>
+  </div>
+</body>
+</html>

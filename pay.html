@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Munna CSC Khour — Dynamic UPI QR Payment Desk</title>
+  <meta name="description" content="Instant Dynamic UPI QR Code Payment Terminal for Munna CSC Khour (SBI Payments Merchant UPI: SBIBHIM.INSTANT60130926539525412@sbipay)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B192C'/%3E%3Cpath d='M32 8L52 16V31C52 43.5 43.3 53.8 32 57C20.7 53.8 12 43.5 12 31V16L32 8Z' fill='%2313294B' stroke='%23E5A93B' stroke-width='3'/%3E%3Cpath d='M21 41V23L32 33L43 23V41' fill='none' stroke='%23FFFFFF' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="assets/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --bg-warm: #F3EFE6;
+      --surface: #FFFFFF;
+      --navy: #0B192C;
+      --navy-2: #142B47;
+      --sbi-blue: #1D4ED8;
+      --gold: #C88A2E;
+      --gold-bright: #E5A93B;
+      --gold-light: #F4C46B;
+      --gold-bg: #FDF6E7;
+      --teal: #0F766E;
+      --wa: #16A34A;
+      --wa-hover: #15803D;
+      --ink: #0F172A;
+      --muted: #526071;
+      --border: #E5DFD3;
+      --radius-xl: 22px;
+      --radius-md: 12px;
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(ellipse 65% 45% at 85% 5%, rgba(200, 138, 46, 0.11), transparent 70%), var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 56px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    svg { flex-shrink: 0; }
+
+    /* Header */
+    header {
+      background: rgba(11, 25, 44, 0.96);
+      backdrop-filter: blur(14px);
+      color: #fff;
+      border-bottom: 2.5px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .nav-pill:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .nav-pill.active { background: var(--gold-bright); color: var(--navy); border-color: var(--gold-bright); }
+
+    /* Main Split Layout */
+    .shell {
+      max-width: 1140px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 880px) {
+      .shell {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 32px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: 0 14px 38px rgba(11, 25, 44, 0.05);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .lead {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* Amount Input Hero */
+    .amount-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .rupee-prefix {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      pointer-events: none;
+    }
+
+    .amount-input {
+      width: 100%;
+      height: 64px;
+      padding: 0 18px 0 48px;
+      border-radius: 15px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+    .amount-input:focus {
+      border-color: var(--navy);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(11, 25, 44, 0.07);
+    }
+    .amount-input::placeholder { color: #94A3B8; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1rem; font-weight: 500; }
+
+    /* Quick Amount Chips */
+    .chip-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 14px 0 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms var(--ease-fluid), background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .chip:hover { border-color: var(--navy); background: #fff; transform: translateY(-1px); }
+    .chip:active { transform: scale(0.96); }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Form Fields */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (min-width: 560px) { .field-grid { grid-template-columns: 1fr 1fr; } }
+    .full { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .input {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+    .input:focus { border-color: var(--navy); background: #fff; }
+
+    /* Buttons */
+    .btn {
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 120ms var(--ease-fluid), background 160ms ease, box-shadow 180ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.24); }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-navy { background: var(--navy); color: #fff; box-shadow: 0 6px 16px rgba(11, 25, 44, 0.18); }
+    .btn-navy:hover { background: var(--navy-2); }
+    .btn-outline { background: var(--surface); color: var(--navy); border-color: var(--border); }
+    .btn-outline:hover { background: var(--bg-warm); }
+
+    /* Live Branded Dynamic QR Standee Card */
+    .qr-standee {
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(11, 25, 44, 0.14);
+      position: sticky;
+      top: 86px;
+    }
+
+    .standee-head {
+      background: linear-gradient(135deg, #0B192C 0%, #152D4F 100%);
+      color: #fff;
+      padding: 18px 22px;
+      border-bottom: 3.5px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .standee-merchant {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .standee-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 24%;
+      border: 2px solid var(--gold-light);
+    }
+
+    .standee-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .standee-sub {
+      font-size: 0.72rem;
+      color: #CBD5E1;
+    }
+
+    .sbi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #BFDBFE;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .standee-body {
+      padding: 22px;
+      text-align: center;
+    }
+
+    .dynamic-amount-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      border: 1px solid rgba(200, 138, 46, 0.45);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      transition: transform 200ms var(--ease-fluid);
+    }
+
+    .dynamic-note-line {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+      min-height: 21px;
+      margin-bottom: 14px;
+    }
+
+    .qr-canvas-frame {
+      display: inline-flex;
+      padding: 14px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 26px rgba(11, 25, 44, 0.07);
+      margin-bottom: 14px;
+    }
+
+    #qrCanvas {
+      width: 248px;
+      height: 248px;
+      display: block;
+    }
+
+    .upi-id-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      max-width: 100%;
+      word-break: break-all;
+    }
+
+    .upi-apps-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .upi-app-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      color: #334155;
+      border: 1px solid #E2E8F0;
+    }
+
+    .standee-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .standee-actions .full-btn { grid-column: 1 / -1; }
+
+    /* Recent History */
+    .recent-wrap {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .recent-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .recent-item:hover { background: #fff; border-color: var(--gold); }
+
+    /* Fullscreen Counter Display Overlay */
+    .fs-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 44, 0.94);
+      backdrop-filter: blur(12px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .fs-overlay.open { display: flex; }
+
+    .fs-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 26px;
+      padding: 28px 24px;
+      text-align: center;
+      border: 3px solid var(--gold-bright);
+    }
+
+    .fs-card #fsCanvas {
+      width: 280px;
+      height: 280px;
+      margin: 14px auto;
+      display: block;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 95;
+      transition: opacity 200ms ease, transform 220ms var(--ease-fluid);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="border-radius: 10px; border: 1.5px solid #E5A93B;">
+          <rect width="64" height="64" fill="#0B192C"/>
+          <path d="M32 7L53 15.5V31.5C53 44.5 44 54.8 32 58C20 54.8 11 44.5 11 31.5V15.5L32 7Z" fill="#13294B" stroke="#E5A93B" stroke-width="2.6"/>
+          <path d="M21 41V22.5L32 33L43 22.5V41" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="46" cy="46" r="7.5" fill="#16A34A" stroke="#0B192C" stroke-width="2"/>
+          <path d="M43 46.2L45.1 48.3L49.4 44" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">Munna CSC Khour</div>
+          <div class="brand-sub">SBI Payments • Dynamic UPI Desk</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill" href="index.html">Website</a>
+        <a class="nav-pill active" href="pay.html">UPI Pay QR</a>
+        <a class="nav-pill" href="counter.html">Counter CRM</a>
+        <a class="nav-pill" href="poster.html">A4 Poster</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Left Controls -->
+    <section class="card">
+      <div class="kicker">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>INSTANT DYNAMIC UPI GENERATOR</span>
+      </div>
+      <h1>Create Dynamic Payment QR</h1>
+      <p class="lead">Enter any amount &amp; service below—the QR updates live with the exact amount pre-locked for GPay, PhonePe, Paytm, BHIM &amp; YONO SBI.</p>
+
+      <div class="amount-box">
+        <span class="rupee-prefix">₹</span>
+        <input type="number" id="amountInput" class="amount-input" placeholder="Enter amount (leave empty for open QR)" min="0" step="1" />
+      </div>
+
+      <div class="chip-label">Quick Amounts</div>
+      <div class="chips" id="amountChips">
+        <button type="button" class="chip" data-am="50">₹50</button>
+        <button type="button" class="chip" data-am="100">₹100</button>
+        <button type="button" class="chip" data-am="150">₹150</button>
+        <button type="button" class="chip" data-am="200">₹200</button>
+        <button type="button" class="chip" data-am="500">₹500</button>
+        <button type="button" class="chip" data-am="1000">₹1,000</button>
+        <button type="button" class="chip" data-am="">Any Amount</button>
+      </div>
+
+      <div class="chip-label">Service Presets (Auto-Fills Note)</div>
+      <div class="chips" id="serviceChips">
+        <button type="button" class="chip" data-tn="Aadhaar PVC Card" data-am="50">Aadhaar PVC</button>
+        <button type="button" class="chip" data-tn="PAN PVC Card" data-am="50">PAN PVC</button>
+        <button type="button" class="chip" data-tn="Aadhaar Update Service" data-am="100">Aadhaar Update</button>
+        <button type="button" class="chip" data-tn="Domicile / Revenue Certificate" data-am="150">Domicile / Cert</button>
+        <button type="button" class="chip" data-tn="Exam / Recruitment Form" data-am="200">Exam Form</button>
+        <button type="button" class="chip" data-tn="LIC Policy Premium" data-am="">LIC Premium</button>
+        <button type="button" class="chip" data-tn="Flight / IRCTC Ticket Booking" data-am="">Ticket Booking</button>
+        <button type="button" class="chip" data-tn="Print / Scan / Lamination" data-am="">Print / Scan</button>
+      </div>
+
+      <div class="field-grid">
+        <div class="field full">
+          <label for="noteInput">Service / Payment Note (Appears in Customer's UPI App)</label>
+          <input type="text" id="noteInput" class="input" maxlength="50" placeholder="e.g. Aadhaar PVC Card, Domicile Ref 4821" />
+        </div>
+        <div class="field">
+          <label for="custNameInput">Customer Name (Optional)</label>
+          <input type="text" id="custNameInput" class="input" placeholder="e.g. Rajesh Sharma" />
+        </div>
+        <div class="field">
+          <label for="custPhoneInput">Customer WhatsApp (Optional — sends request directly)</label>
+          <input type="tel" id="custPhoneInput" class="input" placeholder="10-digit mobile" />
+        </div>
+      </div>
+
+      <div class="recent-wrap" id="recentWrap" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="chip-label" style="margin: 0;">Recent Counter QR Requests</div>
+          <button type="button" id="clearRecentBtn" style="border: none; background: none; font-size: 0.75rem; color: var(--muted); cursor: pointer; font-weight: 600;">Clear</button>
+        </div>
+        <div class="recent-list" id="recentList"></div>
+      </div>
+    </section>
+
+    <!-- Right Live Branded Dynamic QR Standee -->
+    <aside class="qr-standee">
+      <div class="standee-head">
+        <div class="standee-merchant">
+          <img class="standee-avatar" src="assets/owner-munna.jpg?v=3" alt="Munna CSC Khour" />
+          <div>
+            <div class="standee-title">Munna CSC Khour</div>
+            <div class="standee-sub">Verified Merchant • Khour, Jammu</div>
+          </div>
+        </div>
+        <span class="sbi-pill">SBI Payments</span>
+      </div>
+
+      <div class="standee-body">
+        <div class="dynamic-amount-badge" id="amountBadge">Open Amount • Scan &amp; Pay</div>
+        <div class="dynamic-note-line" id="notePreview">Verified BHIM / UPI Merchant QR</div>
+
+        <div class="qr-canvas-frame">
+          <canvas id="qrCanvas" width="496" height="496"></canvas>
+        </div>
+
+        <div>
+          <div class="upi-id-row">
+            <span>SBIBHIM.INSTANT60130926539525412@sbipay</span>
+            <button type="button" id="copyUpiBtn" style="border: none; background: var(--navy); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; cursor: pointer;">Copy</button>
+          </div>
+        </div>
+
+        <div class="upi-apps-strip">
+          <span class="upi-app-tag">BHIM UPI</span>
+          <span class="upi-app-tag">SBI YONO Pay</span>
+          <span class="upi-app-tag">Google Pay</span>
+          <span class="upi-app-tag">PhonePe</span>
+          <span class="upi-app-tag">Paytm</span>
+        </div>
+
+        <div class="standee-actions">
+          <a class="btn btn-wa full-btn" id="upiDirectLink" href="#">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span id="payAppLabel">Pay Now with UPI App</span>
+          </a>
+          <button type="button" class="btn btn-navy" id="waRequestBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Send on WhatsApp</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="downloadPngBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download QR PNG</span>
+          </button>
+          <button type="button" class="btn btn-outline full-btn" id="fullscreenBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span>Open Counter Fullscreen Display</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Counter Fullscreen QR Modal -->
+  <div class="fs-overlay" id="fsOverlay">
+    <div class="fs-card">
+      <div style="font-size: 0.78rem; font-weight: 800; color: var(--gold); letter-spacing: 0.05em;">SBI PAYMENTS • VERIFIED MERCHANT</div>
+      <div style="font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-top: 2px;">Munna CSC Khour</div>
+      <div class="dynamic-amount-badge" id="fsAmount" style="margin-top: 10px; font-size: 1.45rem;">Scan &amp; Pay</div>
+      <div id="fsNote" style="font-size: 0.9rem; color: var(--muted); font-weight: 600;"></div>
+      <canvas id="fsCanvas" width="560" height="560"></canvas>
+      <div style="font-size: 0.76rem; font-weight: 700; color: var(--navy); margin-bottom: 16px;">SBIBHIM.INSTANT60130926539525412@sbipay</div>
+      <button type="button" class="btn btn-navy" style="width: 100%;" id="closeFsBtn">Close Display</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const VPA = "SBIBHIM.INSTANT60130926539525412@sbipay";
+    const PAYEE_NAME = "Munna CSC Khour";
+    const ORGID = "180080";
+    const PURPOSE = "00";
+    const RECENT_KEY = "munna_csc_recent_upi_v1";
+
+    const amountInput = document.getElementById("amountInput");
+    const noteInput = document.getElementById("noteInput");
+    const custNameInput = document.getElementById("custNameInput");
+    const custPhoneInput = document.getElementById("custPhoneInput");
+    const qrCanvas = document.getElementById("qrCanvas");
+    const fsCanvas = document.getElementById("fsCanvas");
+    const amountBadge = document.getElementById("amountBadge");
+    const notePreview = document.getElementById("notePreview");
+    const upiDirectLink = document.getElementById("upiDirectLink");
+    const payAppLabel = document.getElementById("payAppLabel");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function buildUpiUri() {
+      const rawAm = parseFloat(amountInput.value);
+      const hasAm = !isNaN(rawAm) && rawAm > 0;
+      const noteParts = [];
+      if (noteInput.value.trim()) noteParts.push(noteInput.value.trim());
+      if (custNameInput.value.trim()) noteParts.push(custNameInput.value.trim());
+      const tn = (noteParts.join(" - ") || "Munna CSC Payment").slice(0, 50);
+
+      const parts = [
+        `pa=${VPA}`,
+        `pn=${encodeURIComponent(PAYEE_NAME)}`
+      ];
+      if (hasAm) parts.push(`am=${rawAm.toFixed(2)}`);
+      parts.push(`cu=INR`);
+      parts.push(`tn=${encodeURIComponent(tn)}`);
+      parts.push(`mode=${hasAm ? "02" : "01"}`);
+      parts.push(`orgid=${ORGID}`);
+      parts.push(`purpose=${PURPOSE}`);
+
+      return {
+        uri: `upi://pay?${parts.join("&")}`,
+        amount: hasAm ? rawAm : 0,
+        tn
+      };
+    }
+
+    function drawBrandedQr(canvas, text) {
+      const qr = qrcode(0, "H");
+      qr.addData(text);
+      qr.make();
+      const count = qr.getModuleCount();
+      const size = canvas.width;
+      const ctx = canvas.getContext("2d");
+      const margin = Math.round(size * 0.05);
+      const cell = (size - margin * 2) / count;
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.fillStyle = "#0B192C";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(
+              Math.floor(margin + c * cell),
+              Math.floor(margin + r * cell),
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+
+      // Crisp Center Munna CSC Shield Badge (well within 30% H-level error correction)
+      const badgeSize = Math.round(size * 0.19);
+      const bx = (size - badgeSize) / 2;
+      const by = (size - badgeSize) / 2;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(bx - 6, by - 6, badgeSize + 12, badgeSize + 12, 14);
+      ctx.fill();
+
+      ctx.fillStyle = "#0B192C";
+      ctx.beginPath();
+      ctx.roundRect(bx, by, badgeSize, badgeSize, 10);
+      ctx.fill();
+
+      ctx.strokeStyle = "#E5A93B";
+      ctx.lineWidth = Math.max(3, size * 0.007);
+      ctx.stroke();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = `700 ${Math.round(badgeSize * 0.54)}px Fraunces, Georgia, serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("M", size / 2, size / 2 + 2);
+    }
+
+    function updateQR() {
+      const { uri, amount, tn } = buildUpiUri();
+      drawBrandedQr(qrCanvas, uri);
+      drawBrandedQr(fsCanvas, uri);
+
+      const formatted = amount > 0
+        ? `₹${amount.toLocaleString("en-IN", { minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 })}`
+        : "";
+
+      amountBadge.textContent = amount > 0 ? `Pay ${formatted}` : "Open Amount • Scan & Pay";
+      document.getElementById("fsAmount").textContent = amount > 0 ? `Pay ${formatted}` : "Scan & Pay Any Amount";
+      notePreview.textContent = tn;
+      document.getElementById("fsNote").textContent = tn;
+
+      upiDirectLink.href = uri;
+      payAppLabel.textContent = amount > 0 ? `Pay ${formatted} via UPI App` : "Open UPI App to Pay";
+    }
+
+    function saveRecent(amount, tn, cust) {
+      if (!amount && !tn) return;
+      let list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+      list = list.filter(x => !(x.amount === amount && x.tn === tn));
+      list.unshift({ amount, tn, cust });
+      list = list.slice(0, 5);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+      renderRecent();
+    }
+
+    function renderRecent() {
+      const list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+      const wrap = document.getElementById("recentWrap");
+      const container = document.getElementById("recentList");
+      wrap.style.display = list.length ? "block" : "none";
+      container.innerHTML = "";
+      list.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "recent-item";
+        div.innerHTML = `
+          <div>
+            <strong style="color: var(--navy);">${item.tn || "Payment"}</strong>
+            ${item.cust ? `<span style="color: var(--muted);"> • ${item.cust}</span>` : ""}
+          </div>
+          <strong style="color: var(--teal);">${item.amount > 0 ? "₹" + item.amount : "Open"}</strong>
+        `;
+        div.addEventListener("click", () => {
+          amountInput.value = item.amount || "";
+          noteInput.value = item.tn || "";
+          custNameInput.value = item.cust || "";
+          updateQR();
+          showToast("Loaded recent QR");
+        });
+        container.appendChild(div);
+      });
+    }
+
+    // Download Branded High-Res Payment Card PNG
+    document.getElementById("downloadPngBtn").addEventListener("click", () => {
+      const { uri, amount, tn } = buildUpiUri();
+      saveRecent(amount, noteInput.value.trim(), custNameInput.value.trim());
+
+      const out = document.createElement("canvas");
+      out.width = 900;
+      out.height = 1180;
+      const ctx = out.getContext("2d");
+
+      // Background
+      ctx.fillStyle = "#FAF9F6";
+      ctx.fillRect(0, 0, out.width, out.height);
+
+      // Navy Border Frame
+      ctx.strokeStyle = "#0B192C";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(20, 20, out.width - 40, out.height - 40);
+
+      // Header Banner
+      ctx.fillStyle = "#0B192C";
+      ctx.fillRect(25, 25, out.width - 50, 170);
+      ctx.fillStyle = "#E5A93B";
+      ctx.fillRect(25, 190, out.width - 50, 8);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 46px Fraunces, Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("MUNNA CSC KHOUR", out.width / 2, 102);
+
+      ctx.fillStyle = "#F4C46B";
+      ctx.font = "700 22px Plus Jakarta Sans, sans-serif";
+      ctx.fillText("SBI PAYMENTS • VERIFIED MERCHANT UPI QR", out.width / 2, 148);
+
+      // Amount Pill
+      const amtText = amount > 0
+        ? `PAY ₹${amount.toLocaleString("en-IN", { minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 })}`
+        : "SCAN & PAY ANY AMOUNT";
+      ctx.fillStyle = "#FDF6E7";
+      ctx.beginPath();
+      ctx.roundRect(180, 232, 540, 74, 37);
+      ctx.fill();
+      ctx.strokeStyle = "#C88A2E";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = "#0B192C";
+      ctx.font = "800 36px Plus Jakarta Sans, sans-serif";
+      ctx.fillText(amtText, out.width / 2, 281);
+
+      // Note
+      ctx.fillStyle = "#526071";
+      ctx.font = "600 24px Plus Jakarta Sans, sans-serif";
+      ctx.fillText(tn, out.width / 2, 348);
+
+      // High-Res QR
+      const qrBox = document.createElement("canvas");
+      qrBox.width = 560;
+      qrBox.height = 560;
+      drawBrandedQr(qrBox, uri);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(150, 380, 600, 600, 24);
+      ctx.fill();
+      ctx.strokeStyle = "#E5DFD3";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.drawImage(qrBox, 170, 400);
+
+      // Footer VPA & Phone
+      ctx.fillStyle = "#0B192C";
+      ctx.font = "700 23px Plus Jakarta Sans, sans-serif";
+      ctx.fillText("UPI ID: " + VPA, out.width / 2, 1032);
+
+      ctx.fillStyle = "#526071";
+      ctx.font = "600 20px Plus Jakarta Sans, sans-serif";
+      ctx.fillText("BHIM • SBI YONO Pay • Google Pay • PhonePe • Paytm", out.width / 2, 1076);
+      ctx.fillText("Khour, Jammu • Call / WhatsApp: +91 9419256218", out.width / 2, 1114);
+
+      const a = document.createElement("a");
+      a.download = `munna-csc-upi-${amount > 0 ? amount : "qr"}.png`;
+      a.href = out.toDataURL("image/png");
+      a.click();
+      showToast("Branded Payment QR PNG downloaded!");
+    });
+
+    // Send Payment Request on WhatsApp
+    document.getElementById("waRequestBtn").addEventListener("click", () => {
+      const { uri, amount, tn } = buildUpiUri();
+      saveRecent(amount, noteInput.value.trim(), custNameInput.value.trim());
+
+      const cust = custNameInput.value.trim();
+      const rawPhone = custPhoneInput.value.replace(/\D/g, "");
+      const targetPhone = rawPhone.length === 10 ? "91" + rawPhone : rawPhone;
+      const amtStr = amount > 0 ? `Rs. ${amount.toLocaleString("en-IN")}` : "your due amount";
+
+      const msg = [
+        `Namaste${cust ? " " + cust : ""}!`,
+        `Payment request from *Munna CSC Khour* (Authorized Aadhaar, CSC & LIC Desk):`,
+        amount > 0 ? `• *Amount:* ${amtStr}` : "",
+        `• *For:* ${tn}`,
+        `• *Verified SBI UPI ID:* ${VPA}`,
+        ``,
+        `Tap or copy UPI ID in GPay / PhonePe / Paytm / BHIM to pay cleanly, then share screenshot here.`,
+        `Call/WhatsApp: +91 9419256218`
+      ].filter(Boolean).join("\n");
+
+      const waUrl = targetPhone
+        ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener");
+    });
+
+    // Copy UPI ID
+    document.getElementById("copyUpiBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(VPA);
+      showToast("SBI UPI ID copied!");
+    });
+
+    // Fullscreen Display
+    document.getElementById("fullscreenBtn").addEventListener("click", () => {
+      const { amount } = buildUpiUri();
+      saveRecent(amount, noteInput.value.trim(), custNameInput.value.trim());
+      document.getElementById("fsOverlay").classList.add("open");
+    });
+    document.getElementById("closeFsBtn").addEventListener("click", () => {
+      document.getElementById("fsOverlay").classList.remove("open");
+    });
+
+    // Chips listeners
+    document.getElementById("amountChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll("#amountChips .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      amountInput.value = btn.dataset.am;
+      updateQR();
+    });
+
+    document.getElementById("serviceChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll("#serviceChips .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      noteInput.value = btn.dataset.tn;
+      if (btn.dataset.am) amountInput.value = btn.dataset.am;
+      updateQR();
+    });
+
+    document.getElementById("clearRecentBtn").addEventListener("click", () => {
+      localStorage.removeItem(RECENT_KEY);
+      renderRecent();
+    });
+
+    [amountInput, noteInput, custNameInput].forEach(el => el.addEventListener("input", updateQR));
+
+    // Read URL Query Params (e.g. from Counter CRM or Website Drawer)
+    const qp = new URLSearchParams(window.location.search);
+    if (qp.get("am")) amountInput.value = qp.get("am");
+    if (qp.get("tn")) noteInput.value = qp.get("tn");
+    if (qp.get("cust")) custNameInput.value = qp.get("cust");
+    if (qp.get("phone")) custPhoneInput.value = qp.get("phone");
+
+    renderRecent();
+    updateQR();
+  </script>
+</body>
+</html>
