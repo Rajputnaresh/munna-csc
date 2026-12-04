@@ -1515,26 +1515,50 @@
       display: none;
     }
 
-    /* Sticky Mobile Bar */
-    .mobile-bar {
+    /* App-Like Bottom Tab Bar (<860px) */
+    .app-tabbar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(250, 249, 246, 0.94);
-      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-top: 1px solid var(--border);
-      padding: 10px 16px;
+      box-shadow: 0 -8px 28px rgba(11, 25, 44, 0.08);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       z-index: 45;
     }
-    @media (min-width: 860px) { .mobile-bar { display: none; } }
+    @media (min-width: 860px) { .app-tabbar { display: none; } }
+    .app-tab {
+      min-height: 50px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 160ms ease, color 160ms ease, transform 120ms ease;
+    }
+    .app-tab:active { transform: scale(0.95); }
+    .app-tab.active {
+      background: var(--gold-bg);
+      color: var(--navy);
+    }
+    .app-tab.active svg { color: var(--gold); }
+    .app-tab.wa-tab { color: var(--wa); }
 
     /* Mobile & Tablet Ergonomics, Header Fit & >=44px Touch Targets */
     @media (max-width: 859px) {
-      .btn, .filter-pill, .mobile-bar .btn { min-height: 44px; }
+      .btn, .filter-pill { min-height: 44px; }
       #langToggle, #pwaInstallBtn, .nav-actions .btn-wa { min-height: 44px; height: 44px; }
       #copyPhoneBtn, #shareShopBtn {
         min-height: 44px !important;
@@ -1547,8 +1571,6 @@
       .footer-tools a { min-height: 44px; padding: 6px 4px; }
       .kbd-hint { display: none; }
       .search-input { padding-right: 16px; }
-      .mobile-bar { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
-      .mobile-bar .btn { font-size: 0.84rem; padding: 0 10px; white-space: nowrap; }
     }
 
     @media (max-width: 639px) {
@@ -2182,7 +2204,6 @@
       </div>
       <div class="footer-tools">
         <a href="pay.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dynamic UPI QR</a>
-        <a href="counter.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Counter CRM</a>
         <a href="poster.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Printable A4 Poster</a>
         <a href="https://share.google/CBUksULEj8CdGu1ei" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Google Business Profile</a>
       </div>
@@ -2240,17 +2261,25 @@
     <span id="toastText">Copied to clipboard</span>
   </div>
 
-  <!-- Mobile Sticky Action Bar -->
-  <div class="mobile-bar">
-    <a class="btn btn-navy" href="tel:+919419256218">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      <span data-i18n="ctaCall">Call 9419256218</span>
+  <!-- Mobile App Bottom Tab Bar -->
+  <nav class="app-tabbar" aria-label="Mobile App Navigation">
+    <a class="app-tab active" id="tabHome" href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1V9.5z"/></svg>
+      <span data-i18n="tabHome">Home</span>
     </a>
-    <a class="btn btn-wa" href="https://wa.me/919419256218?text=Namaste%20Munna%20CSC%20Khour%2C%20I%20need%20help%20with%20a%20service." target="_blank" rel="noopener">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <a class="app-tab" id="tabServices" href="#directory">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span data-i18n="tabServices">Services</span>
+    </a>
+    <a class="app-tab" id="tabPay" href="pay.html">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span data-i18n="tabPay">UPI Pay</span>
+    </a>
+    <a class="app-tab wa-tab" id="tabWa" href="https://wa.me/919419256218?text=Namaste%20Munna%20CSC%20Khour%2C%20I%20need%20help%20with%20a%20service." target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <span>WhatsApp</span>
     </a>
-  </div>
+  </nav>
 
   <script>
     const PHONE = "919419256218";
@@ -2311,6 +2340,9 @@
         navLic: "LIC & Insurance",
         navAbout: "Meet Munna",
         navPay: "Pay via UPI",
+        tabHome: "Home",
+        tabServices: "Services",
+        tabPay: "UPI Pay",
         drawerPayCta: "Pay Advance / Fee via UPI QR",
         authHeroTag: "UIDAI & LIC Authorized",
         heroTitle: "Khour’s Trusted Aadhaar, CSC & LIC Desk.",
@@ -2515,6 +2547,9 @@
         fq4: "क्या यहाँ LIC प्रीमियम और वाहन बीमा नवीनीकरण हो जाता है?",
         fa4: "जी हाँ। अधिकृत LIC एजेंट के रूप में हम नई LIC पॉलिसी, प्रीमियम भुगतान और दोपहिया, कार, कमर्शियल व हेल्थ बीमा तुरंत कॉपी के साथ करते हैं।",
         footerCopy: "© मुन्ना CSC खौड़ • अधिकृत आधार केंद्र, CSC डिजिटल सेवा और LIC एजेंट",
+        tabHome: "होम",
+        tabServices: "सेवाएं",
+        tabPay: "UPI पे",
         toggleBtn: "English",
         docsSuffix: "दस्तावेज",
         checkBtn: "दस्तावेज जांचें",
@@ -2547,12 +2582,21 @@
       toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
     }
 
-    // Fluid Scroll Progress + Sticky Header Depth
+    // Fluid Scroll Progress + Sticky Header Depth + Mobile Bottom Tab Highlight
+    const tabHomeEl = document.getElementById("tabHome");
+    const tabServicesEl = document.getElementById("tabServices");
+    const dirSection = document.getElementById("directory");
     window.addEventListener("scroll", () => {
       const doc = document.documentElement;
       const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
       document.getElementById("scrollProgress").style.width = `${Math.min(100, Math.max(0, pct))}%`;
       document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 12);
+      if (tabHomeEl && tabServicesEl && dirSection) {
+        const rect = dirSection.getBoundingClientRect();
+        const inSvc = rect.top <= 160 && rect.bottom > 160;
+        tabHomeEl.classList.toggle("active", !inSvc);
+        tabServicesEl.classList.toggle("active", inSvc);
+      }
     }, { passive: true });
 
     // IntersectionObserver Scroll Reveal Engine

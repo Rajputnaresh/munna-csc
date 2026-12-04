@@ -1,10 +1,9 @@
-const CACHE_NAME = "munna-csc-v1";
+const CACHE_NAME = "munna-csc-v2";
 
 const APP_SHELL = [
   "./",
   "./index.html",
   "./pay.html",
-  "./counter.html",
   "./poster.html",
   "./manifest.webmanifest",
   "./assets/qrcode.min.js",
