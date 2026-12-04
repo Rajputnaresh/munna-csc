@@ -344,6 +344,14 @@
     .btn-wa:hover { background: var(--wa-hover); }
     .btn-navy { background: var(--navy); color: #fff; box-shadow: 0 6px 16px rgba(11, 25, 44, 0.18); }
     .btn-navy:hover { background: var(--navy-2); }
+    .btn-gold {
+      background: linear-gradient(135deg, #F3C465 0%, #E5A93B 100%);
+      color: var(--navy);
+      border-color: rgba(180, 83, 9, 0.28);
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(229, 169, 59, 0.26);
+    }
+    .btn-gold:hover { filter: brightness(0.98); }
     .btn-outline { background: var(--surface); color: var(--navy); border-color: var(--border); }
     .btn-outline:hover { background: var(--bg-warm); }
 
@@ -922,6 +930,10 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
             <span data-i18n="btnFullscreen">Enlarge QR Fullscreen</span>
           </button>
+          <a class="btn btn-gold full-btn" href="https://share.google/CBUksULEj8CdGu1ei" data-review-link target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span data-i18n="rateFiveBtn">Rate 5★ on Google</span>
+          </a>
         </div>
       </div>
     </aside>
@@ -1097,6 +1109,7 @@
         recentLbl: "Recent QR Requests", btnClear: "Clear",
         btnCopy: "Copy", btnWaQr: "WhatsApp QR", btnSavePng: "Save QR PNG",
         btnFullscreen: "Enlarge QR Fullscreen", btnCloseFs: "Close Display",
+        rateFiveBtn: "Rate 5★ on Google",
         tabHome: "Home", tabServices: "Services", tabPay: "UPI Pay",
         installApp: "Install",
         installBannerTitle: "Install Munna CSC App",
@@ -1118,6 +1131,7 @@
         recentLbl: "हाल के QR अनुरोध", btnClear: "साफ करें",
         btnCopy: "कॉपी", btnWaQr: "WhatsApp QR", btnSavePng: "QR PNG सेव",
         btnFullscreen: "बड़ा QR फुलस्क्रीन दिखाएं", btnCloseFs: "बंद करें",
+        rateFiveBtn: "गूगल पर 5★ रेटिंग दें",
         tabHome: "होम", tabServices: "सेवाएं", tabPay: "UPI पे",
         installApp: "इंस्टॉल",
         installBannerTitle: "मुन्ना CSC ऐप इंस्टॉल करें",
@@ -1525,6 +1539,9 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
+
+    const GOOGLE_REVIEW_URL = "https://share.google/CBUksULEj8CdGu1ei";
+    document.querySelectorAll("[data-review-link]").forEach((el) => { el.href = GOOGLE_REVIEW_URL; });
 
     let deferredInstallPrompt = null;
     const installBanner = document.getElementById("installBanner");
