@@ -1,0 +1,47 @@
+{
+  "id": "./",
+  "name": "Munna CSC Khour — Digital Seva & LIC",
+  "short_name": "Munna CSC",
+  "description": "Authorized Aadhaar Center, CSC Digital Seva, LIC & Vehicle Insurance, SBI UPI QR & Counter CRM in Khour, Jammu.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF9F6",
+  "theme_color": "#0B192C",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pay via UPI QR",
+      "short_name": "UPI QR",
+      "url": "./pay.html",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Counter CRM Desk",
+      "short_name": "Counter CRM",
+      "url": "./counter.html",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

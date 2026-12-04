@@ -6,6 +6,12 @@
   <title>Munna CSC Khour — Authorized Aadhaar Center, CSC Digital Seva &amp; LIC Agent</title>
   <meta name="description" content="Munna CSC Khour (+91 9419256218) — Government Authorized Aadhaar Center, CSC Digital Seva, LIC & Vehicle Insurance, SPARSH Defence Pension, JKSSB/Exam Forms, ITR/GST, Flights & IRCTC in Khour, Jammu." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B192C'/%3E%3Cpath d='M32 8L52 16V31C52 43.5 43.3 53.8 32 57C20.7 53.8 12 43.5 12 31V16L32 8Z' fill='%2313294B' stroke='%23E5A93B' stroke-width='3'/%3E%3Cpath d='M21 41V23L32 33L43 23V41' fill='none' stroke='%23FFFFFF' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0B192C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Munna CSC" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1566,6 +1572,10 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="btn btn-outline" style="height: 38px; padding: 0 12px; display: none;" id="pwaInstallBtn" type="button" title="Install Munna CSC App">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Install</span>
+        </button>
         <button class="btn btn-outline" style="height: 38px; padding: 0 13px;" id="langToggle" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span id="langToggleText">हिंदी</span>
@@ -2761,6 +2771,34 @@
     });
 
     applyLang();
+
+    // PWA Service Worker & Install Prompt
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+    let deferredInstallPrompt = null;
+    const pwaInstallBtn = document.getElementById("pwaInstallBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (pwaInstallBtn) pwaInstallBtn.style.display = "inline-flex";
+    });
+    if (pwaInstallBtn) {
+      pwaInstallBtn.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        pwaInstallBtn.style.display = "none";
+      });
+    }
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      if (pwaInstallBtn) pwaInstallBtn.style.display = "none";
+      showToast("Munna CSC app installed!");
+    });
   </script>
 </body>
 </html>
