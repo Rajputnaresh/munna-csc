@@ -1531,6 +1531,35 @@
     const installBannerBtn = document.getElementById("installBannerBtn");
     const installBannerClose = document.getElementById("installBannerClose");
     const DISMISS_KEY = "munna_csc_install_dismissed";
+    const INSTALLED_KEY = "munna_csc_installed";
+
+    function isStandaloneMode() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: window-controls-overlay)").matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    async function isAppAlreadyInstalled() {
+      if (isStandaloneMode()) {
+        try { localStorage.setItem(INSTALLED_KEY, "1"); } catch (_) {}
+        return true;
+      }
+      try {
+        if (localStorage.getItem(INSTALLED_KEY) === "1") return true;
+      } catch (_) {}
+      if (typeof navigator.getInstalledRelatedApps === "function") {
+        try {
+          const apps = await navigator.getInstalledRelatedApps();
+          if (apps && apps.length > 0) {
+            try { localStorage.setItem(INSTALLED_KEY, "1"); } catch (_) {}
+            return true;
+          }
+        } catch (_) {}
+      }
+      return false;
+    }
 
     function hideInstallBanner() {
       if (!installBanner) return;
@@ -1538,14 +1567,18 @@
       installBanner.setAttribute("aria-hidden", "true");
     }
 
-    window.addEventListener("beforeinstallprompt", (e) => {
+    window.addEventListener("beforeinstallprompt", async (e) => {
       e.preventDefault();
+      if (await isAppAlreadyInstalled()) {
+        deferredInstallPrompt = null;
+        hideInstallBanner();
+        return;
+      }
       deferredInstallPrompt = e;
-      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
       const lastDismiss = Number(localStorage.getItem(DISMISS_KEY) || 0);
-      if (!isStandalone && Date.now() - lastDismiss > 24 * 3600 * 1000 && installBanner) {
+      if (Date.now() - lastDismiss > 24 * 3600 * 1000 && installBanner) {
         setTimeout(() => {
-          if (deferredInstallPrompt) {
+          if (deferredInstallPrompt && !isStandaloneMode()) {
             installBanner.classList.add("show");
             installBanner.setAttribute("aria-hidden", "false");
           }
@@ -1560,7 +1593,9 @@
         const choice = await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
         hideInstallBanner();
-        if (choice?.outcome === "dismissed") {
+        if (choice?.outcome === "accepted") {
+          try { localStorage.setItem(INSTALLED_KEY, "1"); } catch (_) {}
+        } else if (choice?.outcome === "dismissed") {
           try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (_) {}
         }
       });
@@ -1573,9 +1608,11 @@
     }
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
+      try { localStorage.setItem(INSTALLED_KEY, "1"); } catch (_) {}
       hideInstallBanner();
       showToast(currentLang === "hi" ? "मुन्ना CSC ऐप इंस्टॉल हो गया!" : "Munna CSC app installed!");
     });
+    isAppAlreadyInstalled();
   </script>
 </body>
 </html>

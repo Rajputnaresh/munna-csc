@@ -10,6 +10,12 @@
   "background_color": "#FAF9F6",
   "theme_color": "#0B192C",
   "lang": "en",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://munnacsc.com/manifest.webmanifest"
+    }
+  ],
   "icons": [
     {
       "src": "./assets/icon-192.png?v=3",
