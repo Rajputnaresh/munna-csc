@@ -756,7 +756,7 @@
 
       <div class="recent-wrap" id="recentWrap" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <div class="chip-label" style="margin: 0;" data-i18n="recentLbl">Recent Counter QR Requests</div>
+          <div class="chip-label" style="margin: 0;" data-i18n="recentLbl">Recent QR Requests</div>
           <button type="button" id="clearRecentBtn" style="border: none; background: none; font-size: 0.75rem; color: var(--muted); cursor: pointer; font-weight: 600;" data-i18n="btnClear">Clear</button>
         </div>
         <div class="recent-list" id="recentList"></div>
@@ -805,7 +805,7 @@
             <span id="payAppLabel">Pay Now with UPI App</span>
           </a>
           <button type="button" class="btn btn-navy" id="waRequestBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.02c-.24.67-1.39 1.28-1.93 1.36-.51.08-1.15.11-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.62-1.22-3.09s.77-2.19 1.05-2.49c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.17 1.39z"/></svg>
             <span data-i18n="btnWaQr">WhatsApp QR</span>
           </button>
           <button type="button" class="btn btn-outline" id="downloadPngBtn">
@@ -814,7 +814,7 @@
           </button>
           <button type="button" class="btn btn-outline full-btn" id="fullscreenBtn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-            <span data-i18n="btnFullscreen">Open Counter Fullscreen Display</span>
+            <span data-i18n="btnFullscreen">Enlarge QR Fullscreen</span>
           </button>
         </div>
       </div>
@@ -849,7 +849,7 @@
       <span data-i18n="tabPay">UPI Pay</span>
     </a>
     <a class="app-tab wa-tab" href="https://wa.me/919419256218?text=Namaste%20Munna%20CSC%20Khour%2C%20I%20need%20help%20with%20a%20payment." target="_blank" rel="noopener">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.02c-.24.67-1.39 1.28-1.93 1.36-.51.08-1.15.11-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.62-1.22-3.09s.77-2.19 1.05-2.49c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.17 1.39z"/></svg>
       <span>WhatsApp</span>
     </a>
   </nav>
@@ -975,9 +975,9 @@
         lblNote: "Service / Payment Note (Appears in Customer's UPI App)",
         lblCust: "Customer Name (Optional)",
         lblPhone: "Customer WhatsApp (Optional — sends request directly)",
-        recentLbl: "Recent Counter QR Requests", btnClear: "Clear",
+        recentLbl: "Recent QR Requests", btnClear: "Clear",
         btnCopy: "Copy", btnWaQr: "WhatsApp QR", btnSavePng: "Save QR PNG",
-        btnFullscreen: "Open Counter Fullscreen Display", btnCloseFs: "Close Display",
+        btnFullscreen: "Enlarge QR Fullscreen", btnCloseFs: "Close Display",
         tabHome: "Home", tabServices: "Services", tabPay: "UPI Pay",
         toggleBtn: "हिंदी",
         openBadge: "Open Amount • Scan & Pay", fsOpen: "Scan & Pay Any Amount",
@@ -993,9 +993,9 @@
         lblNote: "सेवा / भुगतान विवरण (ग्राहक के UPI ऐप में दिखेगा)",
         lblCust: "ग्राहक का नाम (वैकल्पिक)",
         lblPhone: "ग्राहक WhatsApp नंबर (वैकल्पिक — सीधा लिंक भेजें)",
-        recentLbl: "हाल के काउंटर QR अनुरोध", btnClear: "साफ करें",
+        recentLbl: "हाल के QR अनुरोध", btnClear: "साफ करें",
         btnCopy: "कॉपी", btnWaQr: "WhatsApp QR", btnSavePng: "QR PNG सेव",
-        btnFullscreen: "काउंटर फुलस्क्रीन दिखाएं", btnCloseFs: "बंद करें",
+        btnFullscreen: "बड़ा QR फुलस्क्रीन दिखाएं", btnCloseFs: "बंद करें",
         tabHome: "होम", tabServices: "सेवाएं", tabPay: "UPI पे",
         toggleBtn: "English",
         openBadge: "कोई भी राशि • स्कैन व पे करें", fsOpen: "कोई भी राशि स्कैन करें",
@@ -1096,26 +1096,20 @@
       });
     }
 
-    // Download Branded High-Res Payment Card PNG
-    document.getElementById("downloadPngBtn").addEventListener("click", () => {
-      const { uri, amount, tn } = buildUpiUri();
-      saveRecent(amount, noteInput.value.trim(), custNameInput.value.trim());
-
+    // Render Branded High-Res Payment Card PNG & Share/Download Helpers
+    function renderBrandedCardCanvas(uri, amount, tn) {
       const out = document.createElement("canvas");
       out.width = 900;
       out.height = 1180;
       const ctx = out.getContext("2d");
 
-      // Background
       ctx.fillStyle = "#FAF9F6";
       ctx.fillRect(0, 0, out.width, out.height);
 
-      // Navy Border Frame
       ctx.strokeStyle = "#0B192C";
       ctx.lineWidth = 10;
       ctx.strokeRect(20, 20, out.width - 40, out.height - 40);
 
-      // Header Banner
       ctx.fillStyle = "#0B192C";
       ctx.fillRect(25, 25, out.width - 50, 170);
       ctx.fillStyle = "#E5A93B";
@@ -1130,7 +1124,6 @@
       ctx.font = "700 22px Plus Jakarta Sans, sans-serif";
       ctx.fillText("SBI PAYMENTS • VERIFIED MERCHANT UPI QR", out.width / 2, 148);
 
-      // Amount Pill
       const amtText = amount > 0
         ? `PAY ₹${amount.toLocaleString("en-IN", { minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 })}`
         : "SCAN & PAY ANY AMOUNT";
@@ -1146,12 +1139,10 @@
       ctx.font = "800 36px Plus Jakarta Sans, sans-serif";
       ctx.fillText(amtText, out.width / 2, 281);
 
-      // Note
       ctx.fillStyle = "#526071";
       ctx.font = "600 24px Plus Jakarta Sans, sans-serif";
       ctx.fillText(tn, out.width / 2, 348);
 
-      // High-Res QR
       const qrBox = document.createElement("canvas");
       qrBox.width = 560;
       qrBox.height = 560;
@@ -1165,7 +1156,6 @@
       ctx.stroke();
       ctx.drawImage(qrBox, 170, 400);
 
-      // Footer VPA & Phone
       ctx.fillStyle = "#0B192C";
       ctx.font = "700 23px Plus Jakarta Sans, sans-serif";
       ctx.fillText("UPI ID: " + VPA, out.width / 2, 1032);
@@ -1174,15 +1164,25 @@
       ctx.font = "600 20px Plus Jakarta Sans, sans-serif";
       ctx.fillText("BHIM • SBI YONO Pay • Google Pay • PhonePe • Paytm", out.width / 2, 1076);
       ctx.fillText("Khour, Jammu • Call / WhatsApp: +91 9419256218", out.width / 2, 1114);
+      return out;
+    }
 
+    function downloadCanvasPng(canvas, filename) {
       const a = document.createElement("a");
-      a.download = `munna-csc-upi-${amount > 0 ? amount : "qr"}.png`;
-      a.href = out.toDataURL("image/png");
+      a.download = filename;
+      a.href = canvas.toDataURL("image/png");
       a.click();
-      showToast("Branded Payment QR PNG downloaded!");
+    }
+
+    document.getElementById("downloadPngBtn").addEventListener("click", () => {
+      const { uri, amount, tn } = buildUpiUri();
+      saveRecent(amount, noteInput.value.trim(), custNameInput.value.trim());
+      const out = renderBrandedCardCanvas(uri, amount, tn);
+      downloadCanvasPng(out, `munna-csc-upi-${amount > 0 ? amount : "qr"}.png`);
+      showToast(currentLang === "hi" ? "QR PNG फोटो डाउनलोड हुई!" : "Branded Payment QR PNG downloaded!");
     });
 
-    // Send Payment Request on WhatsApp
+    // Send QR Photo + Payment Request to WhatsApp (Web Share File API + Desktop/Direct fallback)
     const payError = document.getElementById("payError");
     function clearPayError() {
       payError.style.display = "none";
@@ -1191,7 +1191,7 @@
     }
     custPhoneInput.addEventListener("input", clearPayError);
 
-    document.getElementById("waRequestBtn").addEventListener("click", () => {
+    document.getElementById("waRequestBtn").addEventListener("click", async () => {
       clearPayError();
       const rawPhone = custPhoneInput.value.replace(/\D/g, "");
       let targetPhone = "";
@@ -1214,7 +1214,6 @@
 
       const cust = custNameInput.value.trim();
       const amtStr = amount > 0 ? `Rs. ${amount.toLocaleString("en-IN")}` : "your due amount";
-
       const msg = [
         `Namaste${cust ? " " + cust : ""}!`,
         `Payment request from *Munna CSC Khour* (Authorized Aadhaar, CSC & LIC Desk):`,
@@ -1222,10 +1221,34 @@
         `• *For:* ${tn}`,
         `• *Verified SBI UPI ID:* ${VPA}`,
         ``,
-        `Tap or copy UPI ID in GPay / PhonePe / Paytm / BHIM to pay cleanly, then share screenshot here.`,
+        `Scan the attached QR image in GPay / PhonePe / Paytm / BHIM to pay, then share screenshot here.`,
         `Call/WhatsApp: +91 9419256218`
       ].filter(Boolean).join("\n");
 
+      const filename = `munna-csc-upi-${amount > 0 ? amount : "qr"}.png`;
+      const out = renderBrandedCardCanvas(uri, amount, tn);
+
+      if (!targetPhone && navigator.share && navigator.canShare) {
+        try {
+          const blob = await new Promise((res) => out.toBlob(res, "image/png"));
+          if (blob) {
+            const qrFile = new File([blob], filename, { type: "image/png" });
+            if (navigator.canShare({ files: [qrFile] })) {
+              await navigator.share({
+                files: [qrFile],
+                title: "Munna CSC Khour — UPI QR",
+                text: msg
+              });
+              return;
+            }
+          }
+        } catch (err) {
+          if (err?.name === "AbortError") return;
+        }
+      }
+
+      downloadCanvasPng(out, filename);
+      showToast(currentLang === "hi" ? "QR फोटो सेव हो गई — WhatsApp में भेजें!" : "QR photo saved — attach it in WhatsApp!");
       const waUrl = targetPhone
         ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`
         : `https://wa.me/?text=${encodeURIComponent(msg)}`;
