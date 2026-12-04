@@ -316,16 +316,18 @@
 
     /* Buttons */
     .btn {
-      height: 44px;
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       gap: 8px;
-      padding: 0 16px;
+      padding: 9px 16px;
       border-radius: 11px;
       font-family: inherit;
       font-size: 0.86rem;
       font-weight: 700;
+      line-height: 1.25;
       border: 1px solid transparent;
       cursor: pointer;
       transition: transform 120ms var(--ease-fluid), background 160ms ease, box-shadow 180ms ease;
@@ -411,6 +413,8 @@
     .dynamic-amount-badge {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      text-align: center;
       gap: 8px;
       padding: 6px 16px;
       border-radius: 999px;
@@ -569,8 +573,8 @@
     .fs-overlay.open .fs-card { transform: scale(1); }
 
     .fs-card #fsCanvas {
-      width: 280px;
-      height: 280px;
+      width: min(260px, 68vw);
+      height: min(260px, 68vw);
       margin: 14px auto;
       display: block;
     }
@@ -588,6 +592,9 @@
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 600;
+      text-align: center;
+      width: max-content;
+      max-width: calc(100vw - 32px);
       opacity: 0;
       pointer-events: none;
       z-index: 95;
