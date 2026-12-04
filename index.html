@@ -71,6 +71,10 @@
       outline-offset: 2px;
     }
 
+    section[id], #pillars, #directory, #insurance, #about, #visit {
+      scroll-margin-top: 84px;
+    }
+
     /* Fluid Scroll Progress Bar */
     .scroll-progress {
       position: fixed;
@@ -411,11 +415,12 @@
     }
 
     .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 240px));
       gap: 10px;
       margin-bottom: 30px;
     }
+    .hero-cta .btn { width: 100%; }
 
     .hero-metrics {
       display: grid;
@@ -512,6 +517,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .float-avatar {
@@ -524,8 +530,8 @@
       flex-shrink: 0;
     }
 
-    .float-title { font-size: 0.9rem; font-weight: 700; color: #fff; }
-    .float-sub { font-size: 0.76rem; color: #CBD5E1; margin-top: 2px; }
+    .float-title { font-size: 0.88rem; font-weight: 700; color: #fff; line-height: 1.25; text-wrap: balance; }
+    .float-sub { font-size: 0.75rem; color: #CBD5E1; margin-top: 2px; line-height: 1.35; text-wrap: pretty; }
     .float-badge {
       display: inline-flex;
       align-items: center;
@@ -784,6 +790,10 @@
       border-color: var(--navy);
       background: #fff;
       box-shadow: 0 0 0 4px rgba(11, 25, 44, 0.07);
+    }
+    .search-input:focus-visible {
+      outline: 2.5px solid var(--gold);
+      outline-offset: 2px;
     }
 
     .kbd-hint {
@@ -1077,6 +1087,7 @@
     }
     .q-input::placeholder { color: #CBD5E1; opacity: 1; }
     .q-input:focus { border-color: var(--gold-light); }
+    .q-input:focus-visible { outline: 2.5px solid var(--gold-light); outline-offset: 2px; }
 
     /* Specialty Local Cards */
     .special-grid {
@@ -1524,8 +1535,12 @@
 
     .empty-state {
       text-align: center;
-      padding: 40px 16px;
+      padding: 36px 18px;
       color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 15px;
+      margin-top: 8px;
       display: none;
     }
 
@@ -1726,8 +1741,6 @@
             <rect width="64" height="64" fill="#0B192C"/>
             <path d="M32 7L53 15.5V31.5C53 44.5 44 54.8 32 58C20 54.8 11 44.5 11 31.5V15.5L32 7Z" fill="#13294B" stroke="#E5A93B" stroke-width="2.6"/>
             <path d="M21 41V22.5L32 33L43 22.5V41" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="46" cy="46" r="7.5" fill="#16A34A" stroke="#0B192C" stroke-width="2"/>
-            <path d="M43 46.2L45.1 48.3L49.4 44" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="brand-wordmark">

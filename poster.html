@@ -227,6 +227,7 @@
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
+      border-radius: 6px;
     }
     .foot-phone:hover { text-decoration: underline; }
 
@@ -287,6 +288,14 @@
       .foot-phone { font-size: 1.28rem; }
     }
 
+    @media screen and (max-width: 480px) {
+      .toolbar .btn-ghost {
+        flex: 1 1 calc(50% - 4px);
+        padding: 10px 8px;
+        font-size: 0.78rem;
+      }
+    }
+
     @media print {
       * {
         -webkit-print-color-adjust: exact !important;
@@ -325,8 +334,6 @@
           <rect width="64" height="64" fill="#0B192C"/>
           <path d="M32 7L53 15.5V31.5C53 44.5 44 54.8 32 58C20 54.8 11 44.5 11 31.5V15.5L32 7Z" fill="#13294B" stroke="#E5A93B" stroke-width="2.6"/>
           <path d="M21 41V22.5L32 33L43 22.5V41" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="46" cy="46" r="7.5" fill="#16A34A" stroke="#0B192C" stroke-width="2"/>
-          <path d="M43 46.2L45.1 48.3L49.4 44" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div>
           <h1>MUNNA CSC KHOUR</h1>

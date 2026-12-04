@@ -231,7 +231,7 @@
     .amount-input {
       width: 100%;
       height: 64px;
-      padding: 0 18px 0 48px;
+      padding: 0 54px 0 48px;
       border-radius: 15px;
       border: 2px solid var(--border);
       background: var(--bg);
@@ -247,7 +247,41 @@
       background: #fff;
       box-shadow: 0 0 0 4px rgba(11, 25, 44, 0.07);
     }
+    .amount-input:focus-visible,
+    .input:focus-visible {
+      outline: 2.5px solid var(--gold);
+      outline-offset: 2px;
+    }
     .amount-input::placeholder { color: #526071; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1rem; font-weight: 500; }
+
+    .amount-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .amount-clear.visible { display: inline-flex; }
+    .amount-clear:hover { background: var(--bg-warm); color: var(--navy); }
+    .amount-hint {
+      display: none;
+      margin-top: -6px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-text);
+    }
+    .amount-hint.visible { display: block; }
 
     /* Quick Amount Chips */
     .chip-label {
@@ -811,12 +845,10 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
       </a>
       <a class="brand" href="index.html">
-        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="border-radius: 10px; border: 1.5px solid #E5A93B; flex-shrink: 0;">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="border-radius: 10px; border: 1.5px solid #E5A93B; flex-shrink: 0;">
           <rect width="64" height="64" fill="#0B192C"/>
           <path d="M32 7L53 15.5V31.5C53 44.5 44 54.8 32 58C20 54.8 11 44.5 11 31.5V15.5L32 7Z" fill="#13294B" stroke="#E5A93B" stroke-width="2.6"/>
           <path d="M21 41V22.5L32 33L43 22.5V41" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="46" cy="46" r="7.5" fill="#16A34A" stroke="#0B192C" stroke-width="2"/>
-          <path d="M43 46.2L45.1 48.3L49.4 44" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="brand-text">
           <div class="brand-title" style="display:flex;align-items:center;gap:5px;">
@@ -854,7 +886,11 @@
       <div class="amount-box">
         <span class="rupee-prefix" aria-hidden="true">₹</span>
         <input type="number" id="amountInput" class="amount-input" inputmode="decimal" aria-label="Payment Amount in Rupees" placeholder="0 (or leave open)" data-i18n-placeholder="amtPh" min="0" step="1" />
+        <button type="button" id="clearAmountBtn" class="amount-clear" aria-label="Clear amount">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
+      <div class="amount-hint" id="amountHint" role="status" aria-live="polite"></div>
 
       <div class="chip-label" data-i18n="quickAmtLbl">Quick Amounts</div>
       <div class="chips" id="amountChips">
@@ -1214,6 +1250,20 @@
 
       upiDirectLink.href = uri;
       payAppLabel.textContent = amount > 0 ? (currentLang === "hi" ? `UPI ऐप से ${formatted} दें` : `Pay ${formatted} via UPI App`) : dict.payOpen;
+
+      const clearAmtBtn = document.getElementById("clearAmountBtn");
+      if (clearAmtBtn) {
+        clearAmtBtn.classList.toggle("visible", amountInput.value.trim() !== "");
+        clearAmtBtn.setAttribute("aria-label", currentLang === "hi" ? "राशि साफ करें" : "Clear amount");
+      }
+      const amtHint = document.getElementById("amountHint");
+      if (amtHint) {
+        const overLimit = amount > 100000;
+        amtHint.textContent = overLimit
+          ? (currentLang === "hi" ? "नोट: सामान्य UPI लेन-देन सीमा ₹1,00,000 है।" : "Note: Standard UPI single-transaction limit is ₹1,00,000.")
+          : "";
+        amtHint.classList.toggle("visible", overLimit);
+      }
     }
 
     function saveRecent(amount, tn, cust) {
@@ -1557,6 +1607,13 @@
     document.getElementById("clearRecentBtn").addEventListener("click", () => {
       localStorage.removeItem(RECENT_KEY);
       renderRecent();
+    });
+
+    document.getElementById("clearAmountBtn").addEventListener("click", () => {
+      amountInput.value = "";
+      syncChipStates();
+      updateQR();
+      amountInput.focus();
     });
 
     [amountInput, noteInput, custNameInput].forEach(el => el.addEventListener("input", () => {
