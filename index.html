@@ -3151,26 +3151,6 @@
       );
     }
 
-    async function isAppAlreadyInstalled() {
-      if (isStandaloneMode()) {
-        try { localStorage.setItem(INSTALLED_KEY, "1"); } catch (_) {}
-        return true;
-      }
-      try {
-        if (localStorage.getItem(INSTALLED_KEY) === "1") return true;
-      } catch (_) {}
-      if (typeof navigator.getInstalledRelatedApps === "function") {
-        try {
-          const apps = await navigator.getInstalledRelatedApps();
-          if (apps && apps.length > 0) {
-            try { localStorage.setItem(INSTALLED_KEY, "1"); } catch (_) {}
-            return true;
-          }
-        } catch (_) {}
-      }
-      return false;
-    }
-
     function hideInstallBanner() {
       if (!installBanner) return;
       installBanner.classList.remove("show");
@@ -3191,14 +3171,16 @@
       }
     }
 
-    window.addEventListener("beforeinstallprompt", async (e) => {
+    window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
-      if (await isAppAlreadyInstalled()) {
+      if (isStandaloneMode()) {
         deferredInstallPrompt = null;
         if (pwaInstallBtn) pwaInstallBtn.style.display = "none";
         hideInstallBanner();
         return;
       }
+      // Browser fired beforeinstallprompt -> app is not currently installed
+      try { localStorage.removeItem(INSTALLED_KEY); } catch (_) {}
       deferredInstallPrompt = e;
       if (pwaInstallBtn) pwaInstallBtn.style.display = "inline-flex";
       const lastDismiss = Number(localStorage.getItem(DISMISS_KEY) || 0);
@@ -3227,7 +3209,11 @@
       hideInstallBanner();
       showToast(currentLang === "hi" ? "मुन्ना CSC ऐप इंस्टॉल हो गया!" : "Munna CSC app installed!");
     });
-    isAppAlreadyInstalled();
+    if (isStandaloneMode()) {
+      try { localStorage.setItem(INSTALLED_KEY, "1"); } catch (_) {}
+      if (pwaInstallBtn) pwaInstallBtn.style.display = "none";
+      hideInstallBanner();
+    }
   </script>
 </body>
 </html>
