@@ -699,6 +699,74 @@
         transition: none !important;
       }
     }
+
+    /* Floating PWA Install Popup Banner */
+    .install-banner {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      background: var(--navy);
+      color: #fff;
+      border: 1.5px solid rgba(229, 169, 59, 0.55);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 18px 44px rgba(11, 25, 44, 0.34);
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 260ms var(--ease-fluid), transform 260ms var(--ease-fluid), visibility 260ms ease;
+    }
+    .install-banner.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    @media (min-width: 860px) {
+      .install-banner { left: auto; right: 24px; bottom: 24px; width: 380px; }
+    }
+    .install-banner-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      border: 1px solid rgba(229, 169, 59, 0.4);
+    }
+    .install-banner-copy { flex: 1 1 auto; min-width: 0; }
+    .install-banner-title { font-size: 0.9rem; font-weight: 700; color: #fff; line-height: 1.25; }
+    .install-banner-sub { font-size: 0.76rem; color: #CBD5E1; margin-top: 2px; line-height: 1.3; }
+    .install-banner-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--gold-bright);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .install-banner-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: #CBD5E1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -872,6 +940,19 @@
     </div>
   </div>
 
+  <!-- PWA Install App Popup -->
+  <div class="install-banner" id="installBanner" role="region" aria-label="Install Munna CSC App" aria-hidden="true">
+    <img class="install-banner-icon" src="assets/icon-192.png?v=3" alt="Munna CSC" />
+    <div class="install-banner-copy">
+      <div class="install-banner-title" data-i18n="installBannerTitle">Install Munna CSC App</div>
+      <div class="install-banner-sub" data-i18n="installBannerSub">1-tap access to Aadhaar checklists &amp; UPI QR</div>
+    </div>
+    <button type="button" class="install-banner-btn" id="installBannerBtn" data-i18n="installApp">Install</button>
+    <button type="button" class="install-banner-close" id="installBannerClose" aria-label="Dismiss install prompt">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
   <!-- Mobile App Bottom Tab Bar -->
   <nav class="app-tabbar" aria-label="Mobile App Navigation">
     <a class="app-tab" href="index.html">
@@ -1017,6 +1098,9 @@
         btnCopy: "Copy", btnWaQr: "WhatsApp QR", btnSavePng: "Save QR PNG",
         btnFullscreen: "Enlarge QR Fullscreen", btnCloseFs: "Close Display",
         tabHome: "Home", tabServices: "Services", tabPay: "UPI Pay",
+        installApp: "Install",
+        installBannerTitle: "Install Munna CSC App",
+        installBannerSub: "1-tap access to Aadhaar checklists & UPI QR",
         toggleBtn: "हिंदी",
         openBadge: "Open Amount • Scan & Pay", fsOpen: "Scan & Pay Any Amount",
         payOpen: "Open UPI App to Pay"
@@ -1035,6 +1119,9 @@
         btnCopy: "कॉपी", btnWaQr: "WhatsApp QR", btnSavePng: "QR PNG सेव",
         btnFullscreen: "बड़ा QR फुलस्क्रीन दिखाएं", btnCloseFs: "बंद करें",
         tabHome: "होम", tabServices: "सेवाएं", tabPay: "UPI पे",
+        installApp: "इंस्टॉल",
+        installBannerTitle: "मुन्ना CSC ऐप इंस्टॉल करें",
+        installBannerSub: "होम स्क्रीन से 1-टैप में सेवाएं और UPI QR",
         toggleBtn: "English",
         openBadge: "कोई भी राशि • स्कैन व पे करें", fsOpen: "कोई भी राशि स्कैन करें",
         payOpen: "UPI ऐप से भुगतान करें"
@@ -1438,6 +1525,57 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
+
+    let deferredInstallPrompt = null;
+    const installBanner = document.getElementById("installBanner");
+    const installBannerBtn = document.getElementById("installBannerBtn");
+    const installBannerClose = document.getElementById("installBannerClose");
+    const DISMISS_KEY = "munna_csc_install_dismissed";
+
+    function hideInstallBanner() {
+      if (!installBanner) return;
+      installBanner.classList.remove("show");
+      installBanner.setAttribute("aria-hidden", "true");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+      const lastDismiss = Number(localStorage.getItem(DISMISS_KEY) || 0);
+      if (!isStandalone && Date.now() - lastDismiss > 24 * 3600 * 1000 && installBanner) {
+        setTimeout(() => {
+          if (deferredInstallPrompt) {
+            installBanner.classList.add("show");
+            installBanner.setAttribute("aria-hidden", "false");
+          }
+        }, 1200);
+      }
+    });
+
+    if (installBannerBtn) {
+      installBannerBtn.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        hideInstallBanner();
+        if (choice?.outcome === "dismissed") {
+          try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (_) {}
+        }
+      });
+    }
+    if (installBannerClose) {
+      installBannerClose.addEventListener("click", () => {
+        hideInstallBanner();
+        try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (_) {}
+      });
+    }
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      hideInstallBanner();
+      showToast(currentLang === "hi" ? "मुन्ना CSC ऐप इंस्टॉल हो गया!" : "Munna CSC app installed!");
+    });
   </script>
 </body>
 </html>
