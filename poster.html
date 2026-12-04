@@ -23,6 +23,7 @@
       align-items: center;
       padding: 20px;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     .toolbar {
@@ -40,9 +41,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       padding: 10px 18px;
       border-radius: 10px;
-      border: 1px solid #0B192C;
+      border: 1.5px solid #0B192C;
       background: #0B192C;
       color: #fff;
       font-family: inherit;
@@ -50,16 +52,21 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
-    .btn-ghost { background: #fff; color: #0B192C; }
+    .btn:hover { background: #142B47; border-color: #142B47; }
+    .btn:active { transform: translateY(1px); }
+    .btn-ghost { background: #fff; color: #0B192C; border-color: #D6CFC2; }
+    .btn-ghost:hover { background: #F3EFE6; border-color: #0B192C; }
 
     .poster {
       width: 210mm;
-      min-height: 297mm;
+      min-height: 277mm;
       background: #FAF9F6;
       border: 3px solid #0B192C;
       border-radius: 10px;
-      padding: 12mm;
+      padding: 11mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -70,18 +77,19 @@
       background: #0B192C;
       color: #fff;
       border-radius: 12px;
-      padding: 14px 18px;
+      border: 1.5px solid rgba(244, 196, 107, 0.45);
+      padding: 15px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      border-bottom: 4px solid #C88A2E;
     }
 
     .banner-left {
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
     }
 
     .banner-emblem {
@@ -112,29 +120,28 @@
 
     .top-banner .sub {
       color: #F4C46B;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       margin-top: 4px;
+      line-height: 1.35;
     }
 
     .pillars {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     .p-box {
       background: #fff;
-      border: 1.5px solid #E5E0D5;
+      border: 1.5px solid #E5DFD3;
       border-radius: 10px;
       padding: 11px 13px;
     }
 
-    .p-box.span2 { grid-column: 1 / -1; }
-
     .p-head {
-      font-family: "Fraunces", serif;
+      font-family: "Fraunces", Georgia, serif;
       font-size: 0.98rem;
       font-weight: 700;
       color: #0B192C;
@@ -150,48 +157,54 @@
       color: #1E293B;
     }
     .p-list li { padding-left: 14px; position: relative; }
+    .p-list li + li { margin-top: 2px; }
     .p-list li::before { content: "✓"; position: absolute; left: 0; color: #15803D; font-weight: 800; }
-
-    .p-inline {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #1E293B;
-    }
 
     .qr-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin: 8px 0 12px;
+      margin: 6px 0 12px;
     }
 
     .qr-box {
       background: #fff;
       border: 2px solid #0B192C;
       border-radius: 12px;
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
+      padding: 10px 10px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      justify-items: center;
       align-items: center;
       text-align: center;
-      gap: 6px;
+      gap: 5px;
+    }
+    .qr-box--featured {
+      border-color: #C88A2E;
+      background: #FFFDF8;
     }
 
     .qr-box img {
+      grid-row: 3;
       width: 96px;
       height: 96px;
       border-radius: 8px;
-      border: 1px solid #E5E0D5;
+      border: 1px solid #E5DFD3;
       padding: 3px;
       background: #fff;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
     }
 
-    .qr-title { font-weight: 800; font-size: 0.86rem; color: #0B192C; }
-    .qr-hi { font-size: 0.76rem; color: #526071; }
-    .qr-meta { font-size: 0.76rem; font-weight: 700; color: #15803D; word-break: break-all; }
+    .qr-text {
+      display: contents;
+    }
+
+    .qr-title { grid-row: 1; font-weight: 800; font-size: 0.86rem; color: #0B192C; }
+    .qr-hi { grid-row: 2; font-size: 0.78rem; color: #526071; line-height: 1.35; }
+    .qr-meta { grid-row: 4; font-size: 0.78rem; font-weight: 700; color: #15803D; word-break: break-all; }
+    .qr-meta--navy { color: #0B192C; }
 
     .foot {
       background: #0B192C;
@@ -201,39 +214,97 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
     .foot-time { font-size: 0.88rem; font-weight: 700; }
     .foot-addr { font-size: 0.78rem; color: #CBD5E1; margin-top: 2px; }
-    .foot-phone { font-family: "Fraunces", serif; font-size: 1.55rem; font-weight: 700; color: #F4C46B; }
+    .foot-phone {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #F4C46B;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .foot-phone:hover { text-decoration: underline; }
 
-    /* Responsive Screen Preview on Mobile & Tablet (keeps @media print exact A4) */
+    /* Responsive Screen Preview on Tablet & Mobile (keeps @media print exact A4) */
     @media screen and (max-width: 859px) {
-      body { padding: 12px; }
+      body { padding: 14px; }
       .toolbar { gap: 8px; margin-bottom: 12px; }
-      .toolbar .btn { flex: 1 1 auto; font-size: 0.82rem; padding: 10px 12px; }
+      .toolbar .btn { flex: 1 1 auto; font-size: 0.84rem; padding: 10px 14px; }
       .poster {
         width: 100%;
         max-width: 100%;
         min-height: auto;
-        padding: 14px;
+        padding: 16px;
         border-width: 2px;
         border-radius: 14px;
       }
+      .top-banner { padding: 14px; gap: 12px; }
+      .banner-emblem, .banner-owner { width: 52px; height: 52px; }
+      .top-banner h1 { font-size: 1.4rem; }
+      .top-banner .sub { font-size: 0.8rem; }
+      .foot-phone { font-size: 1.35rem; }
+    }
+
+    @media screen and (max-width: 639px) {
+      body { padding: 10px; }
+      .toolbar .btn-primary-print { flex: 1 1 100%; }
+      .poster { padding: 12px; border-radius: 12px; }
       .top-banner { padding: 12px; gap: 10px; }
-      .banner-emblem, .banner-owner { width: 46px; height: 46px; }
-      .top-banner h1 { font-size: 1.22rem; }
-      .top-banner .sub { font-size: 0.76rem; }
+      .banner-left { gap: 10px; }
+      .banner-emblem, .banner-owner { width: 44px; height: 44px; }
+      .top-banner h1 { font-size: 1.15rem; }
+      .top-banner .sub { font-size: 0.78rem; }
       .pillars { grid-template-columns: 1fr; margin: 12px 0; }
-      .qr-grid { grid-template-columns: 1fr; }
+      .qr-grid { grid-template-columns: 1fr; gap: 8px; margin: 4px 0 12px; }
+      .qr-box {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 12px;
+        padding: 10px 12px;
+      }
+      .qr-box img {
+        width: 84px;
+        height: 84px;
+        flex-shrink: 0;
+        order: -1;
+      }
+      .qr-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
       .foot { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; }
-      .foot-phone { font-size: 1.3rem; }
+      .foot-time { font-size: 0.84rem; }
+      .foot-addr { font-size: 0.78rem; }
+      .foot-phone { font-size: 1.28rem; }
     }
 
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body { background: #fff; padding: 0; }
-      .toolbar { display: none; }
-      .poster { box-shadow: none; width: 100%; min-height: auto; }
+      .toolbar { display: none !important; }
+      .poster {
+        box-shadow: none;
+        width: 100%;
+        min-height: 275mm;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .top-banner, .p-box, .qr-box, .foot {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -241,14 +312,14 @@
   </style>
 </head>
 <body>
-  <div class="toolbar">
+  <nav class="toolbar" aria-label="Poster actions">
     <a class="btn btn-ghost" id="posterBackBtn" href="index.html">← Back to Website</a>
     <a class="btn btn-ghost" href="pay.html">Dynamic UPI QR</a>
-    <button class="btn" type="button" onclick="window.print()">Print / Save as PDF (A4)</button>
-  </div>
+    <button class="btn btn-primary-print" type="button" onclick="window.print()">Print / Save as PDF (A4)</button>
+  </nav>
 
-  <div class="poster">
-    <div class="top-banner">
+  <main class="poster">
+    <header class="top-banner">
       <div class="banner-left">
         <svg class="banner-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Munna CSC Khour Logo">
           <rect width="64" height="64" fill="#0B192C"/>
@@ -263,9 +334,9 @@
         </div>
       </div>
       <img class="banner-owner" src="assets/owner-munna.jpg?v=3" alt="Munna — Authorized CSC & LIC Agent" />
-    </div>
+    </header>
 
-    <div class="pillars">
+    <section class="pillars" aria-label="Services overview">
       <div class="p-box">
         <div class="p-head">Government &amp; Identity Services</div>
         <ul class="p-list">
@@ -309,39 +380,45 @@
           <li><strong>Finishing:</strong> Lamination &amp; Spiral Binding</li>
         </ul>
       </div>
-    </div>
+    </section>
 
-    <div class="qr-grid">
-      <div class="qr-box" style="border-color: #C88A2E;">
-        <div class="qr-title">SBI UPI Scan &amp; Pay</div>
-        <div class="qr-hi">BHIM • GPay • PhonePe • Paytm</div>
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3DSBIBHIM.INSTANT60130926539525412%40sbipay%26pn%3DMunna%2520CSC%2520Khour%26cu%3DINR%26tn%3DMunna%2520CSC%2520Payment%26mode%3D01%26orgid%3D180080%26purpose%3D00" alt="SBI UPI QR" />
-        <div class="qr-meta" style="color: #0B192C;">SBIBHIM...5412@sbipay</div>
+    <section class="qr-grid" aria-label="QR codes for payment, documents, and location">
+      <div class="qr-box qr-box--featured">
+        <div class="qr-text">
+          <div class="qr-title">SBI UPI Scan &amp; Pay</div>
+          <div class="qr-hi">BHIM • GPay • PhonePe • Paytm</div>
+          <div class="qr-meta qr-meta--navy">SBIBHIM...5412@sbipay</div>
+        </div>
+        <img width="96" height="96" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3DSBIBHIM.INSTANT60130926539525412%40sbipay%26pn%3DMunna%2520CSC%2520Khour%26cu%3DINR%26tn%3DMunna%2520CSC%2520Payment%26mode%3D01%26orgid%3D180080%26purpose%3D00" alt="SBI UPI QR" />
       </div>
 
       <div class="qr-box">
-        <div class="qr-title">WhatsApp Documents</div>
-        <div class="qr-hi">प्रिंट या फॉर्म के लिए फाइल भेजें</div>
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/919419256218" alt="WhatsApp QR" />
-        <div class="qr-meta">+91 9419256218</div>
+        <div class="qr-text">
+          <div class="qr-title">WhatsApp Documents</div>
+          <div class="qr-hi">प्रिंट या फॉर्म के लिए फाइल भेजें</div>
+          <div class="qr-meta">+91 9419256218</div>
+        </div>
+        <img width="96" height="96" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/919419256218" alt="WhatsApp QR" />
       </div>
 
       <div class="qr-box">
-        <div class="qr-title">Google Maps &amp; 5★</div>
-        <div class="qr-hi">लोकेशन और रिव्यू के लिए स्कैन करें</div>
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://share.google/CBUksULEj8CdGu1ei" alt="Google Maps QR" />
-        <div class="qr-meta" style="color: #0B192C;">Munna CSC, Khour</div>
+        <div class="qr-text">
+          <div class="qr-title">Google Maps &amp; 5★</div>
+          <div class="qr-hi">लोकेशन और रिव्यू के लिए स्कैन करें</div>
+          <div class="qr-meta qr-meta--navy">Munna CSC, Khour</div>
+        </div>
+        <img width="96" height="96" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://share.google/CBUksULEj8CdGu1ei" alt="Google Maps QR" />
       </div>
-    </div>
+    </section>
 
-    <div class="foot">
+    <footer class="foot">
       <div>
         <div class="foot-time">Mon – Sat: 10:00 AM – 8:00 PM (Sunday Closed / By Appt)</div>
         <div class="foot-addr">Munna CSC, Khour, District Jammu, Jammu &amp; Kashmir</div>
       </div>
-      <div class="foot-phone">9419256218</div>
-    </div>
-  </div>
+      <a class="foot-phone" href="tel:+919419256218">9419256218</a>
+    </footer>
+  </main>
   <script>
     document.getElementById("posterBackBtn")?.addEventListener("click", (e) => {
       try {
