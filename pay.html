@@ -100,7 +100,7 @@
       text-overflow: ellipsis;
     }
     .brand-sub {
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       color: var(--gold-light);
       font-weight: 700;
       letter-spacing: 0.03em;
@@ -385,7 +385,7 @@
     }
 
     .standee-sub {
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       color: #CBD5E1;
     }
 
@@ -398,7 +398,7 @@
       background: rgba(59, 130, 246, 0.22);
       border: 1px solid rgba(147, 197, 253, 0.4);
       color: #BFDBFE;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -489,7 +489,7 @@
     }
 
     .upi-app-tag {
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 6px;
@@ -533,19 +533,27 @@
     }
     .recent-item:hover { background: #fff; border-color: var(--gold); }
 
-    /* Fullscreen Counter Display Overlay */
+    /* Fullscreen QR Modal */
     .fs-overlay {
       position: fixed;
       inset: 0;
       background: rgba(11, 25, 44, 0.94);
       backdrop-filter: blur(12px);
       z-index: 80;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-fluid), visibility 220ms ease;
     }
-    .fs-overlay.open { display: flex; }
+    .fs-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .fs-card {
       width: 100%;
@@ -555,7 +563,10 @@
       padding: 28px 24px;
       text-align: center;
       border: 3px solid var(--gold-bright);
+      transform: scale(0.96);
+      transition: transform 240ms var(--ease-fluid);
     }
+    .fs-overlay.open .fs-card { transform: scale(1); }
 
     .fs-card #fsCanvas {
       width: 280px;
@@ -646,7 +657,7 @@
       .mobile-back, .mobile-poster-btn { display: inline-flex; }
       .brand { flex: 1 1 auto; gap: 8px; }
       .brand-title { font-size: 1rem; }
-      .brand-sub { font-size: 0.7rem; }
+      .brand-sub { font-size: 0.75rem; }
       .mobile-poster-btn span { display: none; }
       .mobile-poster-btn { width: 44px; padding: 0; justify-content: center; }
       .qr-standee { position: static; }
@@ -663,6 +674,13 @@
       .standee-head { padding: 14px 16px; }
       .standee-body { padding: 18px 14px; }
       .btn { font-size: 0.82rem; padding: 10px 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -1313,7 +1331,7 @@
       setFsInert(true);
       fsOverlay.classList.add("open");
       fsOverlay.setAttribute("aria-hidden", "false");
-      document.getElementById("closeFsBtn").focus();
+      requestAnimationFrame(() => document.getElementById("closeFsBtn").focus());
     });
     window.addEventListener("popstate", () => {
       if (fsOverlay.classList.contains("open")) {
@@ -1331,9 +1349,9 @@
     fsOverlay.addEventListener("click", (e) => {
       if (e.target === fsOverlay) closeFullscreen();
     });
-    fsOverlay.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeFullscreen(); return; }
-      if (e.key === "Tab") { e.preventDefault(); document.getElementById("closeFsBtn").focus(); }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && fsOverlay.classList.contains("open")) { closeFullscreen(); return; }
+      if (e.key === "Tab" && fsOverlay.classList.contains("open")) { e.preventDefault(); document.getElementById("closeFsBtn").focus(); }
     });
 
     // Clean To-and-Fro Navigation: Back pops when coming from index, Tab Switch replaces so Back never loops into pay.html

@@ -30,7 +30,7 @@
       --teal: #0F766E;
       --teal-bg: #ECFDF5;
       --wa: #15803D;
-      --wa-hover: #15803D;
+      --wa-hover: #166534;
       --ink: #0F172A;
       --muted: #526071;
       --border: #E5DFD3;
@@ -865,6 +865,7 @@
       transition: transform 200ms var(--ease-fluid), background 180ms ease, border-color 180ms ease, box-shadow 220ms var(--ease-fluid);
     }
 
+    .svc-item.no-anim { animation: none; }
     .svc-item:hover {
       background: var(--surface);
       border-color: var(--gold);
@@ -2583,6 +2584,7 @@
     let searchQuery = "";
     let showAllMobile = false;
     let wasCompactMobile = window.innerWidth < 640;
+    let hasRenderedServices = false;
     let activeService = null;
     let lastDrawerTrigger = null;
     let drawerHasHistory = false;
@@ -2708,8 +2710,8 @@
         const item = s[currentLang];
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "svc-item";
-        btn.style.animationDelay = `${Math.min(idx * 25, 260)}ms`;
+        btn.className = hasRenderedServices ? "svc-item no-anim" : "svc-item";
+        if (!hasRenderedServices) btn.style.animationDelay = `${Math.min(idx * 25, 260)}ms`;
         btn.innerHTML = `
           <div>
             <div class="svc-top">
@@ -2737,6 +2739,7 @@
         btn.addEventListener("click", () => openDrawer(s));
         gridEl.appendChild(btn);
       });
+      hasRenderedServices = true;
     }
 
     // Interactive Document Readiness Drawer
