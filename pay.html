@@ -49,6 +49,7 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      overscroll-behavior-y: contain;
       padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     }
     @media (min-width: 860px) { body { padding-bottom: 56px; } }
@@ -246,7 +247,7 @@
       background: #fff;
       box-shadow: 0 0 0 4px rgba(11, 25, 44, 0.07);
     }
-    .amount-input::placeholder { color: #94A3B8; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1rem; font-weight: 500; }
+    .amount-input::placeholder { color: #526071; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1rem; font-weight: 500; }
 
     /* Quick Amount Chips */
     .chip-label {
@@ -597,7 +598,7 @@
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      gap: 8px;
       z-index: 45;
     }
     @media (min-width: 860px) { .app-tabbar { display: none; } }
