@@ -2585,6 +2585,7 @@
     let wasCompactMobile = window.innerWidth < 640;
     let activeService = null;
     let lastDrawerTrigger = null;
+    let drawerHasHistory = false;
     let selectedQuoteType = "New LIC Policy";
     let toastTimer = null;
 
@@ -2807,22 +2808,63 @@
       });
 
       updateDrawerProgress();
+      if (!drawerHasHistory) {
+        try {
+          history.pushState({ drawer: true, id: service.id }, "");
+          drawerHasHistory = true;
+        } catch (_) {}
+      }
       setBackgroundInert(true);
       drawerBackdrop.classList.add("open");
       drawerBackdrop.setAttribute("aria-hidden", "false");
       document.getElementById("drawerClose").focus();
     }
 
-    function closeDrawer() {
+    function closeDrawer({ fromPop = false } = {}) {
       if (!drawerBackdrop.classList.contains("open")) return;
       drawerBackdrop.classList.remove("open");
       drawerBackdrop.setAttribute("aria-hidden", "true");
       setBackgroundInert(false);
       lastDrawerTrigger?.focus?.();
       lastDrawerTrigger = null;
+      if (!fromPop && drawerHasHistory) {
+        drawerHasHistory = false;
+        try { history.back(); } catch (_) {}
+      } else {
+        drawerHasHistory = false;
+      }
     }
 
-    document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+    window.addEventListener("popstate", () => {
+      if (drawerBackdrop.classList.contains("open")) {
+        drawerHasHistory = false;
+        closeDrawer({ fromPop: true });
+      }
+    });
+
+    window.addEventListener("pageshow", () => {
+      if (drawerBackdrop.classList.contains("open")) {
+        drawerHasHistory = false;
+        closeDrawer({ fromPop: true });
+      }
+    });
+
+    // Clean in-page anchor navigation without cluttering browser back history
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (!href) return;
+        e.preventDefault();
+        if (href === "#") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+
+    document.getElementById("drawerClose").addEventListener("click", () => closeDrawer());
     drawerBackdrop.addEventListener("click", (e) => {
       if (e.target === drawerBackdrop) closeDrawer();
     });

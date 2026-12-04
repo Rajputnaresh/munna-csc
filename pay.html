@@ -1253,39 +1253,83 @@
       }
     });
 
-    // Fullscreen Display with Focus Trap, Esc & inert
+    // Fullscreen Display with Focus Trap, Esc, History Back-Swipe & inert
     const fsOverlay = document.getElementById("fsOverlay");
     let lastFsTrigger = null;
+    let fsHasHistory = false;
     function setFsInert(isInert) {
       document.querySelectorAll("body > header, body > main, body > nav.app-tabbar").forEach(el => {
         el.inert = isInert;
       });
       document.body.style.overflow = isInert ? "hidden" : "";
     }
-    function closeFullscreen() {
+    function closeFullscreen({ fromPop = false } = {}) {
       if (!fsOverlay.classList.contains("open")) return;
       fsOverlay.classList.remove("open");
       fsOverlay.setAttribute("aria-hidden", "true");
       setFsInert(false);
       lastFsTrigger?.focus?.();
       lastFsTrigger = null;
+      if (!fromPop && fsHasHistory) {
+        fsHasHistory = false;
+        try { history.back(); } catch (_) {}
+      } else {
+        fsHasHistory = false;
+      }
     }
     document.getElementById("fullscreenBtn").addEventListener("click", (e) => {
       lastFsTrigger = e.currentTarget;
       const { amount } = buildUpiUri();
       saveRecent(amount, noteInput.value.trim(), custNameInput.value.trim());
+      if (!fsHasHistory) {
+        try {
+          history.pushState({ fs: true }, "");
+          fsHasHistory = true;
+        } catch (_) {}
+      }
       setFsInert(true);
       fsOverlay.classList.add("open");
       fsOverlay.setAttribute("aria-hidden", "false");
       document.getElementById("closeFsBtn").focus();
     });
-    document.getElementById("closeFsBtn").addEventListener("click", closeFullscreen);
+    window.addEventListener("popstate", () => {
+      if (fsOverlay.classList.contains("open")) {
+        fsHasHistory = false;
+        closeFullscreen({ fromPop: true });
+      }
+    });
+    window.addEventListener("pageshow", () => {
+      if (fsOverlay.classList.contains("open")) {
+        fsHasHistory = false;
+        closeFullscreen({ fromPop: true });
+      }
+    });
+    document.getElementById("closeFsBtn").addEventListener("click", () => closeFullscreen());
     fsOverlay.addEventListener("click", (e) => {
       if (e.target === fsOverlay) closeFullscreen();
     });
     fsOverlay.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { closeFullscreen(); return; }
       if (e.key === "Tab") { e.preventDefault(); document.getElementById("closeFsBtn").focus(); }
+    });
+
+    // Clean To-and-Fro Navigation: Back pops when coming from index, Tab Switch replaces so Back never loops into pay.html
+    document.querySelector(".mobile-back")?.addEventListener("click", (e) => {
+      try {
+        if (document.referrer && new URL(document.referrer).origin === window.location.origin && !document.referrer.includes("pay.html")) {
+          e.preventDefault();
+          history.back();
+          return;
+        }
+      } catch (_) {}
+      e.preventDefault();
+      window.location.replace("index.html");
+    });
+    document.querySelectorAll('.app-tabbar a[href^="index.html"]').forEach((tab) => {
+      tab.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.location.replace(tab.getAttribute("href"));
+      });
     });
 
     // Chips listeners
