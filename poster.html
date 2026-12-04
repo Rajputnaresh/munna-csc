@@ -62,14 +62,14 @@
 
     .poster {
       width: 210mm;
-      min-height: 277mm;
+      min-height: auto;
       background: #FAF9F6;
       border: 3px solid #0B192C;
       border-radius: 10px;
       padding: 11mm;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 14px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
     }
 
@@ -130,7 +130,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin: 12px 0;
     }
 
     .p-box {
@@ -164,20 +163,19 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin: 6px 0 12px;
     }
 
     .qr-box {
       background: #fff;
       border: 2px solid #0B192C;
       border-radius: 12px;
-      padding: 10px 10px;
+      padding: 12px 10px;
       display: grid;
       grid-template-rows: auto auto 1fr auto;
       justify-items: center;
       align-items: center;
       text-align: center;
-      gap: 5px;
+      gap: 6px;
     }
     .qr-box--featured {
       border-color: #C88A2E;
@@ -186,8 +184,10 @@
 
     .qr-box img {
       grid-row: 3;
-      width: 96px;
-      height: 96px;
+      justify-self: center;
+      width: 100px;
+      height: 100px;
+      margin: 2px auto;
       border-radius: 8px;
       border: 1px solid #E5DFD3;
       padding: 3px;
@@ -202,7 +202,16 @@
     }
 
     .qr-title { grid-row: 1; font-weight: 800; font-size: 0.86rem; color: #0B192C; }
-    .qr-hi { grid-row: 2; font-size: 0.78rem; color: #526071; line-height: 1.35; }
+    .qr-hi {
+      grid-row: 2;
+      font-size: 0.78rem;
+      color: #526071;
+      line-height: 1.35;
+      min-height: 2.7em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .qr-meta { grid-row: 4; font-size: 0.78rem; font-weight: 700; color: #15803D; word-break: break-all; }
     .qr-meta--navy { color: #0B192C; }
 
@@ -254,34 +263,31 @@
     @media screen and (max-width: 639px) {
       body { padding: 10px; }
       .toolbar .btn-primary-print { flex: 1 1 100%; }
-      .poster { padding: 12px; border-radius: 12px; }
+      .poster { padding: 12px; border-radius: 12px; gap: 12px; }
       .top-banner { padding: 12px; gap: 10px; }
       .banner-left { gap: 10px; }
       .banner-emblem, .banner-owner { width: 44px; height: 44px; }
       .top-banner h1 { font-size: 1.15rem; }
       .top-banner .sub { font-size: 0.78rem; }
-      .pillars { grid-template-columns: 1fr; margin: 12px 0; }
-      .qr-grid { grid-template-columns: 1fr; gap: 8px; margin: 4px 0 12px; }
+      .pillars { grid-template-columns: 1fr; }
+      .qr-grid { grid-template-columns: 1fr; gap: 10px; }
       .qr-box {
         display: flex;
-        flex-direction: row;
-        align-items: center;
-        text-align: left;
-        gap: 12px;
-        padding: 10px 12px;
-      }
-      .qr-box img {
-        width: 84px;
-        height: 84px;
-        flex-shrink: 0;
-        order: -1;
-      }
-      .qr-text {
-        display: flex;
         flex-direction: column;
-        gap: 3px;
-        min-width: 0;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        padding: 14px 12px;
       }
+      .qr-title { order: 1; }
+      .qr-hi { order: 2; min-height: auto; }
+      .qr-box img {
+        order: 3;
+        width: 112px;
+        height: 112px;
+        margin: 4px auto;
+      }
+      .qr-meta { order: 4; }
       .foot { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; }
       .foot-time { font-size: 0.84rem; }
       .foot-addr { font-size: 0.78rem; }
@@ -306,10 +312,16 @@
       .poster {
         box-shadow: none;
         width: 100%;
-        min-height: 275mm;
+        min-height: 272mm;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10mm;
         page-break-inside: avoid;
         break-inside: avoid;
       }
+      .p-box { padding: 12px 14px; }
+      .qr-box { padding: 12px 10px; }
+      .qr-box img { width: 108px; height: 108px; margin: 4px auto; }
       .top-banner, .p-box, .qr-box, .foot {
         page-break-inside: avoid;
         break-inside: avoid;

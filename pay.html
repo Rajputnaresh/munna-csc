@@ -484,21 +484,26 @@
     }
 
     .qr-canvas-frame {
-      display: inline-flex;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
       max-width: 100%;
       padding: 14px;
       border-radius: 18px;
       background: #fff;
       border: 1.5px solid var(--border);
       box-shadow: 0 8px 26px rgba(11, 25, 44, 0.07);
-      margin-bottom: 14px;
+      margin: 0 auto 14px;
     }
 
     #qrCanvas {
-      width: min(248px, 100%);
+      width: 248px;
+      max-width: 100%;
       height: auto;
       aspect-ratio: 1 / 1;
       display: block;
+      margin: 0 auto;
     }
 
     .upi-id-row {
@@ -647,8 +652,9 @@
     .fs-overlay.open .fs-card { transform: scale(1); }
 
     .fs-card #fsCanvas {
-      width: min(260px, 68vw, 38dvh);
-      height: min(260px, 68vw, 38dvh);
+      width: min(260px, 100%, 38dvh);
+      height: auto;
+      aspect-ratio: 1 / 1;
       margin: 14px auto;
       display: block;
     }
@@ -1114,7 +1120,8 @@
       const size = canvas.width;
       const ctx = canvas.getContext("2d");
       const margin = Math.round(size * 0.05);
-      const cell = (size - margin * 2) / count;
+      const cellSize = Math.max(1, Math.floor((size - margin * 2) / count));
+      const offset = Math.round((size - cellSize * count) / 2);
 
       ctx.fillStyle = "#FFFFFF";
       ctx.fillRect(0, 0, size, size);
@@ -1124,19 +1131,20 @@
         for (let c = 0; c < count; c++) {
           if (qr.isDark(r, c)) {
             ctx.fillRect(
-              Math.floor(margin + c * cell),
-              Math.floor(margin + r * cell),
-              Math.ceil(cell),
-              Math.ceil(cell)
+              offset + c * cellSize,
+              offset + r * cellSize,
+              cellSize,
+              cellSize
             );
           }
         }
       }
 
       // Crisp Center Munna CSC Shield Badge (well within 30% H-level error correction)
+      const center = size / 2;
       const badgeSize = Math.round(size * 0.19);
-      const bx = (size - badgeSize) / 2;
-      const by = (size - badgeSize) / 2;
+      const bx = Math.round(center - badgeSize / 2);
+      const by = Math.round(center - badgeSize / 2);
       ctx.fillStyle = "#FFFFFF";
       ctx.beginPath();
       ctx.roundRect(bx - 6, by - 6, badgeSize + 12, badgeSize + 12, 14);
@@ -1155,7 +1163,7 @@
       ctx.font = `700 ${Math.round(badgeSize * 0.54)}px Fraunces, Georgia, serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("M", size / 2, size / 2 + 2);
+      ctx.fillText("M", center, center + 1);
     }
 
     const I18N = {
