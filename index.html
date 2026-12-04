@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Munna CSC" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -809,10 +809,13 @@
     .filter-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      text-align: center;
       gap: 7px;
       white-space: nowrap;
       height: 40px;
       padding: 0 15px;
+      line-height: 1.25;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -909,9 +912,14 @@
     }
 
     .svc-cat-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       font-size: 0.71rem;
       font-weight: 700;
-      padding: 3px 9px;
+      line-height: 1.2;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--surface);
       color: var(--navy);
@@ -1021,11 +1029,14 @@
     }
 
     .q-tab {
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       gap: 6px;
       padding: 10px 10px;
+      line-height: 1.25;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.05);
@@ -1059,7 +1070,7 @@
       outline: none;
       transition: border-color 180ms ease;
     }
-    .q-input::placeholder { color: #94A3B8; }
+    .q-input::placeholder { color: #CBD5E1; opacity: 1; }
     .q-input:focus { border-color: var(--gold-light); }
 
     /* Specialty Local Cards */
@@ -1444,9 +1455,10 @@
 
     .check-item {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
       padding: 13px 14px;
+      line-height: 1.4;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -1604,7 +1616,7 @@
     }
     @media (max-width: 479px) {
       .hero-metrics { gap: 10px; }
-      .metric-box { flex-direction: column; gap: 6px; }
+      .metric-box { flex-direction: column; align-items: center; text-align: center; gap: 6px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
