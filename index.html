@@ -28,7 +28,7 @@
       --gold-bg: #FDF6E7;
       --teal: #0F766E;
       --teal-bg: #ECFDF5;
-      --wa: #16A34A;
+      --wa: #15803D;
       --wa-hover: #15803D;
       --ink: #0F172A;
       --muted: #526071;
@@ -846,6 +846,8 @@
     }
 
     .svc-item {
+      width: 100%;
+      min-width: 0;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 15px;
@@ -873,14 +875,19 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .svc-head-left {
       display: flex;
       align-items: flex-start;
       gap: 12px;
+      min-width: 0;
+      flex: 1 1 200px;
     }
+    .svc-head-left > div { min-width: 0; }
+    .svc-title, .svc-summary { overflow-wrap: anywhere; }
 
     .svc-icon-box {
       width: 40px;
@@ -1525,6 +1532,52 @@
     }
     @media (min-width: 860px) { .mobile-bar { display: none; } }
 
+    /* Mobile & Tablet Ergonomics, Header Fit & >=44px Touch Targets */
+    @media (max-width: 859px) {
+      .btn, .filter-pill, .mobile-bar .btn { min-height: 44px; }
+      #langToggle, #pwaInstallBtn, .nav-actions .btn-wa { min-height: 44px; height: 44px; }
+      #copyPhoneBtn, #shareShopBtn {
+        min-height: 44px !important;
+        height: auto !important;
+        min-width: 44px;
+        padding: 0 14px !important;
+        font-size: 0.82rem !important;
+      }
+      .footer-tools { gap: 8px 16px; }
+      .footer-tools a { min-height: 44px; padding: 6px 4px; }
+      .kbd-hint { display: none; }
+      .search-input { padding-right: 16px; }
+      .mobile-bar { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
+      .mobile-bar .btn { font-size: 0.84rem; padding: 0 10px; white-space: nowrap; }
+    }
+
+    @media (max-width: 639px) {
+      .container { padding: 0 16px; }
+      .nav { height: 64px; gap: 8px; }
+      .brand { gap: 9px; min-width: 0; min-height: 44px; flex: 1 1 auto; }
+      .brand-svg-box { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; }
+      .brand-svg-box svg { width: 38px; height: 38px; }
+      .brand-wordmark { min-width: 0; }
+      .brand-name { font-size: 1.04rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .brand-sub { display: none; }
+      .nav-actions { flex-shrink: 0; gap: 6px; }
+      .nav-actions .btn-wa { width: 44px; padding: 0 !important; justify-content: center; }
+      .nav-actions .btn-wa span { display: none; }
+      .hero { padding: 26px 0 36px; }
+      .hero-float-card {
+        position: static;
+        margin-top: 10px;
+        animation: none;
+        flex-wrap: wrap;
+        padding: 12px 14px;
+      }
+      .hero-float-card .float-badge { flex-shrink: 0; }
+      .explorer-box { padding: 18px 14px; border-radius: 18px; }
+      .svc-item { padding: 15px 14px; }
+      .visit-card { padding: 20px 16px; }
+      .lic-section { padding: 24px 16px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -1863,6 +1916,9 @@
         </div>
 
         <div class="svc-grid" id="servicesGrid"></div>
+        <div id="svcMoreWrap" style="display: none; margin-top: 16px; text-align: center;">
+          <button type="button" class="btn btn-outline" id="toggleAllServicesBtn" style="width: 100%; max-width: 340px;"></button>
+        </div>
         <div class="empty-state" id="emptyState" data-i18n="emptyState">
           No matching service found. Message us on WhatsApp at 9419256218 for any custom online form or document request.
         </div>
@@ -2472,6 +2528,7 @@
     let currentLang = "en";
     let currentCat = "all";
     let searchQuery = "";
+    let showAllMobile = false;
     let activeService = null;
     let selectedQuoteType = "New LIC Policy";
     let toastTimer = null;
@@ -2560,7 +2617,29 @@
       gridEl.innerHTML = "";
       emptyEl.style.display = filtered.length === 0 ? "block" : "none";
 
-      filtered.forEach((s, idx) => {
+      const isCompactMobile = window.innerWidth < 640 && currentCat === "all" && !q;
+      const limit = isCompactMobile && !showAllMobile ? 6 : filtered.length;
+      const visibleList = filtered.slice(0, limit);
+
+      const moreWrap = document.getElementById("svcMoreWrap");
+      const moreBtn = document.getElementById("toggleAllServicesBtn");
+      if (moreWrap && moreBtn) {
+        if (isCompactMobile && filtered.length > 6) {
+          moreWrap.style.display = "block";
+          const rem = filtered.length - 6;
+          if (showAllMobile) {
+            moreBtn.textContent = currentLang === "hi" ? "कम सेवाएं दिखाएं ↑" : "Show fewer services ↑";
+          } else {
+            moreBtn.textContent = currentLang === "hi"
+              ? `सभी ${filtered.length} सेवाएं देखें (${rem} और) ↓`
+              : `Show all ${filtered.length} services (${rem} more) ↓`;
+          }
+        } else {
+          moreWrap.style.display = "none";
+        }
+      }
+
+      visibleList.forEach((s, idx) => {
         const item = s[currentLang];
         const btn = document.createElement("button");
         btn.type = "button";
@@ -2703,8 +2782,18 @@
       showToast(currentLang === "hi" ? "हिंदी भाषा चालू की गई" : "Switched to English");
     });
 
+    document.getElementById("toggleAllServicesBtn").addEventListener("click", () => {
+      showAllMobile = !showAllMobile;
+      renderServices();
+    });
+
+    window.addEventListener("resize", () => {
+      renderServices();
+    });
+
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
+      showAllMobile = false;
       renderServices();
     });
 
@@ -2714,6 +2803,7 @@
       document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
       currentCat = btn.dataset.cat;
+      showAllMobile = false;
       renderServices();
     });
 
