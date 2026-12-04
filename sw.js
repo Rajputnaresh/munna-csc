@@ -1,4 +1,4 @@
-const CACHE_NAME = "munna-csc-v2";
+const CACHE_NAME = "munna-csc-v3";
 
 const APP_SHELL = [
   "./",
