@@ -659,6 +659,37 @@
       display: block;
     }
 
+    .wa-share-preview {
+      width: min(210px, 28dvh, 100%);
+      height: auto;
+      aspect-ratio: 900 / 1180;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 26px rgba(11, 25, 44, 0.14);
+      margin: 10px auto 12px;
+      display: block;
+      background: #FAF9F6;
+    }
+    .wa-share-hint {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #FDF6E7;
+      border: 1px solid rgba(200, 138, 46, 0.35);
+      border-radius: 11px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      text-align: left;
+    }
+    .wa-share-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .wa-share-actions .full-btn { grid-column: 1 / -1; }
+    .wa-share-actions .btn { min-height: 44px; font-size: 0.84rem; padding: 9px 12px; }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1021,6 +1052,32 @@
     </div>
   </div>
 
+  <!-- WhatsApp QR Share Preview & Attach Modal -->
+  <div class="fs-overlay" id="waShareOverlay" role="dialog" aria-modal="true" aria-labelledby="waShareTitle" aria-hidden="true">
+    <div class="fs-card">
+      <div style="font-size: 0.76rem; font-weight: 800; color: var(--gold-text); letter-spacing: 0.05em;" data-i18n="waShareKicker">WHATSAPP QR PAYMENT CARD</div>
+      <div id="waShareTitle" style="font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 700; color: var(--navy); margin-top: 2px;" data-i18n="waShareTitle">Share Payment QR on WhatsApp</div>
+      <img id="waShareImg" class="wa-share-preview" alt="Munna CSC Khour Branded Payment QR" />
+      <div class="wa-share-hint" id="waShareHint"></div>
+      <div class="wa-share-actions">
+        <a class="btn btn-wa full-btn" id="waOpenChatBtn" href="https://wa.me/919419256218" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.02c-.24.67-1.39 1.28-1.93 1.36-.51.08-1.15.11-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.62-1.22-3.09s.77-2.19 1.05-2.49c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.17 1.39z"/></svg>
+          <span data-i18n="waShareOpen">Open WhatsApp &amp; Paste QR</span>
+        </a>
+        <button type="button" class="btn btn-navy" id="waCopyImgBtn">
+          <span data-i18n="waShareCopy">Copy QR Image</span>
+        </button>
+        <button type="button" class="btn btn-outline" id="waDownloadCardBtn">
+          <span data-i18n="waShareDownload">Save QR PNG</span>
+        </button>
+        <button type="button" class="btn btn-outline full-btn" id="waNativeShareBtn" style="display: none;">
+          <span data-i18n="waShareSystem">Send Image Directly (Share Sheet)</span>
+        </button>
+        <button type="button" class="btn btn-outline full-btn" id="closeWaShareBtn" data-i18n="btnCloseFs">Close Display</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PWA Install App Popup -->
   <div class="install-banner" id="installBanner" role="region" aria-label="Install Munna CSC App" aria-hidden="true">
     <img class="install-banner-icon" src="assets/icon-192.png?v=4" alt="Munna CSC" />
@@ -1187,7 +1244,13 @@
         installBannerSub: "1-tap access to Aadhaar checklists & UPI QR",
         toggleBtn: "हिंदी",
         openBadge: "Open Amount • Scan & Pay", fsOpen: "Scan & Pay Any Amount",
-        payOpen: "Open UPI App to Pay"
+        payOpen: "Open UPI App to Pay",
+        waShareKicker: "WHATSAPP QR PAYMENT CARD",
+        waShareTitle: "Share Payment QR on WhatsApp",
+        waShareOpen: "Open WhatsApp & Paste QR",
+        waShareCopy: "Copy QR Image",
+        waShareDownload: "Save QR PNG",
+        waShareSystem: "Send Image Directly (Share Sheet)"
       },
       hi: {
         navWeb: "वेबसाइट", navPay: "UPI भुगतान QR", navPoster: "A4 पोस्टर",
@@ -1209,7 +1272,13 @@
         installBannerSub: "होम स्क्रीन से 1-टैप में सेवाएं और UPI QR",
         toggleBtn: "English",
         openBadge: "कोई भी राशि • स्कैन व पे करें", fsOpen: "कोई भी राशि स्कैन करें",
-        payOpen: "UPI ऐप से भुगतान करें"
+        payOpen: "UPI ऐप से भुगतान करें",
+        waShareKicker: "WhatsApp QR पेमेंट कार्ड",
+        waShareTitle: "WhatsApp पर QR कार्ड भेजें",
+        waShareOpen: "WhatsApp खोलें और QR पेस्ट करें",
+        waShareCopy: "QR फोटो कॉपी करें",
+        waShareDownload: "QR PNG सेव करें",
+        waShareSystem: "सीधे शेयर शीट से फोटो भेजें"
       }
     };
     let currentLang = new URLSearchParams(window.location.search).get("lang") || localStorage.getItem("munna_csc_lang") || "en";
@@ -1418,8 +1487,20 @@
       showToast(currentLang === "hi" ? "QR PNG फोटो डाउनलोड हुई!" : "Branded Payment QR PNG downloaded!");
     });
 
-    // Send QR Photo + Payment Request to WhatsApp (Web Share File API + Desktop/Direct fallback)
+    // Send QR Photo + Payment Request to WhatsApp (Mobile Web Share + Desktop/Direct Preview + Clipboard Image)
     const payError = document.getElementById("payError");
+    const waShareOverlay = document.getElementById("waShareOverlay");
+    const waShareImg = document.getElementById("waShareImg");
+    const waShareHint = document.getElementById("waShareHint");
+    const waOpenChatBtn = document.getElementById("waOpenChatBtn");
+    const waCopyImgBtn = document.getElementById("waCopyImgBtn");
+    const waDownloadCardBtn = document.getElementById("waDownloadCardBtn");
+    const waNativeShareBtn = document.getElementById("waNativeShareBtn");
+    const closeWaShareBtn = document.getElementById("closeWaShareBtn");
+    let waShareState = null;
+    let lastWaShareTrigger = null;
+    let waShareHasHistory = false;
+
     function clearPayError() {
       payError.style.display = "none";
       payError.textContent = "";
@@ -1427,7 +1508,97 @@
     }
     custPhoneInput.addEventListener("input", clearPayError);
 
-    document.getElementById("waRequestBtn").addEventListener("click", async () => {
+    function closeWaShareModal({ fromPop = false } = {}) {
+      if (!waShareOverlay.classList.contains("open")) return;
+      waShareOverlay.classList.remove("open");
+      waShareOverlay.setAttribute("aria-hidden", "true");
+      setFsInert(false);
+      lastWaShareTrigger?.focus?.();
+      lastWaShareTrigger = null;
+      if (!fromPop && waShareHasHistory) {
+        waShareHasHistory = false;
+        try { history.back(); } catch (_) {}
+      } else {
+        waShareHasHistory = false;
+      }
+    }
+
+    async function copyCardBlobToClipboard(blob) {
+      if (blob && navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          return true;
+        } catch (_) {}
+      }
+      return false;
+    }
+
+    async function openWaShareModal(state, triggerEl) {
+      waShareState = state;
+      lastWaShareTrigger = triggerEl || document.getElementById("waRequestBtn");
+      waShareImg.src = state.dataUrl;
+      waOpenChatBtn.href = state.waUrl;
+      const canNativeFileShare = Boolean(navigator.share && navigator.canShare && state.file && navigator.canShare({ files: [state.file] }));
+      waNativeShareBtn.style.display = canNativeFileShare ? "inline-flex" : "none";
+
+      const copied = await copyCardBlobToClipboard(state.blob);
+      if (copied) {
+        waShareHint.textContent = currentLang === "hi"
+          ? "QR कार्ड फोटो क्लिपबोर्ड में कॉपी हो गई है! नीचे 'WhatsApp खोलें' दबाएं और चैट में Paste (Ctrl+V / Cmd+V) करें।"
+          : "QR Card image copied to clipboard! Tap 'Open WhatsApp & Paste QR' below and paste (Ctrl+V / Cmd+V) right inside chat.";
+      } else {
+        waShareHint.textContent = currentLang === "hi"
+          ? "WhatsApp लिंक में केवल टेक्स्ट खुलता है — 'QR PNG सेव करें' या 'QR फोटो कॉपी करें' दबाकर चैट में इमेज भेजें।"
+          : "WhatsApp links cannot auto-attach local files — tap 'Copy QR Image' or 'Save QR PNG' below, then attach inside chat.";
+      }
+
+      if (!waShareHasHistory) {
+        try {
+          history.pushState({ waShare: true }, "");
+          waShareHasHistory = true;
+        } catch (_) {}
+      }
+      setFsInert(true);
+      waShareOverlay.classList.add("open");
+      waShareOverlay.setAttribute("aria-hidden", "false");
+      requestAnimationFrame(() => waOpenChatBtn.focus());
+    }
+
+    waCopyImgBtn.addEventListener("click", async () => {
+      if (!waShareState) return;
+      const ok = await copyCardBlobToClipboard(waShareState.blob);
+      if (ok) {
+        showToast(currentLang === "hi" ? "QR फोटो कॉपी हुई — WhatsApp में Paste करें!" : "QR image copied — paste directly in WhatsApp!");
+      } else {
+        downloadCanvasPng(waShareState.canvas, waShareState.filename);
+        showToast(currentLang === "hi" ? "QR PNG सेव हुई — WhatsApp में अटैच करें!" : "QR PNG saved — attach it in WhatsApp!");
+      }
+    });
+
+    waDownloadCardBtn.addEventListener("click", () => {
+      if (!waShareState) return;
+      downloadCanvasPng(waShareState.canvas, waShareState.filename);
+      showToast(currentLang === "hi" ? "QR PNG डाउनलोड हुई!" : "Branded Payment QR PNG downloaded!");
+    });
+
+    waNativeShareBtn.addEventListener("click", async () => {
+      if (!waShareState?.file || !navigator.share) return;
+      try {
+        await navigator.share({
+          files: [waShareState.file],
+          title: "Munna CSC Khour — UPI QR",
+          text: waShareState.msg
+        });
+      } catch (_) {}
+    });
+
+    closeWaShareBtn.addEventListener("click", () => closeWaShareModal());
+    waShareOverlay.addEventListener("click", (e) => {
+      if (e.target === waShareOverlay) closeWaShareModal();
+    });
+
+    document.getElementById("waRequestBtn").addEventListener("click", async (e) => {
+      const triggerEl = e.currentTarget;
       clearPayError();
       const rawPhone = custPhoneInput.value.replace(/\D/g, "");
       let targetPhone = "";
@@ -1449,46 +1620,55 @@
       saveRecent(amount, noteInput.value.trim(), custNameInput.value.trim());
 
       const cust = custNameInput.value.trim();
-      const amtStr = amount > 0 ? `Rs. ${amount.toLocaleString("en-IN")}` : "your due amount";
-      const msg = [
-        `Namaste${cust ? " " + cust : ""}!`,
-        `Payment request from *Munna CSC Khour* (Authorized Aadhaar, CSC & LIC Desk):`,
-        amount > 0 ? `• *Amount:* ${amtStr}` : "",
-        `• *For:* ${tn}`,
-        `• *Verified SBI UPI ID:* ${VPA}`,
-        ``,
-        `Scan the attached QR image in GPay / PhonePe / Paytm / BHIM to pay, then share screenshot here.`,
-        `Call/WhatsApp: +91 9419256218`
-      ].filter(Boolean).join("\n");
+      const amtStr = amount > 0 ? `Rs. ${amount.toLocaleString("en-IN")}` : (currentLang === "hi" ? "अपनी देय राशि" : "your due amount");
+      const msg = currentLang === "hi"
+        ? [
+            `नमस्ते${cust ? " " + cust : ""}!`,
+            `*मुन्ना CSC खौड़* (अधिकृत आधार, CSC व LIC केंद्र) से भुगतान अनुरोध:`,
+            amount > 0 ? `• *राशि:* ${amtStr}` : "",
+            `• *विवरण:* ${tn}`,
+            `• *सत्यापित SBI UPI ID:* ${VPA}`,
+            ``,
+            `GPay / PhonePe / Paytm / BHIM में संलग्न QR इमेज स्कैन करें और भुगतान के बाद स्क्रीनशॉट यहां भेजें।`,
+            `कॉल / WhatsApp: +91 9419256218`
+          ].filter(Boolean).join("\n")
+        : [
+            `Namaste${cust ? " " + cust : ""}!`,
+            `Payment request from *Munna CSC Khour* (Authorized Aadhaar, CSC & LIC Desk):`,
+            amount > 0 ? `• *Amount:* ${amtStr}` : "",
+            `• *For:* ${tn}`,
+            `• *Verified SBI UPI ID:* ${VPA}`,
+            ``,
+            `Scan the attached QR image in GPay / PhonePe / Paytm / BHIM to pay, then share screenshot here.`,
+            `Call/WhatsApp: +91 9419256218`
+          ].filter(Boolean).join("\n");
 
       const filename = `munna-csc-upi-${amount > 0 ? amount : "qr"}.png`;
       const out = renderBrandedCardCanvas(uri, amount, tn);
+      const dataUrl = out.toDataURL("image/png");
+      const blob = await new Promise((res) => out.toBlob(res, "image/png"));
+      const qrFile = blob ? new File([blob], filename, { type: "image/png" }) : null;
+      const waUrl = targetPhone
+        ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
 
-      if (!targetPhone && navigator.share && navigator.canShare) {
+      // Mobile native share sheet passes image files directly when no specific phone target is set;
+      // on Desktop Chrome/Safari macOS canShare returns true but lacks WhatsApp share target or hangs.
+      const isMobileShare = Boolean(window.matchMedia?.("(pointer: coarse)")?.matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+      if (isMobileShare && !targetPhone && qrFile && navigator.share && navigator.canShare?.({ files: [qrFile] })) {
         try {
-          const blob = await new Promise((res) => out.toBlob(res, "image/png"));
-          if (blob) {
-            const qrFile = new File([blob], filename, { type: "image/png" });
-            if (navigator.canShare({ files: [qrFile] })) {
-              await navigator.share({
-                files: [qrFile],
-                title: "Munna CSC Khour — UPI QR",
-                text: msg
-              });
-              return;
-            }
-          }
+          await navigator.share({
+            files: [qrFile],
+            title: "Munna CSC Khour — UPI QR",
+            text: msg
+          });
+          return;
         } catch (err) {
           if (err?.name === "AbortError") return;
         }
       }
 
-      downloadCanvasPng(out, filename);
-      showToast(currentLang === "hi" ? "QR फोटो सेव हो गई — WhatsApp में भेजें!" : "QR photo saved — attach it in WhatsApp!");
-      const waUrl = targetPhone
-        ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, "_blank", "noopener");
+      await openWaShareModal({ canvas: out, dataUrl, blob, file: qrFile, filename, msg, waUrl }, triggerEl);
     });
 
     // Copy UPI ID with Fallback
@@ -1517,7 +1697,7 @@
     let lastFsTrigger = null;
     let fsHasHistory = false;
     function setFsInert(isInert) {
-      document.querySelectorAll("body > header, body > main, body > nav.app-tabbar").forEach(el => {
+      document.querySelectorAll("body > header, body > main, body > #installBanner, body > nav.app-tabbar").forEach(el => {
         el.inert = isInert;
       });
       document.body.style.overflow = isInert ? "hidden" : "";
@@ -1556,11 +1736,19 @@
         fsHasHistory = false;
         closeFullscreen({ fromPop: true });
       }
+      if (waShareOverlay.classList.contains("open")) {
+        waShareHasHistory = false;
+        closeWaShareModal({ fromPop: true });
+      }
     });
-    window.addEventListener("pageshow", () => {
-      if (fsOverlay.classList.contains("open")) {
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted && fsOverlay.classList.contains("open")) {
         fsHasHistory = false;
         closeFullscreen({ fromPop: true });
+      }
+      if (e.persisted && waShareOverlay.classList.contains("open")) {
+        waShareHasHistory = false;
+        closeWaShareModal({ fromPop: true });
       }
     });
     document.getElementById("closeFsBtn").addEventListener("click", () => closeFullscreen());
@@ -1569,7 +1757,16 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && fsOverlay.classList.contains("open")) { closeFullscreen(); return; }
-      if (e.key === "Tab" && fsOverlay.classList.contains("open")) { e.preventDefault(); document.getElementById("closeFsBtn").focus(); }
+      if (e.key === "Escape" && waShareOverlay.classList.contains("open")) { closeWaShareModal(); return; }
+      if (e.key === "Tab" && fsOverlay.classList.contains("open")) { e.preventDefault(); document.getElementById("closeFsBtn").focus(); return; }
+      if (e.key === "Tab" && waShareOverlay.classList.contains("open")) {
+        const focusables = [...waShareOverlay.querySelectorAll("a[href], button:not([disabled])")].filter(el => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
 
     // Clean To-and-Fro Navigation: Back pops when coming from index, Tab Switch replaces so Back never loops into pay.html
