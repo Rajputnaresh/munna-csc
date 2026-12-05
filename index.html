@@ -39,7 +39,7 @@
       --radius-lg: 16px;
       --radius-md: 12px;
       --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
@@ -73,6 +73,13 @@
 
     section[id], #pillars, #directory, #insurance, #about, #visit {
       scroll-margin-top: 84px;
+    }
+
+    h1, .section-title, .pillar-title, .lic-section h2, .owner-quote, .special-card h3, .drawer-title {
+      text-wrap: balance;
+    }
+    .hero-lead, .pillar-desc, .svc-summary, .lic-section p, .owner-bio {
+      text-wrap: pretty;
     }
 
     /* Fluid Scroll Progress Bar */
@@ -768,6 +775,24 @@
     }
 
     .search-shell { position: relative; }
+    .search-clear {
+      position: absolute;
+      right: 46px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { background: var(--bg-warm); color: var(--navy); }
 
     .search-icon {
       position: absolute;
@@ -987,12 +1012,21 @@
       transition: transform 200ms var(--ease-fluid);
     }
     .svc-item:hover .svc-cta-txt { transform: translateX(3px); }
+    .svc-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--teal-bg);
+      color: var(--teal);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+    }
 
     /* Dark Luxury LIC & Insurance Spotlight */
     .lic-band {
-      background: radial-gradient(circle at 85% 20%, rgba(200, 138, 46, 0.2), transparent 45%),
-                  radial-gradient(circle at 12% 90%, rgba(15, 118, 110, 0.18), transparent 45%),
-                  var(--navy);
+      background: linear-gradient(155deg, #0B192C 0%, #10233D 100%);
       color: #fff;
       border-top: 1px solid rgba(244, 196, 107, 0.28);
       border-bottom: 1px solid rgba(244, 196, 107, 0.28);
@@ -1219,6 +1253,7 @@
       font-size: 0.96rem;
       color: var(--muted);
       line-height: 1.66;
+      max-width: 48ch;
       margin-bottom: 20px;
     }
 
@@ -1467,6 +1502,51 @@
       transition: width 300ms var(--ease-fluid);
     }
 
+    .progress-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+    .progress-mini-btn {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .progress-mini-btn:hover { background: var(--bg-warm); }
+    .drawer-related {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .drawer-related.visible { display: flex; }
+    .related-chip {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 118, 110, 0.35);
+      background: var(--teal-bg);
+      color: var(--teal);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .drawer-fee-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 2px;
+    }
+
     .check-list {
       display: flex;
       flex-direction: column;
@@ -1602,13 +1682,14 @@
 
     /* Mobile & Tablet Ergonomics, Header Fit & >=44px Touch Targets */
     @media (max-width: 859px) {
-      .btn, .filter-pill, .btn-nav-sm, .btn-xs { min-height: 44px; height: auto; }
+      .btn, .filter-pill, .btn-nav-sm, .btn-xs, .progress-mini-btn, .related-chip { min-height: 44px; height: auto; }
       #langToggle, #pwaInstallBtn, .nav-actions .btn-wa { min-height: 44px; height: 44px; }
       #copyPhoneBtn, #shareShopBtn { min-width: 44px; padding: 0 14px; font-size: 0.82rem; }
       .footer-tools { gap: 8px 16px; }
       .footer-tools a { min-height: 44px; padding: 6px 4px; }
       .kbd-hint { display: none; }
-      .search-input { padding-right: 16px; }
+      .search-input { padding-right: 48px; }
+      .search-clear { right: 8px; width: 44px; height: 44px; }
       .toast { bottom: 84px; }
     }
 
@@ -1664,7 +1745,9 @@
     }
     @media (max-width: 479px) {
       .hero-metrics { gap: 10px; }
-      .metric-box { flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+      .metric-box { gap: 7px; align-items: flex-start; }
+      .metric-ico { width: 28px; height: 28px; border-radius: 8px; }
+      .metric-ico svg { width: 14px; height: 14px; }
     }
 
     /* Floating PWA Install Popup Banner */
@@ -1784,7 +1867,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span data-i18n="installApp">Install</span>
         </button>
-        <button class="btn btn-outline btn-nav-sm" id="langToggle" type="button">
+        <button class="btn btn-outline btn-nav-sm" id="langToggle" type="button" aria-label="Switch language to Hindi">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span id="langToggleText">हिंदी</span>
         </button>
@@ -1796,6 +1879,7 @@
     </div>
   </header>
 
+  <main>
   <!-- Editorial Hero -->
   <section class="hero">
     <div class="container hero-grid">
@@ -1825,9 +1909,9 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span data-i18n="ctaCall">Call 9419256218</span>
           </a>
-          <a class="btn btn-outline btn-lg" href="https://share.google/CBUksULEj8CdGu1ei" target="_blank" rel="noopener">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span data-i18n="ctaDirections">Get Directions</span>
+          <a class="btn btn-outline btn-lg" href="#directory">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span data-i18n="ctaCheckDocs">Check Documents</span>
           </a>
           <a class="btn btn-gold btn-lg btn-sheen" href="https://share.google/CBUksULEj8CdGu1ei" data-review-link target="_blank" rel="noopener">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1890,25 +1974,25 @@
   <!-- Official Credentials & Authorized Portals Fluid Marquee -->
   <div class="authority-strip" aria-label="Authorized services and portals">
     <div class="authority-track" id="authorityTrack">
-      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07"/></svg>UIDAI Authorized Aadhaar Center</span>
-      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>CSC Digital Seva Kendra</span>
-      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 0 0-9.95 9h19.9A10 10 0 0 0 12 2Z"/><path d="M12 11v8a2 2 0 0 1-4 0"/></svg>Authorized LIC of India Agent</span>
-      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>SPARSH Defence &amp; Jeevan Pramaan</span>
-      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>NSDL &amp; UTIITSL PAN Partner</span>
-      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Parivahan &amp; e-Challan Services</span>
-      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>IRCTC Train &amp; Flight Bookings</span>
-      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>JPDCL Bills &amp; JKPDS Ration Card</span>
-      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></svg>Instant Aadhaar, PAN &amp; All PVC Cards</span>
+      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07"/></svg><span data-i18n="ac1">UIDAI Authorized Aadhaar Center</span></span>
+      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="ac2">CSC Digital Seva Kendra</span></span>
+      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 0 0-9.95 9h19.9A10 10 0 0 0 12 2Z"/><path d="M12 11v8a2 2 0 0 1-4 0"/></svg><span data-i18n="ac3">Authorized LIC of India Agent</span></span>
+      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg><span data-i18n="ac4">SPARSH Defence &amp; Jeevan Pramaan</span></span>
+      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span data-i18n="ac5">NSDL &amp; UTIITSL PAN Partner</span></span>
+      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span data-i18n="ac6">Parivahan &amp; e-Challan Services</span></span>
+      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span data-i18n="ac7">IRCTC Train &amp; Flight Bookings</span></span>
+      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="ac8">JPDCL Bills &amp; JKPDS Ration Card</span></span>
+      <span class="auth-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></svg><span data-i18n="ac9">Instant Aadhaar, PAN &amp; All PVC Cards</span></span>
       <!-- Seamless loop duplicate (hidden from screen readers) -->
-      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07"/></svg>UIDAI Authorized Aadhaar Center</span>
-      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>CSC Digital Seva Kendra</span>
-      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 0 0-9.95 9h19.9A10 10 0 0 0 12 2Z"/><path d="M12 11v8a2 2 0 0 1-4 0"/></svg>Authorized LIC of India Agent</span>
-      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>SPARSH Defence &amp; Jeevan Pramaan</span>
-      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>NSDL &amp; UTIITSL PAN Partner</span>
-      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Parivahan &amp; e-Challan Services</span>
-      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>IRCTC Train &amp; Flight Bookings</span>
-      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>JPDCL Bills &amp; JKPDS Ration Card</span>
-      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></svg>Instant Aadhaar, PAN &amp; All PVC Cards</span>
+      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07"/></svg><span data-i18n="ac1">UIDAI Authorized Aadhaar Center</span></span>
+      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="ac2">CSC Digital Seva Kendra</span></span>
+      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 0 0-9.95 9h19.9A10 10 0 0 0 12 2Z"/><path d="M12 11v8a2 2 0 0 1-4 0"/></svg><span data-i18n="ac3">Authorized LIC of India Agent</span></span>
+      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg><span data-i18n="ac4">SPARSH Defence &amp; Jeevan Pramaan</span></span>
+      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span data-i18n="ac5">NSDL &amp; UTIITSL PAN Partner</span></span>
+      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span data-i18n="ac6">Parivahan &amp; e-Challan Services</span></span>
+      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span data-i18n="ac7">IRCTC Train &amp; Flight Bookings</span></span>
+      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="ac8">JPDCL Bills &amp; JKPDS Ration Card</span></span>
+      <span class="auth-chip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></svg><span data-i18n="ac9">Instant Aadhaar, PAN &amp; All PVC Cards</span></span>
     </div>
   </div>
 
@@ -1929,7 +2013,7 @@
       <div class="pillars-grid">
         <button type="button" class="pillar-card reveal-scale" style="transition-delay: 40ms;" onclick="jumpToCategory('govt')">
           <div class="pillar-art">
-            <img src="assets/pillar-identity.jpg" alt="Government and Identity Services" />
+            <img src="assets/pillar-identity.jpg" loading="lazy" alt="Government and Identity Services" />
           </div>
           <div class="pillar-body">
             <div>
@@ -1948,7 +2032,7 @@
 
         <button type="button" class="pillar-card reveal-scale" style="transition-delay: 120ms;" onclick="jumpToCategory('finance')">
           <div class="pillar-art">
-            <img src="assets/pillar-finance.jpg" alt="Financial, LIC and Insurance Services" />
+            <img src="assets/pillar-finance.jpg" loading="lazy" alt="Financial, LIC and Insurance Services" />
           </div>
           <div class="pillar-body">
             <div>
@@ -1965,9 +2049,9 @@
           </div>
         </button>
 
-        <button type="button" class="pillar-card reveal-scale" style="transition-delay: 200ms;" onclick="jumpToCategory('apps')">
+        <button type="button" class="pillar-card reveal-scale" style="transition-delay: 200ms;" onclick="jumpToCategory('daily')">
           <div class="pillar-art">
-            <img src="assets/pillar-travel.jpg" alt="Online Applications, Travel and Document Work" />
+            <img src="assets/pillar-travel.jpg" loading="lazy" alt="Online Applications, Travel and Document Work" />
           </div>
           <div class="pillar-body">
             <div>
@@ -2021,8 +2105,8 @@
   <!-- Interactive Service Explorer & Document Readiness Builder -->
   <section class="section" id="directory">
     <div class="container">
-      <div class="explorer-box reveal">
-        <div class="section-head" style="margin-bottom: 18px;">
+      <div class="explorer-box">
+        <div class="section-head reveal" style="margin-bottom: 18px;">
           <div>
             <div class="section-kicker">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -2040,13 +2124,17 @@
               type="search"
               id="searchInput"
               class="search-input"
+              aria-label="Search services and documents"
               placeholder="Search Aadhaar, SPARSH, JKSSB, LIC, JPDCL, Passport, ITR, IRCTC, PVC..."
               data-i18n-placeholder="searchPlaceholder"
             />
-            <span class="kbd-hint">/</span>
+            <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <span class="kbd-hint" aria-hidden="true">/</span>
           </div>
 
-          <div class="filter-row" id="categoryTabs" role="tablist">
+          <div class="filter-row" id="categoryTabs" role="tablist" aria-label="Service categories">
             <button class="filter-pill active" data-cat="all" type="button" role="tab" aria-selected="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
               <span data-i18n="catAll">All Services</span>
@@ -2055,21 +2143,13 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               <span data-i18n="catGovt">Government &amp; Identity</span>
             </button>
-            <button class="filter-pill" data-cat="apps" type="button" role="tab" aria-selected="false">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              <span data-i18n="catApps">Online Apps &amp; Payments</span>
-            </button>
             <button class="filter-pill" data-cat="finance" type="button" role="tab" aria-selected="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 0 0-9.95 9h19.9A10 10 0 0 0 12 2Z"/><path d="M12 11v8a2 2 0 0 1-4 0"/></svg>
-              <span data-i18n="catFin">Financial, LIC &amp; Tax</span>
+              <span data-i18n="catFin">LIC, Tax &amp; Banking</span>
             </button>
-            <button class="filter-pill" data-cat="travel" type="button" role="tab" aria-selected="false">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
-              <span data-i18n="catTravel">Travel &amp; Hotels</span>
-            </button>
-            <button class="filter-pill" data-cat="docs" type="button" role="tab" aria-selected="false">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              <span data-i18n="catDocs">Printing &amp; Document Work</span>
+            <button class="filter-pill" data-cat="daily" type="button" role="tab" aria-selected="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span data-i18n="catDaily">Forms, Travel &amp; Print</span>
             </button>
           </div>
         </div>
@@ -2078,8 +2158,9 @@
         <div id="svcMoreWrap" style="display: none; margin-top: 16px; text-align: center;">
           <button type="button" class="btn btn-outline" id="toggleAllServicesBtn" style="width: 100%; max-width: 340px;"></button>
         </div>
-        <div class="empty-state" id="emptyState" data-i18n="emptyState">
-          No matching service found. Message us on WhatsApp at 9419256218 for any custom online form or document request.
+        <div class="empty-state" id="emptyState">
+          <p data-i18n="emptyState">No matching service found. Message us on WhatsApp at 9419256218 for any custom online form or document request.</p>
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn" style="margin-top: 14px;" data-i18n="resetFilters">Show All 20 Services</button>
         </div>
       </div>
     </div>
@@ -2109,25 +2190,25 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <span data-i18n="qwHead">Instant WhatsApp Insurance Inquiry</span>
           </div>
-          <div class="quote-tabs" id="quoteTabs">
-            <button type="button" class="q-tab active" data-q="New LIC Policy">
+          <div class="quote-tabs" id="quoteTabs" role="tablist" aria-label="Insurance Inquiry Type">
+            <button type="button" class="q-tab active" data-q="New LIC Policy" role="tab" aria-selected="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 0 0-9.95 9h19.9A10 10 0 0 0 12 2Z"/><path d="M12 11v8a2 2 0 0 1-4 0"/></svg>
               <span data-i18n="qt1">New LIC Plan</span>
             </button>
-            <button type="button" class="q-tab" data-q="LIC Premium Payment">
+            <button type="button" class="q-tab" data-q="LIC Premium Payment" role="tab" aria-selected="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
               <span data-i18n="qt2">LIC Premium</span>
             </button>
-            <button type="button" class="q-tab" data-q="Vehicle Insurance (2W/4W)">
+            <button type="button" class="q-tab" data-q="Vehicle Insurance (2W/4W)" role="tab" aria-selected="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
               <span data-i18n="qt3">Vehicle Insurance</span>
             </button>
-            <button type="button" class="q-tab" data-q="Health Insurance">
+            <button type="button" class="q-tab" data-q="Health Insurance" role="tab" aria-selected="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
               <span data-i18n="qt4">Health Insurance</span>
             </button>
           </div>
-          <input type="text" id="quoteDetail" class="q-input" placeholder="Optional: Policy No., Vehicle Reg No. (JK02...), or Age" data-i18n-placeholder="qPlaceholder" />
+          <input type="text" id="quoteDetail" class="q-input" aria-label="Optional Policy No., Vehicle Reg No., or Age" placeholder="Optional: Policy No., Vehicle Reg No. (JK02...), or Age" data-i18n-placeholder="qPlaceholder" />
           <button type="button" id="quoteSendBtn" class="btn btn-wa btn-sheen" style="width: 100%; height: 48px;">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.02c-.24.67-1.39 1.28-1.93 1.36-.51.08-1.15.11-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.62-1.22-3.09s.77-2.19 1.05-2.49c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.17 1.39z"/></svg>
             <span data-i18n="qBtn">Send Quick Inquiry on WhatsApp →</span>
@@ -2150,15 +2231,18 @@
             <h3 data-i18n="sp1Title">SPARSH Pension &amp; Jeevan Pramaan (DLC)</h3>
             <p data-i18n="sp1Desc">Dedicated priority counter for Jammu &amp; Khour defence pensioners—complete your annual Digital Life Certificate, SPARSH profile updates, and PPO downloads smoothly.</p>
             <div class="chip-wrap">
-              <span class="mini-chip">SPARSH Profile Update</span>
-              <span class="mini-chip">Jeevan Pramaan Biometric</span>
-              <span class="mini-chip">PPO Download</span>
+              <span class="mini-chip" data-i18n="sp1c1">SPARSH Profile Update</span>
+              <span class="mini-chip" data-i18n="sp1c2">Jeevan Pramaan Biometric</span>
+              <span class="mini-chip" data-i18n="sp1c3">PPO Download</span>
             </div>
           </div>
-          <a class="btn btn-navy btn-sheen" style="align-self: flex-start;" href="https://wa.me/919419256218?text=Namaste%20Munna%20CSC%20Khour%2C%20I%20need%20help%20with%20SPARSH%20%2F%20Jeevan%20Pramaan%20Defence%20Pension." target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.02c-.24.67-1.39 1.28-1.93 1.36-.51.08-1.15.11-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.62-1.22-3.09s.77-2.19 1.05-2.49c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.17 1.39z"/></svg>
-            <span data-i18n="sp1Cta">Ask Defence Desk on WhatsApp</span>
-          </a>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a class="btn btn-navy btn-sheen" href="https://wa.me/919419256218?text=Namaste%20Munna%20CSC%20Khour%2C%20I%20need%20help%20with%20SPARSH%20%2F%20Jeevan%20Pramaan%20Defence%20Pension." target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.02c-.24.67-1.39 1.28-1.93 1.36-.51.08-1.15.11-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.62-1.22-3.09s.77-2.19 1.05-2.49c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.17 1.39z"/></svg>
+              <span data-i18n="sp1Cta">Ask Defence Desk on WhatsApp</span>
+            </a>
+            <button type="button" class="btn btn-outline" onclick="openServiceBySlug('sparsh')" data-i18n="ctaCheckDocs">Check Documents</button>
+          </div>
         </div>
 
         <div class="special-card reveal" style="transition-delay: 140ms;">
@@ -2170,17 +2254,20 @@
             <h3 data-i18n="sp2Title">JKSSB, Agniveer &amp; University Portal Desk</h3>
             <p data-i18n="sp2Desc">Error-free form submission with exact portal photo/signature resizing, PDF compression, and academic fee payment receipts.</p>
             <div class="chip-wrap">
-              <span class="mini-chip">JKSSB &amp; JKPSC</span>
-              <span class="mini-chip">Army Agniveer</span>
-              <span class="mini-chip">SSC / IBPS / RRB</span>
-              <span class="mini-chip">Jammu &amp; Cluster Univ</span>
-              <span class="mini-chip">IGNOU &amp; Sainik/NVS</span>
+              <span class="mini-chip" data-i18n="sp2c1">JKSSB &amp; JKPSC</span>
+              <span class="mini-chip" data-i18n="sp2c2">Army Agniveer</span>
+              <span class="mini-chip" data-i18n="sp2c3">SSC / IBPS / RRB</span>
+              <span class="mini-chip" data-i18n="sp2c4">Jammu &amp; Cluster Univ</span>
+              <span class="mini-chip" data-i18n="sp2c5">IGNOU &amp; Sainik/NVS</span>
             </div>
           </div>
-          <a class="btn btn-outline" style="align-self: flex-start;" href="https://wa.me/919419256218?text=Namaste%20Munna%20CSC%20Khour%2C%20I%20want%20to%20fill%20an%20online%20exam%20%2F%20university%20form." target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span data-i18n="sp2Cta">Send Form Details on WhatsApp</span>
-          </a>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a class="btn btn-wa btn-sheen" href="https://wa.me/919419256218?text=Namaste%20Munna%20CSC%20Khour%2C%20I%20want%20to%20fill%20an%20online%20exam%20%2F%20university%20form." target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.02c-.24.67-1.39 1.28-1.93 1.36-.51.08-1.15.11-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.62-1.22-3.09s.77-2.19 1.05-2.49c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.17 1.39z"/></svg>
+              <span data-i18n="sp2Cta">Send Form Details on WhatsApp</span>
+            </a>
+            <button type="button" class="btn btn-outline" onclick="openServiceBySlug('exam-forms')" data-i18n="ctaCheckDocs">Check Documents</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2191,7 +2278,7 @@
     <div class="container">
       <div class="owner-card reveal-scale">
         <figure class="owner-portrait-wrap">
-          <img src="assets/owner-munna.jpg?v=3" alt="Munna — Founder & Authorized CSC Operator, Khour" />
+          <img src="assets/owner-munna.jpg?v=3" loading="lazy" alt="Munna — Founder & Authorized CSC Operator, Khour" />
           <figcaption class="owner-verified-pill">
             <span data-i18n="ownerNameTag">Munna CSC • Khour</span>
             <span style="color: var(--gold-light);" data-i18n="ownerRoleTag">CSC &amp; LIC Agent</span>
@@ -2298,7 +2385,10 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
               <span data-i18n="navPay">Pay via UPI</span>
             </a>
-            <a class="btn btn-wa btn-sheen" href="https://wa.me/919419256218" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-wa btn-sheen" href="https://wa.me/919419256218?text=Namaste%20Munna%20CSC%20Khour%2C%20I%20want%20to%20visit%20or%20inquire%20about%20a%20service." target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.02c-.24.67-1.39 1.28-1.93 1.36-.51.08-1.15.11-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.62-1.22-3.09s.77-2.19 1.05-2.49c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.17 1.39z"/></svg>
+              <span>WhatsApp</span>
+            </a>
           </div>
         </div>
 
@@ -2335,6 +2425,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- Footer -->
   <footer>
@@ -2374,6 +2465,10 @@
         <div class="progress-track">
           <div class="progress-fill" id="readinessFill"></div>
         </div>
+        <div class="progress-actions">
+          <button type="button" class="progress-mini-btn" id="drawerCheckAllBtn" data-i18n="drawerCheckAll">Select All</button>
+          <button type="button" class="progress-mini-btn" id="drawerClearAllBtn" data-i18n="drawerClearAll">Reset</button>
+        </div>
       </div>
 
       <div class="check-list" id="drawerChecklist"></div>
@@ -2383,11 +2478,14 @@
         <span id="drawerTip">Tip: Missing a document? Tick only what you have and tap WhatsApp below—we will guide you on alternatives before you visit.</span>
       </div>
 
+      <div class="drawer-related" id="drawerRelated" aria-label="Related checklists"></div>
+
       <div style="display: grid; gap: 9px; margin-top: auto;">
         <a class="btn btn-wa btn-lg btn-sheen" style="width: 100%;" id="drawerWaBtn" href="#" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.02c-.24.67-1.39 1.28-1.93 1.36-.51.08-1.15.11-1.86-.12-.44-.14-1-.33-1.71-.64-3-1.3-4.96-4.32-5.11-4.52-.15-.2-1.22-1.62-1.22-3.09s.77-2.19 1.05-2.49c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.27.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.17 1.39z"/></svg>
           <span id="drawerWaText">Send Checklist on WhatsApp</span>
         </a>
+        <div class="drawer-fee-note" data-i18n="drawerFeeNote">Confirm exact govt &amp; service fee on WhatsApp before paying.</div>
         <a class="btn btn-outline" style="width: 100%;" id="drawerPayBtn" href="pay.html">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           <span data-i18n="drawerPayCta">Pay Advance / Fee via UPI QR</span>
@@ -2463,26 +2561,26 @@
     };
 
     const SERVICES = [
-      { cat: "govt", icon: "fingerprint", highlight: true, en: { title: "Aadhaar Services (Authorized Center)", badge: "Govt Authorized", summary: "New Aadhaar enrollment, demographic/biometric updates & address/mobile corrections.", docs: ["Original ID & Address Proof (Voter ID / Passport / Domicile)", "Birth Certificate (for Child Aadhaar Enrollment)", "Existing Aadhaar Card (for Biometric / Mobile / Address Update)", "Active Mobile Number for OTP Linking"] }, hi: { title: "आधार सेवाएं (अधिकृत केंद्र)", badge: "सरकार द्वारा अधिकृत", summary: "नया आधार नामांकन, डेमोग्राफिक/बायोमेट्रिक अपडेट और पता/मोबाइल सुधार।", docs: ["मूल पहचान और पते का प्रमाण (वोटर आईडी / पासपोर्ट / डोमिसाइल)", "जन्म प्रमाण पत्र (बच्चों के नए आधार के लिए)", "मौजूदा आधार कार्ड (बायोमेट्रिक / मोबाइल / पता अपडेट के लिए)", "OTP लिंक करने के लिए चालू मोबाइल नंबर"] } },
-      { cat: "govt", icon: "card", en: { title: "PAN Card Services (NSDL / UTIITSL)", badge: "Identity", summary: "New PAN applications, name/DOB corrections & physical card reprints.", docs: ["Aadhaar Card", "2 Recent Passport-size Photographs", "Active Mobile Number & Email ID", "Existing PAN Copy (for Correction / Reprint)"] }, hi: { title: "पैन कार्ड सेवाएं (NSDL / UTIITSL)", badge: "पहचान पत्र", summary: "नया पैन आवेदन, नाम/जन्मतिथि सुधार और कार्ड रीप्रिंट।", docs: ["आधार कार्ड", "2 हालिया पासपोर्ट साइज फोटो", "चालू मोबाइल नंबर और ईमेल आईडी", "पुराना पैन कॉपी (सुधार / रीप्रिंट के लिए)"] } },
-      { cat: "govt", icon: "globe", en: { title: "Passport Services (Fresh & Renewal)", badge: "Identity & Travel", summary: "Fresh passport applications, renewals, and PSK appointment scheduling.", docs: ["Aadhaar Card & PAN / Voter ID", "10th Marksheet (for Non-ECR category)", "Old Passport Original (for Renewal)", "Active Mobile Number & Email ID"] }, hi: { title: "पासपोर्ट सेवाएं (नया और नवीनीकरण)", badge: "पहचान और यात्रा", summary: "नया पासपोर्ट आवेदन, नवीनीकरण और PSK अपॉइंटमेंट बुकिंग।", docs: ["आधार कार्ड और पैन / वोटर आईडी", "10वीं मार्कशीट (Non-ECR के लिए)", "पुराना मूल पासपोर्ट (नवीनीकरण के लिए)", "चालू मोबाइल नंबर और ईमेल"] } },
-      { cat: "govt", icon: "landmark", en: { title: "Tehsil & Revenue Services (Domicile / Category / Land)", badge: "Tehsil & Revenue", summary: "Domicile, SC/ST/OBC/EWS category, income certificates & online land records.", docs: ["Aadhaar Card", "PRC / Ration Card / Voter ID", "Patwari Report / Self-Declaration & Khasra/Jamabandi Details", "Passport-size Photograph"] }, hi: { title: "तहसील और राजस्व सेवाएं (डोमिसाइल / जाति / जमीन)", badge: "तहसील और राजस्व", summary: "डोमिसाइल, SC/ST/OBC/EWS श्रेणी, आय प्रमाण पत्र और ऑनलाइन जमीन के कागज।", docs: ["आधार कार्ड", "PRC / राशन कार्ड / वोटर आईडी", "पटवारी रिपोर्ट / स्व-घोषणा और खसरा/जमाबंदी विवरण", "पासपोर्ट साइज फोटो"] } },
-      { cat: "govt", icon: "medal", highlight: true, en: { title: "SPARSH Defence Pension & Jeevan Pramaan (DLC)", badge: "Defence Priority", summary: "Defence pensioner profile updates, biometric Digital Life Certificates & PPO downloads.", docs: ["PPO Number & SPARSH Credentials / Registered Mobile", "Aadhaar Card", "Pension Bank Account Passbook", "Pensioner Present for Biometric Verification"] }, hi: { title: "SPARSH डिफेंस पेंशन और जीवन प्रमाण (DLC)", badge: "डिफेंस प्राथमिकता", summary: "रक्षा पेंशनर प्रोफाइल अपडेट, बायोमेट्रिक डिजिटल लाइफ सर्टिफिकेट और PPO डाउनलोड।", docs: ["PPO नंबर और SPARSH लॉगिन / रजिस्टर्ड मोबाइल", "आधार कार्ड", "पेंशन बैंक पासबुक", "बायोमेट्रिक सत्यापन के लिए पेंशनर की उपस्थिति"] } },
-      { cat: "govt", icon: "heart", en: { title: "Health & Welfare Cards (Ayushman, ABHA, e-Shram, UDID)", badge: "Welfare Cards", summary: "Ayushman Bharat PM-JAY Golden Cards, ABHA Health IDs, e-Shram & UDID disability cards.", docs: ["Aadhaar Card", "Ration Card (for Ayushman Golden Card)", "Bank Passbook (for e-Shram)", "Medical Disability Certificate (for UDID Card)"] }, hi: { title: "स्वास्थ्य और कल्याण कार्ड (आयुष्मान, ABHA, ई-श्रम, UDID)", badge: "कल्याण कार्ड", summary: "आयुष्मान भारत गोल्डन कार्ड, ABHA हेल्थ आईडी, ई-श्रम और UDID दिव्यांग कार्ड।", docs: ["आधार कार्ड", "राशन कार्ड (आयुष्मान गोल्डन कार्ड के लिए)", "बैंक पासबुक (ई-श्रम के लिए)", "मेडिकल दिव्यांग प्रमाण पत्र (UDID कार्ड के लिए)"] } },
-      { cat: "govt", icon: "vote", en: { title: "Voter ID Services (New / EPIC / Corrections)", badge: "Identity", summary: "New voter registration, instant EPIC card downloads & voter roll corrections.", docs: ["Aadhaar Card", "1 Passport-size Photo", "Age & Address Proof", "Active Mobile Number"] }, hi: { title: "वोटर आईडी सेवाएं (नया / EPIC / सुधार)", badge: "पहचान पत्र", summary: "नया मतदाता पंजीकरण, EPIC कार्ड डाउनलोड और वोटर लिस्ट सुधार।", docs: ["आधार कार्ड", "1 पासपोर्ट साइज फोटो", "आयु और पते का प्रमाण", "चालू मोबाइल नंबर"] } },
-      { cat: "govt", icon: "users", en: { title: "Ration Card Services (JKPDS)", badge: "JKPDS", summary: "Online ration card member additions, deletions & mandatory e-KYC updates.", docs: ["Existing Ration Card Copy", "Aadhaar Cards of All Family Members", "Birth / Marriage Certificate (for Member Add)", "Registered Mobile Number for OTP"] }, hi: { title: "राशन कार्ड सेवाएं (JKPDS)", badge: "JKPDS", summary: "ऑनलाइन राशन कार्ड में सदस्य जोड़ना, हटाना और e-KYC अपडेट।", docs: ["मौजूदा राशन कार्ड की कॉपी", "परिवार के सभी सदस्यों के आधार कार्ड", "जन्म / विवाह प्रमाण पत्र (नाम जोड़ने के लिए)", "OTP के लिए मोबाइल नंबर"] } },
-      { cat: "apps", icon: "grad", en: { title: "Recruitment & Exam Forms (JKSSB, JKPSC, SSC, Agniveer)", badge: "Exams & Jobs", summary: "Online forms for JKSSB, JKPSC, SSC, IBPS, RRB, Army/Agniveer & Sainik School/NVS.", docs: ["10th / 12th / Graduation Marksheets & Certificates", "Aadhaar Card & Domicile / Category Certificate", "Passport Photo & Signature on White Paper", "Active Mobile Number & Email ID"] }, hi: { title: "भर्ती और परीक्षा फॉर्म (JKSSB, JKPSC, SSC, अग्निवीर)", badge: "परीक्षा और नौकरी", summary: "JKSSB, JKPSC, SSC, IBPS, RRB, आर्मी/अग्निवीर और सैनिक स्कूल/NVS फॉर्म।", docs: ["10वीं / 12वीं / ग्रेजुएशन मार्कशीट और सर्टिफिकेट", "आधार कार्ड और डोमिसाइल / श्रेणी प्रमाण पत्र", "सफेद कागज पर पासपोर्ट फोटो और हस्ताक्षर", "चालू मोबाइल नंबर और ईमेल आईडी"] } },
-      { cat: "apps", icon: "zap", en: { title: "Utility & Bill Payments (JPDCL, Water, FASTag)", badge: "Utility Bills", summary: "JPDCL electricity bills, water bills, mobile/DTH recharges & FASTag recharges.", docs: ["Consumer / Installation Number (for JPDCL / Water)", "Vehicle Number (for FASTag Recharge)", "Mobile / DTH Subscriber ID"] }, hi: { title: "बिल भुगतान और रिचार्ज (JPDCL बिजली, पानी, FASTag)", badge: "बिल भुगतान", summary: "JPDCL बिजली बिल, पानी बिल, मोबाइल/DTH रिचार्ज और FASTag रिचार्ज।", docs: ["उपभोक्ता / इंस्टॉलेशन नंबर (JPDCL / पानी बिल)", "वाहन नंबर (FASTag रिचार्ज के लिए)", "मोबाइल / DTH सब्सक्राइबर आईडी"] } },
-      { cat: "apps", icon: "car", en: { title: "Transport & Vehicle Services (Parivahan / DL / e-Challan)", badge: "Parivahan", summary: "Vehicle token tax, e-Challan payments, driving license applications & RC services.", docs: ["Vehicle RC / Registration Number", "Driving License Number (for Renewal / Update)", "Aadhaar Card & Active Mobile Number", "Challan Number / Notice (if paying e-Challan)"] }, hi: { title: "परिवहन और वाहन सेवाएं (परिवहन / DL / ई-चालान)", badge: "परिवहन", summary: "वाहन टोकन टैक्स, ई-चालान भुगतान, ड्राइविंग लाइसेंस और RC सेवाएं।", docs: ["वाहन RC / पंजीकरण नंबर", "ड्राइविंग लाइसेंस नंबर (नवीनीकरण के लिए)", "आधार कार्ड और चालू मोबाइल नंबर", "चालान नंबर / नोटिस (ई-चालान भुगतान के लिए)"] } },
-      { cat: "apps", icon: "book", en: { title: "Academic Fee Payments (Jammu Univ, Cluster Univ, IGNOU)", badge: "Academic Fees", summary: "School, college & university admission and examination fee submissions with receipts.", docs: ["Student Roll Number / Registration ID", "University Portal Login / Fee Challan Details", "Active Mobile Number for Receipt Confirmation"] }, hi: { title: "शैक्षणिक फीस भुगतान (जम्मू विवि, क्लस्टर विवि, IGNOU)", badge: "कॉलेज फीस", summary: "स्कूल, कॉलेज और विश्वविद्यालय प्रवेश व परीक्षा फीस भुगतान और रसीद।", docs: ["छात्र रोल नंबर / रजिस्ट्रेशन आईडी", "यूनिवर्सिटी पोर्टल लॉगिन / फीस चालान विवरण", "रसीद कन्फर्मेशन के लिए चालू मोबाइल नंबर"] } },
-      { cat: "finance", icon: "umbrella", highlight: true, en: { title: "LIC Life, Health & Vehicle Insurance (2W / 4W / Commercial)", badge: "LIC Agent", summary: "New LIC plans, premium payments, and comprehensive/third-party vehicle & health policies.", docs: ["Aadhaar Card & PAN Card", "Bank Passbook & Passport Photo (for New LIC)", "LIC Policy Number (for Premium Payment)", "Vehicle RC & Previous Policy (for Vehicle Renewal)"] }, hi: { title: "LIC जीवन, स्वास्थ्य और वाहन बीमा (2W / 4W / कमर्शियल)", badge: "LIC एजेंट", summary: "नई LIC पॉलिसी, प्रीमियम भुगतान, वाहन (थर्ड-पार्टी/कॉम्प्रिहेंसिव) और हेल्थ बीमा।", docs: ["आधार कार्ड और पैन कार्ड", "बैंक पासबुक और पासपोर्ट फोटो (नई LIC के लिए)", "LIC पॉलिसी नंबर (प्रीमियम भुगतान के लिए)", "वाहन RC और पिछली पॉलिसी (वाहन बीमा नवीनीकरण)"] } },
-      { cat: "finance", icon: "tax", en: { title: "Taxation — Income Tax Return (ITR) & GST Assistance", badge: "Taxation", summary: "Annual ITR filing for salaried/business individuals & basic GST compliance help.", docs: ["PAN Card & Aadhaar Card", "Form 16 / Annual Bank Statements", "Investment / LIC Deduction Receipts", "GSTIN Credentials (for GST Assistance)"] }, hi: { title: "टैक्सेशन — इनकम टैक्स रिटर्न (ITR) और GST सहायता", badge: "टैक्स", summary: "नौकरीपेशा व व्यापारियों के लिए ITR फाइलिंग और बेसिक GST सहायता।", docs: ["पैन कार्ड और आधार कार्ड", "फॉर्म 16 / वार्षिक बैंक स्टेटमेंट", "निवेश / LIC बचत रसीदें", "GSTIN विवरण (GST सहायता के लिए)"] } },
-      { cat: "finance", icon: "banknote", en: { title: "Banking & Remittance (AePS Cash Withdrawal & Transfer)", badge: "AePS Banking", summary: "Aadhaar-based cash withdrawals, balance inquiries & instant domestic money transfers.", docs: ["12-Digit Aadhaar Number", "Linked Bank Name", "Customer Fingerprint Verification", "Receiver Account No. & IFSC (for Money Transfer)"] }, hi: { title: "बैंकिंग और मनी ट्रांसफर (AePS नकद निकासी)", badge: "AePS बैंकिंग", summary: "आधार से नकद निकासी, बैलेंस जांच और तत्काल घरेलू मनी ट्रांसफर।", docs: ["12 अंकों का आधार नंबर", "लिंक बैंक का नाम", "ग्राहक फिंगरप्रिंट सत्यापन", "प्राप्तकर्ता खाता नंबर और IFSC (मनी ट्रांसफर के लिए)"] } },
-      { cat: "finance", icon: "sprout", en: { title: "PM-KISAN Samman Nidhi (e-KYC & Registration)", badge: "Farmer Desk", summary: "Farmer registration, biometric e-KYC, land seeding & installment status check.", docs: ["Aadhaar Card", "Land Record (Jamabandi / Khasra Copy)", "Aadhaar-Seeded Bank Passbook", "Active Mobile Number"] }, hi: { title: "PM-KISAN सम्मान निधि (e-KYC और पंजीकरण)", badge: "किसान सेवा", summary: "किसान पंजीकरण, बायोमेट्रिक e-KYC, लैंड सीडिंग और किस्त स्थिति जांच।", docs: ["आधार कार्ड", "जमीन के कागज (जमाबंदी / खसरा कॉपी)", "आधार से जुड़ी बैंक पासबुक", "चालू मोबाइल नंबर"] } },
-      { cat: "travel", icon: "plane", en: { title: "Flight, IRCTC Train & Intercity Bus Tickets", badge: "Ticketing", summary: "Domestic & international flight tickets, confirmed IRCTC rail & bus bookings.", docs: ["Passenger Full Name & Age (as per ID)", "Aadhaar / Passport Copy (for International Flights)", "Travel Dates, Route & Mobile Number"] }, hi: { title: "फ्लाइट, IRCTC ट्रेन और बस टिकट बुकिंग", badge: "टिकटिंग", summary: "घरेलू व अंतरराष्ट्रीय फ्लाइट, IRCTC ट्रेन और इंटरसिटी बस टिकट।", docs: ["यात्री का पूरा नाम और उम्र (आईडी के अनुसार)", "आधार / पासपोर्ट कॉपी (अंतरराष्ट्रीय फ्लाइट के लिए)", "यात्रा की तारीख, रूट और मोबाइल नंबर"] } },
-      { cat: "travel", icon: "hotel", en: { title: "Online Hotel & Accommodation Bookings", badge: "Hotels", summary: "Verified budget & family hotel bookings across India with instant voucher printout.", docs: ["Check-in / Check-out Dates & City", "Number of Guests & Rooms", "Primary Guest Aadhaar / Photo ID"] }, hi: { title: "ऑनलाइन होटल और आवास बुकिंग", badge: "होटल", summary: "भारत भर में परिवार व बजट होटल बुकिंग और तत्काल वाउचर प्रिंटआउट।", docs: ["चेक-इन / चेक-आउट तारीख और शहर", "मेहमानों और कमरों की संख्या", "मुख्य अतिथि का आधार / फोटो आईडी"] } },
-      { cat: "docs", icon: "printer", en: { title: "Photocopy, Color/Photo Printing & Digital PDF Processing", badge: "Print & Scan", summary: "B&W/color printouts, passport photo printing, scanning & portal PDF/photo resizing.", docs: ["Send PDF / Document on WhatsApp (9419256218) or Pen Drive", "Original Paper Document (for Scanning / Bulk Photocopy)", "Portal Size Requirement (e.g. 50KB Photo / 200KB PDF)"] }, hi: { title: "फोटोकॉपी, कलर/फोटो प्रिंटिंग और डिजिटल PDF प्रोसेसिंग", badge: "प्रिंट और स्कैन", summary: "B&W/कलर प्रिंट, फोटो प्रिंट, स्कैनिंग और पोर्टल के लिए PDF/फोटो रिसाइजिंग।", docs: ["WhatsApp (9419256218) या पेन ड्राइव पर PDF भेजें", "मूल कागजात (स्कैनिंग / थोक फोटोकॉपी के लिए)", "पोर्टल साइज आवश्यकता (जैसे 50KB फोटो / 200KB PDF)"] } },
-      { cat: "docs", icon: "layers", highlight: true, en: { title: "PVC Card Printing (Aadhaar PVC, PAN PVC & All ID Cards)", badge: "Instant PVC", summary: "Waterproof smart PVC printing for Aadhaar, PAN, Voter ID, Driving License, RC, Ayushman, ABHA, e-Shram & any custom ID card, plus lamination & spiral binding.", docs: ["WhatsApp PDF / Photo of Card (Aadhaar, PAN, Voter, DL, RC, Ayushman, etc.)", "PDF Password (if e-Aadhaar / e-PAN is password-protected)", "Original Document / Sheets (for Lamination or Spiral Binding)"] }, hi: { title: "PVC कार्ड प्रिंटिंग (आधार PVC, पैन PVC और सभी आईडी कार्ड)", badge: "तत्काल PVC", summary: "आधार PVC, पैन PVC, वोटर आईडी, ड्राइविंग लाइसेंस, RC, आयुष्मान, ABHA, ई-श्रम व किसी भी कार्ड का मजबूत वाटरप्रूफ PVC प्रिंट, लेमिनेशन और स्पाइरल बाइंडिंग।", docs: ["कार्ड की PDF / फोटो WhatsApp करें (आधार, पैन, वोटर, DL, RC, आयुष्मान आदि)", "PDF पासवर्ड (यदि e-Aadhaar / e-PAN पासवर्ड से लॉक हो)", "मूल दस्तावेज / शीट्स (लेमिनेशन या स्पाइरल बाइंडिंग के लिए)"] } }
+      { slug: "aadhaar", aliases: "aadhar adhar uidai biometric mobile update", related: ["pvc"], cat: "govt", icon: "fingerprint", highlight: true, en: { title: "Aadhaar Services (Authorized Center)", badge: "Govt Authorized", summary: "New Aadhaar enrollment, demographic/biometric updates & address/mobile corrections.", docs: ["Original ID & Address Proof (Voter ID / Passport / Domicile)", "Birth Certificate (for Child Aadhaar Enrollment)", "Existing Aadhaar Card (for Biometric / Mobile / Address Update)", "Active Mobile Number for OTP Linking"] }, hi: { title: "आधार सेवाएं (अधिकृत केंद्र)", badge: "सरकार द्वारा अधिकृत", summary: "नया आधार नामांकन, डेमोग्राफिक/बायोमेट्रिक अपडेट और पता/मोबाइल सुधार।", docs: ["मूल पहचान और पते का प्रमाण (वोटर आईडी / पासपोर्ट / डोमिसाइल)", "जन्म प्रमाण पत्र (बच्चों के नए आधार के लिए)", "मौजूदा आधार कार्ड (बायोमेट्रिक / मोबाइल / पता अपडेट के लिए)", "OTP लिंक करने के लिए चालू मोबाइल नंबर"] } },
+      { slug: "pan", aliases: "pan nsdl utiitsl correction reprint", related: ["aadhaar", "pvc"], cat: "govt", icon: "card", en: { title: "PAN Card Services (NSDL / UTIITSL)", badge: "Identity", summary: "New PAN applications, name/DOB corrections & physical card reprints.", docs: ["Aadhaar Card", "2 Recent Passport-size Photographs", "Active Mobile Number & Email ID", "Existing PAN Copy (for Correction / Reprint)"] }, hi: { title: "पैन कार्ड सेवाएं (NSDL / UTIITSL)", badge: "पहचान पत्र", summary: "नया पैन आवेदन, नाम/जन्मतिथि सुधार और कार्ड रीप्रिंट।", docs: ["आधार कार्ड", "2 हालिया पासपोर्ट साइज फोटो", "चालू मोबाइल नंबर और ईमेल आईडी", "पुराना पैन कॉपी (सुधार / रीप्रिंट के लिए)"] } },
+      { slug: "passport", aliases: "passport psk renewal fresh visa travel", related: ["aadhaar", "tickets"], cat: "govt", icon: "globe", en: { title: "Passport Services (Fresh & Renewal)", badge: "Identity & Travel", summary: "Fresh passport applications, renewals, and PSK appointment scheduling.", docs: ["Aadhaar Card & PAN / Voter ID", "10th Marksheet (for Non-ECR — exemption from emigration check)", "Old Passport Original (for Renewal)", "Active Mobile Number & Email ID"] }, hi: { title: "पासपोर्ट सेवाएं (नया और नवीनीकरण)", badge: "पहचान और यात्रा", summary: "नया पासपोर्ट आवेदन, नवीनीकरण और PSK अपॉइंटमेंट बुकिंग।", docs: ["आधार कार्ड और पैन / वोटर आईडी", "10वीं मार्कशीट (Non-ECR श्रेणी के लिए)", "पुराना मूल पासपोर्ट (नवीनीकरण के लिए)", "चालू मोबाइल नंबर और ईमेल"] } },
+      { slug: "revenue", aliases: "domicile caste sc st obc ews rba income land tehsil jamabandi khasra", related: ["exam-forms", "aadhaar"], cat: "govt", icon: "landmark", en: { title: "Tehsil & Revenue Services (Domicile / Category / Land)", badge: "Tehsil & Revenue", summary: "Domicile, SC/ST/OBC/EWS category, income certificates & online land records.", docs: ["Aadhaar Card", "PRC / Ration Card / Voter ID", "Patwari Report / Self-Declaration & Khasra/Jamabandi Details", "Passport-size Photograph"] }, hi: { title: "तहसील और राजस्व सेवाएं (डोमिसाइल / जाति / जमीन)", badge: "तहसील और राजस्व", summary: "डोमिसाइल, SC/ST/OBC/EWS श्रेणी, आय प्रमाण पत्र और ऑनलाइन जमीन के कागज।", docs: ["आधार कार्ड", "PRC / राशन कार्ड / वोटर आईडी", "पटवारी रिपोर्ट / स्व-घोषणा और खसरा/जमाबंदी विवरण", "पासपोर्ट साइज फोटो"] } },
+      { slug: "sparsh", aliases: "defence army pension life certificate dlc jeevan pramaan ppo ex-servicemen", related: ["aadhaar"], cat: "govt", icon: "medal", highlight: true, en: { title: "SPARSH Defence Pension & Jeevan Pramaan (DLC)", badge: "Defence Priority", summary: "Defence pensioner profile updates, biometric Digital Life Certificates & PPO downloads.", docs: ["PPO Number & SPARSH Credentials / Registered Mobile", "Aadhaar Card", "Pension Bank Account Passbook", "Pensioner Present for Biometric Verification"] }, hi: { title: "SPARSH डिफेंस पेंशन और जीवन प्रमाण (DLC)", badge: "डिफेंस प्राथमिकता", summary: "रक्षा पेंशनर प्रोफाइल अपडेट, बायोमेट्रिक डिजिटल लाइफ सर्टिफिकेट और PPO डाउनलोड।", docs: ["PPO नंबर और SPARSH लॉगिन / रजिस्टर्ड मोबाइल", "आधार कार्ड", "पेंशन बैंक पासबुक", "बायोमेट्रिक सत्यापन के लिए पेंशनर की उपस्थिति"] } },
+      { slug: "welfare", aliases: "ayushman golden card abha health shram eshram udid disability", related: ["ration", "pvc"], cat: "govt", icon: "heart", en: { title: "Health & Welfare Cards (Ayushman, ABHA, e-Shram, UDID)", badge: "Welfare Cards", summary: "Ayushman Bharat PM-JAY Golden Cards, ABHA Health IDs, e-Shram & UDID disability cards.", docs: ["Aadhaar Card", "Ration Card (for Ayushman Golden Card)", "Bank Passbook (for e-Shram)", "Medical Disability Certificate (for UDID Card)"] }, hi: { title: "स्वास्थ्य और कल्याण कार्ड (आयुष्मान, ABHA, ई-श्रम, UDID)", badge: "कल्याण कार्ड", summary: "आयुष्मान भारत गोल्डन कार्ड, ABHA हेल्थ आईडी, ई-श्रम और UDID दिव्यांग कार्ड।", docs: ["आधार कार्ड", "राशन कार्ड (आयुष्मान गोल्डन कार्ड के लिए)", "बैंक पासबुक (ई-श्रम के लिए)", "मेडिकल दिव्यांग प्रमाण पत्र (UDID कार्ड के लिए)"] } },
+      { slug: "voter", aliases: "voter epic election id nvsp", related: ["aadhaar", "pvc"], cat: "govt", icon: "vote", en: { title: "Voter ID Services (New / EPIC / Corrections)", badge: "Identity", summary: "New voter registration, instant EPIC card downloads & voter roll corrections.", docs: ["Aadhaar Card", "1 Passport-size Photo", "Age & Address Proof", "Active Mobile Number"] }, hi: { title: "वोटर आईडी सेवाएं (नया / EPIC / सुधार)", badge: "पहचान पत्र", summary: "नया मतदाता पंजीकरण, EPIC कार्ड डाउनलोड और वोटर लिस्ट सुधार।", docs: ["आधार कार्ड", "1 पासपोर्ट साइज फोटो", "आयु और पते का प्रमाण", "चालू मोबाइल नंबर"] } },
+      { slug: "ration", aliases: "ration rasan jkpds kyc food civil supplies", related: ["aadhaar", "welfare"], cat: "govt", icon: "users", en: { title: "Ration Card Services (JKPDS)", badge: "JKPDS", summary: "Online ration card member additions, deletions & mandatory e-KYC updates.", docs: ["Existing Ration Card Copy", "Aadhaar Cards of All Family Members", "Birth / Marriage Certificate (for Member Add)", "Registered Mobile Number for OTP"] }, hi: { title: "राशन कार्ड सेवाएं (JKPDS)", badge: "JKPDS", summary: "ऑनलाइन राशन कार्ड में सदस्य जोड़ना, हटाना और e-KYC अपडेट।", docs: ["मौजूदा राशन कार्ड की कॉपी", "परिवार के सभी सदस्यों के आधार कार्ड", "जन्म / विवाह प्रमाण पत्र (नाम जोड़ने के लिए)", "OTP के लिए मोबाइल नंबर"] } },
+      { slug: "exam-forms", aliases: "jkssb jkpsc ssc rrb ibps agniveer form admission college vacancy", related: ["revenue", "print-pdf"], cat: "apps", icon: "grad", en: { title: "Recruitment & Exam Forms (JKSSB, JKPSC, SSC, Agniveer)", badge: "Exams & Jobs", summary: "Online forms for JKSSB, JKPSC, SSC, IBPS, RRB, Army/Agniveer & Sainik School/NVS.", docs: ["10th / 12th / Graduation Marksheets & Certificates", "Aadhaar Card & Domicile / Category Certificate", "Passport Photo & Signature on White Paper", "Active Mobile Number & Email ID"] }, hi: { title: "भर्ती और परीक्षा फॉर्म (JKSSB, JKPSC, SSC, अग्निवीर)", badge: "परीक्षा और नौकरी", summary: "JKSSB, JKPSC, SSC, IBPS, RRB, आर्मी/अग्निवीर और सैनिक स्कूल/NVS फॉर्म।", docs: ["10वीं / 12वीं / ग्रेजुएशन मार्कशीट और सर्टिफिकेट", "आधार कार्ड और डोमिसाइल / श्रेणी प्रमाण पत्र", "सफेद कागज पर पासपोर्ट फोटो और हस्ताक्षर", "चालू मोबाइल नंबर और ईमेल आईडी"] } },
+      { slug: "bills", aliases: "bijli electricity water bill jpdcl recharge dth fastag", related: [], cat: "apps", icon: "zap", en: { title: "Utility & Bill Payments (JPDCL, Water, FASTag)", badge: "Utility Bills", summary: "JPDCL electricity bills, water bills, mobile/DTH recharges & FASTag recharges.", docs: ["Consumer / Installation Number (for JPDCL / Water)", "Vehicle Number (for FASTag Recharge)", "Mobile / DTH Subscriber ID"] }, hi: { title: "बिल भुगतान और रिचार्ज (JPDCL बिजली, पानी, FASTag)", badge: "बिल भुगतान", summary: "JPDCL बिजली बिल, पानी बिल, मोबाइल/DTH रिचार्ज और FASTag रिचार्ज।", docs: ["उपभोक्ता / इंस्टॉलेशन नंबर (JPDCL / पानी बिल)", "वाहन नंबर (FASTag रिचार्ज के लिए)", "मोबाइल / DTH सब्सक्राइबर आईडी"] } },
+      { slug: "parivahan", aliases: "driving license licence dl rc challan vehicle tax transport", related: ["insurance", "pvc"], cat: "apps", icon: "car", en: { title: "Transport & Vehicle Services (Parivahan / DL / e-Challan)", badge: "Parivahan", summary: "Vehicle token tax, e-Challan payments, driving license applications & RC services.", docs: ["Vehicle RC / Registration Number", "Driving License Number (for Renewal / Update)", "Aadhaar Card & Active Mobile Number", "Challan Number / Notice (if paying e-Challan)"] }, hi: { title: "परिवहन और वाहन सेवाएं (परिवहन / DL / ई-चालान)", badge: "परिवहन", summary: "वाहन टोकन टैक्स, ई-चालान भुगतान, ड्राइविंग लाइसेंस और RC सेवाएं।", docs: ["वाहन RC / पंजीकरण नंबर", "ड्राइविंग लाइसेंस नंबर (नवीनीकरण के लिए)", "आधार कार्ड और चालू मोबाइल नंबर", "चालान नंबर / नोटिस (ई-चालान भुगतान के लिए)"] } },
+      { slug: "academic-fees", aliases: "university jammu cluster ignou school college fee challan", related: ["exam-forms", "print-pdf"], cat: "apps", icon: "book", en: { title: "Academic Fee Payments (Jammu Univ, Cluster Univ, IGNOU)", badge: "Academic Fees", summary: "School, college & university admission and examination fee submissions with receipts.", docs: ["Student Roll Number / Registration ID", "University Portal Login / Fee Challan Details", "Active Mobile Number for Receipt Confirmation"] }, hi: { title: "शैक्षणिक फीस भुगतान (जम्मू विवि, क्लस्टर विवि, IGNOU)", badge: "कॉलेज फीस", summary: "स्कूल, कॉलेज और विश्वविद्यालय प्रवेश व परीक्षा फीस भुगतान और रसीद।", docs: ["छात्र रोल नंबर / रजिस्ट्रेशन आईडी", "यूनिवर्सिटी पोर्टल लॉगिन / फीस चालान विवरण", "रसीद कन्फर्मेशन के लिए चालू मोबाइल नंबर"] } },
+      { slug: "insurance", aliases: "lic bima policy premium car bike scooter health insurance", related: ["parivahan"], cat: "finance", icon: "umbrella", highlight: true, en: { title: "LIC Life, Health & Vehicle Insurance (2W / 4W / Commercial)", badge: "LIC Agent", summary: "New LIC plans, premium payments, and comprehensive/third-party vehicle & health policies.", docs: ["Aadhaar Card & PAN Card", "Bank Passbook & Passport Photo (for New LIC)", "LIC Policy Number (for Premium Payment)", "Vehicle RC & Previous Policy (for Vehicle Renewal)"] }, hi: { title: "LIC जीवन, स्वास्थ्य और वाहन बीमा (2W / 4W / कमर्शियल)", badge: "LIC एजेंट", summary: "नई LIC पॉलिसी, प्रीमियम भुगतान, वाहन (थर्ड-पार्टी/कॉम्प्रिहेंसिव) और हेल्थ बीमा।", docs: ["आधार कार्ड और पैन कार्ड", "बैंक पासबुक और पासपोर्ट फोटो (नई LIC के लिए)", "LIC पॉलिसी नंबर (प्रीमियम भुगतान के लिए)", "वाहन RC और पिछली पॉलिसी (वाहन बीमा नवीनीकरण)"] } },
+      { slug: "itr-gst", aliases: "income tax itr gst return form 16", related: ["pan"], cat: "finance", icon: "tax", en: { title: "Taxation — Income Tax Return (ITR) & GST Assistance", badge: "Taxation", summary: "Annual ITR filing for salaried/business individuals & basic GST compliance help.", docs: ["PAN Card & Aadhaar Card", "Form 16 / Annual Bank Statements", "Investment / LIC Deduction Receipts", "GSTIN Credentials (for GST Assistance)"] }, hi: { title: "टैक्सेशन — इनकम टैक्स रिटर्न (ITR) और GST सहायता", badge: "टैक्स", summary: "नौकरीपेशा व व्यापारियों के लिए ITR फाइलिंग और बेसिक GST सहायता।", docs: ["पैन कार्ड और आधार कार्ड", "फॉर्म 16 / वार्षिक बैंक स्टेटमेंट", "निवेश / LIC बचत रसीदें", "GSTIN विवरण (GST सहायता के लिए)"] } },
+      { slug: "aeps", aliases: "cash money transfer withdraw bank aeps account", related: ["aadhaar"], cat: "finance", icon: "banknote", en: { title: "Banking & Remittance (AePS Cash Withdrawal & Transfer)", badge: "AePS Banking", summary: "Aadhaar-based cash withdrawals, balance inquiries & instant domestic money transfers.", docs: ["12-Digit Aadhaar Number", "Linked Bank Name", "Customer Fingerprint Verification", "Receiver Account No. & IFSC (for Money Transfer)"] }, hi: { title: "बैंकिंग और मनी ट्रांसफर (AePS नकद निकासी)", badge: "AePS बैंकिंग", summary: "आधार से नकद निकासी, बैलेंस जांच और तत्काल घरेलू मनी ट्रांसफर।", docs: ["12 अंकों का आधार नंबर", "लिंक बैंक का नाम", "ग्राहक फिंगरप्रिंट सत्यापन", "प्राप्तकर्ता खाता नंबर और IFSC (मनी ट्रांसफर के लिए)"] } },
+      { slug: "pm-kisan", aliases: "kisan farmer kyc agriculture land", related: ["revenue", "aadhaar"], cat: "finance", icon: "sprout", en: { title: "PM-KISAN Samman Nidhi (e-KYC & Registration)", badge: "Farmer Desk", summary: "Farmer registration, biometric e-KYC, land seeding & installment status check.", docs: ["Aadhaar Card", "Land Record (Jamabandi / Khasra Copy)", "Aadhaar-Seeded Bank Passbook", "Active Mobile Number"] }, hi: { title: "PM-KISAN सम्मान निधि (e-KYC और पंजीकरण)", badge: "किसान सेवा", summary: "किसान पंजीकरण, बायोमेट्रिक e-KYC, लैंड सीडिंग और किस्त स्थिति जांच।", docs: ["आधार कार्ड", "जमीन के कागज (जमाबंदी / खसरा कॉपी)", "आधार से जुड़ी बैंक पासबुक", "चालू मोबाइल नंबर"] } },
+      { slug: "tickets", aliases: "irctc train flight tatkal rail bus ticket booking", related: ["passport", "hotels"], cat: "travel", icon: "plane", en: { title: "Flight, IRCTC Train & Intercity Bus Tickets", badge: "Ticketing", summary: "Domestic & international flight tickets, confirmed IRCTC rail & bus bookings.", docs: ["Passenger Full Name & Age (as per ID)", "Aadhaar / Passport Copy (for International Flights)", "Travel Dates, Route & Mobile Number"] }, hi: { title: "फ्लाइट, IRCTC ट्रेन और बस टिकट बुकिंग", badge: "टिकटिंग", summary: "घरेलू व अंतरराष्ट्रीय फ्लाइट, IRCTC ट्रेन और इंटरसिटी बस टिकट।", docs: ["यात्री का पूरा नाम और उम्र (आईडी के अनुसार)", "आधार / पासपोर्ट कॉपी (अंतरराष्ट्रीय फ्लाइट के लिए)", "यात्रा की तारीख, रूट और मोबाइल नंबर"] } },
+      { slug: "hotels", aliases: "hotel room stay booking voucher", related: ["tickets"], cat: "travel", icon: "hotel", en: { title: "Online Hotel & Accommodation Bookings", badge: "Hotels", summary: "Verified budget & family hotel bookings across India with instant voucher printout.", docs: ["Check-in / Check-out Dates & City", "Number of Guests & Rooms", "Primary Guest Aadhaar / Photo ID"] }, hi: { title: "ऑनलाइन होटल और आवास बुकिंग", badge: "होटल", summary: "भारत भर में परिवार व बजट होटल बुकिंग और तत्काल वाउचर प्रिंटआउट।", docs: ["चेक-इन / चेक-आउट तारीख और शहर", "मेहमानों और कमरों की संख्या", "मुख्य अतिथि का आधार / फोटो आईडी"] } },
+      { slug: "print-pdf", aliases: "print photocopy pdf resize signature photo compression scan", related: ["exam-forms", "pvc"], cat: "docs", icon: "printer", en: { title: "Photocopy, Color/Photo Printing & Digital PDF Processing", badge: "Print & Scan", summary: "B&W/color printouts, passport photo printing, scanning & portal PDF/photo resizing.", docs: ["Send PDF / Document on WhatsApp (9419256218) or Pen Drive", "Original Paper Document (for Scanning / Bulk Photocopy)", "Portal Size Requirement (e.g. 50KB Photo / 200KB PDF)"] }, hi: { title: "फोटोकॉपी, कलर/फोटो प्रिंटिंग और डिजिटल PDF प्रोसेसिंग", badge: "प्रिंट और स्कैन", summary: "B&W/कलर प्रिंट, फोटो प्रिंट, स्कैनिंग और पोर्टल के लिए PDF/फोटो रिसाइजिंग।", docs: ["WhatsApp (9419256218) या पेन ड्राइव पर PDF भेजें", "मूल कागजात (स्कैनिंग / थोक फोटोकॉपी के लिए)", "पोर्टल साइज आवश्यकता (जैसे 50KB फोटो / 200KB PDF)"] } },
+      { slug: "pvc", aliases: "pvc smart card lamination spiral binding print aadhar pan voter", related: ["aadhaar", "pan"], cat: "docs", icon: "layers", highlight: true, en: { title: "PVC Card Printing (Aadhaar PVC, PAN PVC & All ID Cards)", badge: "Instant PVC", summary: "Waterproof smart PVC printing for Aadhaar, PAN, Voter ID, Driving License, RC, Ayushman, ABHA, e-Shram & any custom ID card, plus lamination & spiral binding.", docs: ["WhatsApp PDF / Photo of Card (Aadhaar, PAN, Voter, DL, RC, Ayushman, etc.)", "PDF Password (if e-Aadhaar / e-PAN is password-protected)", "Original Document / Sheets (for Lamination or Spiral Binding)"] }, hi: { title: "PVC कार्ड प्रिंटिंग (आधार PVC, पैन PVC और सभी आईडी कार्ड)", badge: "तत्काल PVC", summary: "आधार PVC, पैन PVC, वोटर आईडी, ड्राइविंग लाइसेंस, RC, आयुष्मान, ABHA, ई-श्रम व किसी भी कार्ड का मजबूत वाटरप्रूफ PVC प्रिंट, लेमिनेशन और स्पाइरल बाइंडिंग।", docs: ["कार्ड की PDF / फोटो WhatsApp करें (आधार, पैन, वोटर, DL, RC, आयुष्मान आदि)", "PDF पासवर्ड (यदि e-Aadhaar / e-PAN पासवर्ड से लॉक हो)", "मूल दस्तावेज / शीट्स (लेमिनेशन या स्पाइरल बाइंडिंग के लिए)"] } }
     ];
 
     const I18N = {
@@ -2506,6 +2604,30 @@
         footPoster: "Printable A4 Poster",
         footMaps: "Google Business Profile",
         drawerPayCta: "Pay Advance / Fee via UPI QR",
+        drawerFeeNote: "Confirm exact govt & service fee on WhatsApp before paying.",
+        drawerCheckAll: "Select All",
+        drawerClearAll: "Reset",
+        readyDone: "All documents ready!",
+        drawerTipDone: "All set! Send this checklist on WhatsApp for priority counter service.",
+        ctaCheckDocs: "Check Documents",
+        resetFilters: "Show All 20 Services",
+        ac1: "UIDAI Authorized Aadhaar Center",
+        ac2: "CSC Digital Seva Kendra",
+        ac3: "Authorized LIC of India Agent",
+        ac4: "SPARSH Defence & Jeevan Pramaan",
+        ac5: "NSDL & UTIITSL PAN Partner",
+        ac6: "Parivahan & e-Challan Services",
+        ac7: "IRCTC Train & Flight Bookings",
+        ac8: "JPDCL Bills & JKPDS Ration Card",
+        ac9: "Instant Aadhaar, PAN & All PVC Cards",
+        sp1c1: "SPARSH Profile Update",
+        sp1c2: "Jeevan Pramaan Biometric",
+        sp1c3: "PPO Download",
+        sp2c1: "JKSSB & JKPSC",
+        sp2c2: "Army Agniveer",
+        sp2c3: "SSC / IBPS / RRB",
+        sp2c4: "Jammu & Cluster Univ",
+        sp2c5: "IGNOU & Sainik/NVS",
         authHeroTag: "UIDAI & LIC Authorized",
         heroTitle: "Khour’s Trusted Aadhaar, CSC & LIC Desk.",
         heroDesc: "Government-authorized Aadhaar enrollment & biometric updates, revenue certificates, SPARSH defence pension, LIC & vehicle insurance, flights, and exam forms—check your exact documents before visiting.",
@@ -2542,10 +2664,8 @@
         searchPlaceholder: "Search Aadhaar, SPARSH, JKSSB, LIC, JPDCL, Passport, ITR, IRCTC, PVC...",
         catAll: "All Services",
         catGovt: "Government & Identity",
-        catApps: "Online Apps & Payments",
-        catFin: "Financial, LIC & Tax",
-        catTravel: "Travel & Hotels",
-        catDocs: "Printing & Document Work",
+        catFin: "LIC, Tax & Banking",
+        catDaily: "Forms, Travel & Print",
         emptyState: "No matching service found. Message us on WhatsApp at 9419256218 for any custom online form or document request.",
         licKicker: "AUTHORIZED LIC & INSURANCE DESK",
         licTitle: "Protect Your Family & Vehicle with Trusted Local Support.",
@@ -2589,7 +2709,6 @@
         vTimeVal: "Monday – Saturday: 10:00 AM – 8:00 PM",
         vSunVal: "Sunday: Closed / By Appointment",
         vPhoneLbl: "Phone & WhatsApp",
-        vMapsBtn: "Google Maps & 5★ Reviews",
         rateFiveBtn: "Rate 5 on Google",
         fq1: "Is biometric Aadhaar update available at Munna CSC Khour?",
         fa1: "Yes. We operate a Government-Authorized Aadhaar Center offering new Aadhaar enrollment, biometric & demographic updates, and address/mobile linking (Mon–Sat, 10 AM – 8 PM).",
@@ -2617,6 +2736,30 @@
         navAbout: "हमारे बारे में",
         navPay: "UPI भुगतान",
         drawerPayCta: "UPI QR से फीस भुगतान करें",
+        drawerFeeNote: "भुगतान से पहले WhatsApp पर सटीक सरकारी व सेवा शुल्क कन्फर्म करें।",
+        drawerCheckAll: "सभी चुनें",
+        drawerClearAll: "रीसेट",
+        readyDone: "सभी दस्तावेज तैयार हैं!",
+        drawerTipDone: "सब तैयार! प्राथमिकता सेवा के लिए चेकलिस्ट WhatsApp पर भेजें।",
+        ctaCheckDocs: "दस्तावेज जांचें",
+        resetFilters: "सभी 20 सेवाएं दिखाएं",
+        ac1: "UIDAI अधिकृत आधार केंद्र",
+        ac2: "CSC डिजिटल सेवा केंद्र",
+        ac3: "अधिकृत LIC ऑफ इंडिया एजेंट",
+        ac4: "SPARSH डिफेंस व जीवन प्रमाण",
+        ac5: "NSDL व UTIITSL पैन पार्टनर",
+        ac6: "परिवहन व ई-चालान सेवाएं",
+        ac7: "IRCTC ट्रेन व फ्लाइट बुकिंग",
+        ac8: "JPDCL बिल व JKPDS राशन कार्ड",
+        ac9: "तत्काल आधार, पैन व सभी PVC कार्ड",
+        sp1c1: "SPARSH प्रोफाइल अपडेट",
+        sp1c2: "जीवन प्रमाण बायोमेट्रिक",
+        sp1c3: "PPO डाउनलोड",
+        sp2c1: "JKSSB व JKPSC",
+        sp2c2: "आर्मी अग्निवीर",
+        sp2c3: "SSC / IBPS / RRB",
+        sp2c4: "जम्मू व क्लस्टर विवि",
+        sp2c5: "IGNOU व सैनिक/NVS स्कूल",
         authHeroTag: "UIDAI व LIC अधिकृत",
         heroTitle: "खौड़ का विश्वसनीय आधार, CSC और LIC केंद्र।",
         heroDesc: "सरकार द्वारा अधिकृत आधार नामांकन व बायोमेट्रिक अपडेट, राजस्व प्रमाण पत्र, SPARSH डिफेंस पेंशन, LIC और वाहन बीमा, फ्लाइट टिकट और परीक्षा फॉर्म—आने से पहले जरूरी दस्तावेज जांचें।",
@@ -2653,10 +2796,8 @@
         searchPlaceholder: "आधार, SPARSH, JKSSB, LIC, JPDCL, पासपोर्ट, ITR, IRCTC, PVC खोजें...",
         catAll: "सभी सेवाएं",
         catGovt: "सरकारी और पहचान",
-        catApps: "ऑनलाइन फॉर्म और भुगतान",
-        catFin: "वित्तीय, LIC और टैक्स",
-        catTravel: "यात्रा और होटल",
-        catDocs: "प्रिंटिंग और दस्तावेज कार्य",
+        catFin: "LIC, टैक्स और बैंकिंग",
+        catDaily: "फॉर्म, यात्रा और प्रिंट",
         emptyState: "कोई सेवा नहीं मिली। किसी भी ऑनलाइन फॉर्म या दस्तावेज के लिए 9419256218 पर WhatsApp करें।",
         licKicker: "अधिकृत LIC और बीमा डेस्क",
         licTitle: "भरोसेमंद स्थानीय सहयोग के साथ परिवार और वाहन की सुरक्षा।",
@@ -2700,7 +2841,6 @@
         vTimeVal: "सोमवार – शनिवार: सुबह 10:00 – रात 8:00",
         vSunVal: "रविवार: बंद / अपॉइंटमेंट द्वारा",
         vPhoneLbl: "फोन और WhatsApp",
-        vMapsBtn: "गूगल मैप और 5★ रिव्यू",
         rateFiveBtn: "गूगल पर 5★ रेटिंग दें",
         fq1: "क्या मुन्ना CSC खौड़ में बायोमेट्रिक आधार अपडेट उपलब्ध है?",
         fa1: "जी हाँ। हम एक सरकार द्वारा अधिकृत आधार केंद्र हैं जहाँ नया आधार नामांकन, बायोमेट्रिक व डेमोग्राफिक अपडेट और मोबाइल/पता लिंक (सोम–शनि, सुबह 10 – रात 8) किया जाता है।",
@@ -2745,6 +2885,37 @@
     let selectedQuoteType = "New LIC Policy";
     let toastTimer = null;
 
+    const CHECKLIST_STORAGE_KEY = "munna_csc_checklists_v1";
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let savedChecklists = {};
+    try { savedChecklists = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || "{}"); } catch (_) {}
+
+    function persistChecklists() {
+      try { localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(savedChecklists)); } catch (_) {}
+    }
+
+    const QUOTE_PLACEHOLDERS = {
+      en: {
+        "New LIC Policy": "Optional: Age, Child Education / Pension Goal, or Plan",
+        "LIC Premium Payment": "Optional: LIC Policy No. & Due Date",
+        "Vehicle Insurance (2W/4W)": "Optional: Vehicle Reg No. (JK02...) & Policy Expiry",
+        "Health Insurance": "Optional: Family Members & Ages"
+      },
+      hi: {
+        "New LIC Policy": "वैकल्पिक: उम्र, बाल शिक्षा / पेंशन लक्ष्य या प्लान",
+        "LIC Premium Payment": "वैकल्पिक: LIC पॉलिसी नंबर और देय तिथि",
+        "Vehicle Insurance (2W/4W)": "वैकल्पिक: वाहन नंबर (JK02...) और बीमा समाप्ति",
+        "Health Insurance": "वैकल्पिक: परिवार के सदस्य और उम्र"
+      }
+    };
+
+    const QUOTE_LABELS_HI = {
+      "New LIC Policy": "नई LIC पॉलिसी",
+      "LIC Premium Payment": "LIC प्रीमियम भुगतान",
+      "Vehicle Insurance (2W/4W)": "वाहन बीमा (2W/4W)",
+      "Health Insurance": "स्वास्थ्य बीमा"
+    };
+
     const gridEl = document.getElementById("servicesGrid");
     const emptyEl = document.getElementById("emptyState");
     const countEl = document.getElementById("serviceCount");
@@ -2770,7 +2941,7 @@
       document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 12);
       if (tabHomeEl && tabServicesEl && dirSection) {
         const rect = dirSection.getBoundingClientRect();
-        const inSvc = rect.top <= 160 && rect.bottom > 160;
+        const inSvc = rect.top <= 160;
         tabHomeEl.classList.toggle("active", !inSvc);
         tabServicesEl.classList.toggle("active", inSvc);
       }
@@ -2792,6 +2963,10 @@
     document.querySelectorAll("[data-count-to]").forEach((el) => {
       const target = Number(el.dataset.countTo);
       const suffix = el.dataset.countSuffix || "";
+      if (reducedMotion) {
+        el.textContent = target + suffix;
+        return;
+      }
       let start = null;
       const step = (ts) => {
         if (!start) start = ts;
@@ -2826,13 +3001,22 @@
       }
     }
 
+    function matchesServiceCategory(s, cat) {
+      if (cat === "all") return true;
+      if (cat === "daily") return ["apps", "travel", "docs"].includes(s.cat);
+      return s.cat === cat;
+    }
+
     function renderServices() {
       const q = searchQuery.trim().toLowerCase();
       const filtered = SERVICES.filter((s) => {
-        const matchCat = currentCat === "all" || s.cat === currentCat;
-        const blob = `${s.en.title} ${s.en.summary} ${s.en.docs.join(" ")} ${s.hi.title} ${s.hi.summary} ${s.hi.docs.join(" ")}`.toLowerCase();
+        const matchCat = matchesServiceCategory(s, currentCat);
+        const blob = `${s.en.title} ${s.en.summary} ${s.en.docs.join(" ")} ${s.hi.title} ${s.hi.summary} ${s.hi.docs.join(" ")} ${s.aliases || ""}`.toLowerCase();
         return matchCat && (!q || blob.includes(q));
       });
+
+      const clearSearchBtn = document.getElementById("searchClearBtn");
+      if (clearSearchBtn) clearSearchBtn.classList.toggle("visible", searchQuery.length > 0);
 
       countEl.textContent = `${filtered.length} ${I18N[currentLang].countSuffix}`;
       gridEl.innerHTML = "";
@@ -2862,8 +3046,14 @@
 
       visibleList.forEach((s, idx) => {
         const item = s[currentLang];
+        const checkedCount = Array.isArray(savedChecklists[s.slug]) ? savedChecklists[s.slug].length : 0;
+        const totalDocs = item.docs.length;
+        const progressHtml = checkedCount > 0
+          ? `<span class="svc-progress-pill">${checkedCount >= totalDocs ? (currentLang === "hi" ? "✓ तैयार" : "✓ Ready") : `${checkedCount}/${totalDocs}`}</span>`
+          : "";
         const btn = document.createElement("button");
         btn.type = "button";
+        btn.dataset.slug = s.slug;
         btn.className = hasRenderedServices ? "svc-item no-anim" : "svc-item";
         if (!hasRenderedServices) btn.style.animationDelay = `${Math.min(idx * 25, 260)}ms`;
         btn.innerHTML = `
@@ -2882,7 +3072,7 @@
           <div class="svc-foot">
             <span class="svc-docs-count">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              ${item.docs.length} ${I18N[currentLang].docsSuffix}
+              ${totalDocs} ${I18N[currentLang].docsSuffix} ${progressHtml}
             </span>
             <span class="svc-cta-txt">
               ${I18N[currentLang].checkBtn}
@@ -2909,53 +3099,120 @@
     const drawerWaBtn = document.getElementById("drawerWaBtn");
     const drawerWaText = document.getElementById("drawerWaText");
 
+    function updateCardProgressBadge(slug, checkedCount, totalDocs) {
+      const card = gridEl.querySelector(`[data-slug="${slug}"] .svc-docs-count`);
+      if (!card) return;
+      const oldPill = card.querySelector(".svc-progress-pill");
+      if (oldPill) oldPill.remove();
+      if (checkedCount > 0) {
+        const pill = document.createElement("span");
+        pill.className = "svc-progress-pill";
+        pill.textContent = checkedCount >= totalDocs ? (currentLang === "hi" ? "✓ तैयार" : "✓ Ready") : `${checkedCount}/${totalDocs}`;
+        card.appendChild(pill);
+      }
+    }
+
     function updateDrawerProgress() {
       if (!activeService) return;
       const boxes = [...drawerChecklist.querySelectorAll("input[type='checkbox']")];
-      const have = [];
-      const missing = [];
+      const checkedIndices = [];
+      const haveDocs = [];
+      const missingDocs = [];
+      const langDocs = activeService[currentLang].docs;
 
       boxes.forEach((box, idx) => {
         box.closest(".check-item").classList.toggle("checked", box.checked);
-        if (box.checked) have.push(activeService.en.docs[idx]);
-        else missing.push(activeService.en.docs[idx]);
+        if (box.checked) {
+          checkedIndices.push(idx);
+          haveDocs.push(langDocs[idx]);
+        } else {
+          missingDocs.push(langDocs[idx]);
+        }
       });
 
-      const total = boxes.length;
-      const pct = total ? Math.round((have.length / total) * 100) : 0;
-      readinessCount.textContent = `${have.length} / ${total}`;
-      readinessFill.style.width = `${pct}%`;
+      if (checkedIndices.length > 0) savedChecklists[activeService.slug] = checkedIndices;
+      else delete savedChecklists[activeService.slug];
+      persistChecklists();
+      updateCardProgressBadge(activeService.slug, checkedIndices.length, boxes.length);
 
-      let msg = `Namaste Munna CSC Khour! I want to visit for: ${activeService.en.title}.`;
-      if (have.length > 0) msg += `\nDocuments I have ready: ${have.join(", ")}.`;
-      if (missing.length > 0 && have.length > 0) msg += `\nNeed guidance on: ${missing.join(", ")}.`;
-      msg += `\nPlease let me know a good time to visit.`;
+      const total = boxes.length;
+      const pct = total ? Math.round((checkedIndices.length / total) * 100) : 0;
+      const allReady = total > 0 && checkedIndices.length === total;
+      readinessCount.textContent = `${checkedIndices.length} / ${total}`;
+      readinessFill.style.width = `${pct}%`;
+      readinessLabel.textContent = allReady ? I18N[currentLang].readyDone : I18N[currentLang].readyLbl;
+      drawerTip.textContent = allReady ? I18N[currentLang].drawerTipDone : I18N[currentLang].drawerTip;
+
+      let msg = "";
+      if (currentLang === "hi") {
+        msg = `नमस्ते मुन्ना CSC खौड़! मुझे इस सेवा के लिए सहायता चाहिए: ${activeService.hi.title} (${activeService.en.title})।`;
+        if (haveDocs.length > 0) msg += `\nमेरे पास तैयार दस्तावेज: ${haveDocs.join(", ")}।`;
+        if (missingDocs.length > 0) msg += `\nइन दस्तावेजों पर जानकारी चाहिए: ${missingDocs.join(", ")}।`;
+        msg += `\nकृपया आने का सही समय बताएं।`;
+      } else {
+        msg = `Namaste Munna CSC Khour! I want to visit for: ${activeService.en.title}.`;
+        if (haveDocs.length > 0) msg += `\nDocuments I have ready: ${haveDocs.join(", ")}.`;
+        if (missingDocs.length > 0) msg += `\nNeed guidance on: ${missingDocs.join(", ")}.`;
+        msg += `\nPlease let me know a good time to visit.`;
+      }
 
       drawerWaBtn.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
-      document.getElementById("drawerPayBtn").href = `pay.html?tn=${encodeURIComponent(activeService.en.title.slice(0, 48))}`;
+      document.getElementById("drawerPayBtn").href = `pay.html?lang=${currentLang}&tn=${encodeURIComponent(activeService.en.title.slice(0, 48))}`;
     }
 
     function setBackgroundInert(isInert) {
-      document.querySelectorAll("body > header, body > section, body > footer, body > nav.app-tabbar").forEach(el => {
+      document.querySelectorAll("body > header, body > main, body > footer, body > #installBanner, body > nav.app-tabbar").forEach(el => {
         el.inert = isInert;
       });
       document.body.style.overflow = isInert ? "hidden" : "";
     }
 
-    function openDrawer(service) {
-      lastDrawerTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    function syncServiceQueryParam(slug) {
+      try {
+        const url = new URL(window.location.href);
+        if (slug) url.searchParams.set("service", slug);
+        else url.searchParams.delete("service");
+        return url.toString();
+      } catch (_) {
+        return window.location.href;
+      }
+    }
+
+    function renderRelatedChips(service) {
+      const relatedWrap = document.getElementById("drawerRelated");
+      if (!relatedWrap) return;
+      const relatedList = (service.related || [])
+        .map(slug => SERVICES.find(item => item.slug === slug))
+        .filter(Boolean);
+      relatedWrap.innerHTML = "";
+      relatedWrap.classList.toggle("visible", relatedList.length > 0);
+      relatedList.forEach(rel => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "related-chip";
+        chip.dataset.slug = rel.slug;
+        const prefix = currentLang === "hi" ? "संबंधित: " : "Related: ";
+        chip.textContent = `${prefix}${rel[currentLang].badge} →`;
+        chip.addEventListener("click", () => openDrawer(rel, { pushHistory: false, focusClose: false }));
+        relatedWrap.appendChild(chip);
+      });
+    }
+
+    function openDrawer(service, { pushHistory = true, focusClose = true } = {}) {
+      if (!drawerBackdrop.classList.contains("open")) {
+        lastDrawerTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      }
       activeService = service;
       const item = service[currentLang];
+      const checkedSet = new Set(Array.isArray(savedChecklists[service.slug]) ? savedChecklists[service.slug] : []);
       drawerBadge.textContent = item.badge;
       drawerTitle.textContent = item.title;
       drawerDesc.textContent = item.summary;
-      readinessLabel.textContent = I18N[currentLang].readyLbl;
-      drawerTip.textContent = I18N[currentLang].drawerTip;
       drawerWaText.textContent = I18N[currentLang].drawerCta;
 
       drawerChecklist.innerHTML = item.docs.map((doc, idx) => `
         <label class="check-item">
-          <input type="checkbox" data-idx="${idx}" />
+          <input type="checkbox" data-idx="${idx}" ${checkedSet.has(idx) ? "checked" : ""} />
           <span>${doc}</span>
         </label>
       `).join("");
@@ -2964,31 +3221,51 @@
         inp.addEventListener("change", updateDrawerProgress);
       });
 
+      renderRelatedChips(service);
       updateDrawerProgress();
-      if (!drawerHasHistory) {
-        try {
-          history.pushState({ drawer: true, id: service.en.title }, "");
+
+      const nextUrl = syncServiceQueryParam(service.slug);
+      try {
+        if (pushHistory && !drawerHasHistory) {
+          history.pushState({ drawer: true, slug: service.slug }, "", nextUrl);
           drawerHasHistory = true;
-        } catch (_) {}
-      }
+        } else {
+          history.replaceState({ drawer: true, slug: service.slug }, "", nextUrl);
+        }
+      } catch (_) {}
+
       setBackgroundInert(true);
       drawerBackdrop.classList.add("open");
       drawerBackdrop.setAttribute("aria-hidden", "false");
-      document.getElementById("drawerClose").focus();
+      if (focusClose) document.getElementById("drawerClose").focus();
     }
+
+    window.openServiceBySlug = (slug) => {
+      const target = SERVICES.find(s => s.slug === slug);
+      if (target) openDrawer(target);
+    };
 
     function closeDrawer({ fromPop = false } = {}) {
       if (!drawerBackdrop.classList.contains("open")) return;
+      const closedSlug = activeService?.slug;
       drawerBackdrop.classList.remove("open");
       drawerBackdrop.setAttribute("aria-hidden", "true");
       setBackgroundInert(false);
-      lastDrawerTrigger?.focus?.();
+      if (lastDrawerTrigger && document.contains(lastDrawerTrigger)) {
+        lastDrawerTrigger.focus();
+      } else if (closedSlug) {
+        gridEl.querySelector(`[data-slug="${closedSlug}"]`)?.focus?.();
+      }
       lastDrawerTrigger = null;
+      const cleanUrl = syncServiceQueryParam(null);
       if (!fromPop && drawerHasHistory) {
         drawerHasHistory = false;
-        try { history.back(); } catch (_) {}
+        try {
+          history.back();
+        } catch (_) {}
       } else {
         drawerHasHistory = false;
+        try { history.replaceState(null, "", cleanUrl); } catch (_) {}
       }
     }
 
@@ -2999,8 +3276,8 @@
       }
     });
 
-    window.addEventListener("pageshow", () => {
-      if (drawerBackdrop.classList.contains("open")) {
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted && drawerBackdrop.classList.contains("open")) {
         drawerHasHistory = false;
         closeDrawer({ fromPop: true });
       }
@@ -3013,15 +3290,23 @@
         if (!href) return;
         e.preventDefault();
         if (href === "#") {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
         } else {
           const target = document.querySelector(href);
-          if (target) target.scrollIntoView({ behavior: "smooth" });
+          if (target) target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
         }
       });
     });
 
     document.getElementById("drawerClose").addEventListener("click", () => closeDrawer());
+    document.getElementById("drawerCheckAllBtn").addEventListener("click", () => {
+      drawerChecklist.querySelectorAll("input[type='checkbox']").forEach(b => { b.checked = true; });
+      updateDrawerProgress();
+    });
+    document.getElementById("drawerClearAllBtn").addEventListener("click", () => {
+      drawerChecklist.querySelectorAll("input[type='checkbox']").forEach(b => { b.checked = false; });
+      updateDrawerProgress();
+    });
     drawerBackdrop.addEventListener("click", (e) => {
       if (e.target === drawerBackdrop) closeDrawer();
     });
@@ -3041,16 +3326,35 @@
     });
 
     window.jumpToCategory = (cat) => {
-      currentCat = cat;
+      const normalized = ["apps", "travel", "docs"].includes(cat) ? "daily" : cat;
+      currentCat = normalized;
       document.querySelectorAll(".filter-pill").forEach(p => {
-        const active = p.dataset.cat === cat;
+        const active = p.dataset.cat === normalized;
         p.classList.toggle("active", active);
         p.setAttribute("aria-selected", String(active));
       });
       showAllMobile = false;
       renderServices();
-      document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("directory").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
     };
+
+    function updateInternalLangLinks() {
+      document.querySelectorAll('a[href^="pay.html"], a[href^="poster.html"]').forEach((link) => {
+        if (link.id === "drawerPayBtn") return;
+        try {
+          const url = new URL(link.getAttribute("href"), window.location.origin);
+          url.searchParams.set("lang", currentLang);
+          link.setAttribute("href", url.pathname.replace(/^\//, "") + url.search);
+        } catch (_) {}
+      });
+    }
+
+    function updateQuotePlaceholder() {
+      const detailInput = document.getElementById("quoteDetail");
+      if (!detailInput) return;
+      const ph = QUOTE_PLACEHOLDERS[currentLang]?.[selectedQuoteType] || I18N[currentLang].qPlaceholder;
+      detailInput.setAttribute("placeholder", ph);
+    }
 
     function applyLang() {
       const dict = I18N[currentLang];
@@ -3065,10 +3369,14 @@
         if (dict[key]) el.setAttribute("placeholder", dict[key]);
       });
       langToggleText.textContent = dict.toggleBtn;
+      document.getElementById("langToggle").setAttribute("aria-label", currentLang === "hi" ? "Switch language to English" : "भाषा हिंदी में बदलें");
+      searchInput.setAttribute("aria-label", currentLang === "hi" ? "सेवाएं और दस्तावेज खोजें" : "Search services and documents");
+      updateQuotePlaceholder();
+      updateInternalLangLinks();
       updateLiveStatus();
       renderServices();
       if (activeService && drawerBackdrop.classList.contains("open")) {
-        openDrawer(activeService);
+        openDrawer(activeService, { pushHistory: false, focusClose: false });
       }
     }
 
@@ -3097,6 +3405,21 @@
       renderServices();
     });
 
+    document.getElementById("searchClearBtn").addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      showAllMobile = false;
+      renderServices();
+      searchInput.focus();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      jumpToCategory("all");
+      searchInput.focus();
+    });
+
     document.getElementById("categoryTabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-pill");
       if (!btn) return;
@@ -3115,15 +3438,27 @@
     document.getElementById("quoteTabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".q-tab");
       if (!btn) return;
-      document.querySelectorAll(".q-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".q-tab").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
       selectedQuoteType = btn.dataset.q;
+      updateQuotePlaceholder();
     });
 
     document.getElementById("quoteSendBtn").addEventListener("click", () => {
       const detail = document.getElementById("quoteDetail").value.trim();
-      let msg = `Namaste Munna CSC Khour (LIC & Insurance Desk)! I need help with: ${selectedQuoteType}.`;
-      if (detail) msg += ` Details: ${detail}.`;
+      let msg = "";
+      if (currentLang === "hi") {
+        const hiLabel = QUOTE_LABELS_HI[selectedQuoteType] || selectedQuoteType;
+        msg = `नमस्ते मुन्ना CSC खौड़ (LIC व बीमा डेस्क)! मुझे इस विषय में जानकारी चाहिए: ${hiLabel} (${selectedQuoteType})।`;
+        if (detail) msg += ` विवरण: ${detail}।`;
+      } else {
+        msg = `Namaste Munna CSC Khour (LIC & Insurance Desk)! I need help with: ${selectedQuoteType}.`;
+        if (detail) msg += ` Details: ${detail}.`;
+      }
       window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
 
@@ -3174,9 +3509,18 @@
       }
     });
 
+    // Graceful image fallback for patchy connections
+    document.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("error", () => {
+        img.style.visibility = "hidden";
+      }, { once: true });
+    });
+
     // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+      const activeTag = document.activeElement?.tagName;
+      const inField = ["INPUT", "TEXTAREA", "SELECT"].includes(activeTag);
+      if (e.key === "/" && !inField && !drawerBackdrop.classList.contains("open")) {
         e.preventDefault();
         searchInput.focus();
       } else if (e.key === "Escape") {
@@ -3185,6 +3529,11 @@
     });
 
     applyLang();
+    const initialServiceSlug = new URLSearchParams(window.location.search).get("service");
+    if (initialServiceSlug) {
+      const initialSvc = SERVICES.find(s => s.slug === initialServiceSlug);
+      if (initialSvc) openDrawer(initialSvc, { pushHistory: false, focusClose: true });
+    }
 
     // PWA Service Worker & Install Prompt
     if ("serviceWorker" in navigator) {

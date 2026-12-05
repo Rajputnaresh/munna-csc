@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T11:37:30+05:30",
+  "title": "Design System: Munna CSC Khour",
+  "extensions": {
+    "colorMeta": {
+      "primary-navy": {
+        "role": "primary",
+        "displayName": "Primary Navy",
+        "canonical": "#0B192C",
+        "tonalRamp": ["#050C17", "#0B192C", "#142B47", "#1E3A5F", "#33547D", "#5E7B9E", "#A6B8CE", "#EAEFF5"]
+      },
+      "gold-bright": {
+        "role": "secondary",
+        "displayName": "Civic Gold Bright",
+        "canonical": "#E5A93B",
+        "tonalRamp": ["#5C3908", "#8B5712", "#C88A2E", "#E5A93B", "#F4C46B", "#F8D895", "#FBEAC2", "#FDF6E7"]
+      },
+      "whatsapp-green": {
+        "role": "tertiary",
+        "displayName": "WhatsApp Action Green",
+        "canonical": "#15803D",
+        "tonalRamp": ["#0A3D1D", "#14532D", "#166534", "#15803D", "#22A052", "#52C47C", "#9AE2B4", "#ECFDF5"]
+      },
+      "cream-canvas": {
+        "role": "neutral",
+        "displayName": "Heirloom Cream Canvas",
+        "canonical": "#FAF9F6",
+        "tonalRamp": ["#1E293B", "#526071", "#85909E", "#B6B0A3", "#E5DFD3", "#F3EFE6", "#FAF9F6", "#FFFFFF"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Serif", "purpose": "Hero H1 headline only." },
+      "headline": { "displayName": "Section Headline Serif", "purpose": "Major section titles and brand headers." },
+      "title": { "displayName": "Card & Wordmark Title", "purpose": "Card titles, pillar headings, drawer headers, navbar brand." },
+      "body": { "displayName": "Bilingual Body Sans", "purpose": "Service descriptions, checklists, FAQs, and form copy." },
+      "label": { "displayName": "Eyebrow & Pill Label", "purpose": "Section eyebrows, chips, category tags, status indicators." }
+    },
+    "shadows": [
+      { "name": "header-scrolled", "value": "0 8px 30px rgba(11, 25, 44, 0.06)", "purpose": "Sticky frosted header depth after scroll." },
+      { "name": "button-rest", "value": "0 6px 18px rgba(11, 25, 44, 0.16)", "purpose": "Neutral elevation on primary/secondary buttons." },
+      { "name": "button-hover", "value": "0 10px 24px rgba(11, 25, 44, 0.24)", "purpose": "Lift elevation on button hover." },
+      { "name": "card-hover", "value": "0 12px 28px rgba(11, 25, 44, 0.08)", "purpose": "Hover separation on directory and FAQ cards." },
+      { "name": "hero-frame", "value": "0 28px 64px rgba(11, 25, 44, 0.16)", "purpose": "Focal studio visual and QR standee card elevation." }
+    ],
+    "motion": [
+      { "name": "ease-fluid", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default transitions across buttons, cards, and scroll reveals." },
+      { "name": "ease-spring", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Crisp exponential ease-out for emblem and icon hover." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Slide-over checklist drawer and install banner glide." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-compact", "value": "639px" },
+      { "name": "nav-switch", "value": "860px" },
+      { "name": "container-max", "value": "1180px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "WhatsApp Primary Button",
+      "kind": "button",
+      "refersTo": "button-whatsapp",
+      "description": "Primary action CTA for instant WhatsApp chat or QR sharing.",
+      "html": "<button type=\"button\" class=\"ds-btn-wa\">Message on WhatsApp</button>",
+      "css": ".ds-btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 11px 18px; border-radius: 12px; border: 1px solid transparent; background: #15803D; color: #FFFFFF; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(11, 25, 44, 0.16); transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-wa:hover { background: #166534; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(11, 25, 44, 0.22); } .ds-btn-wa:focus-visible { outline: 2.5px solid #C88A2E; outline-offset: 2px; } .ds-btn-wa:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Gold Review CTA Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "High-visibility Google 5-star review callout with accessible navy text on gold gradient.",
+      "html": "<button type=\"button\" class=\"ds-btn-gold\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><span>Rate 5 on Google</span></button>",
+      "css": ".ds-btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 11px 18px; border-radius: 12px; border: 1px solid rgba(180, 83, 9, 0.28); background: linear-gradient(135deg, #F3C465 0%, #E5A93B 100%); color: #0B192C; font-family: inherit; font-size: 0.9rem; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(11, 25, 44, 0.14); transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease, box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-gold:hover { filter: brightness(0.98); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(11, 25, 44, 0.2); } .ds-btn-gold:focus-visible { outline: 2.5px solid #C88A2E; outline-offset: 2px; } .ds-btn-gold:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Navy Institutional Button",
+      "kind": "button",
+      "refersTo": "button-navy",
+      "description": "High-authority action button for phone call, directions, and counter actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-navy\">Call 9419256218</button>",
+      "css": ".ds-btn-navy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 11px 18px; border-radius: 12px; border: 1px solid transparent; background: #0B192C; color: #FFFFFF; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(11, 25, 44, 0.18); transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-navy:hover { background: #142B47; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(11, 25, 44, 0.26); } .ds-btn-navy:focus-visible { outline: 2.5px solid #C88A2E; outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Pill Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Category and quick-amount selector pill with navy selected fill.",
+      "html": "<div style=\"display:flex;gap:8px;\"><button type=\"button\" class=\"ds-chip ds-chip-active\">All Services</button><button type=\"button\" class=\"ds-chip\">Aadhaar</button></div>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 15px; border-radius: 999px; border: 1px solid #E5DFD3; background: #FAF9F6; color: #526071; font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, color 180ms ease, border-color 180ms ease; } .ds-chip:hover { border-color: #0B192C; color: #0B192C; } .ds-chip-active { background: #0B192C; color: #FFFFFF; border-color: #0B192C; box-shadow: 0 4px 14px rgba(11, 25, 44, 0.16); } .ds-chip:focus-visible { outline: 2.5px solid #C88A2E; outline-offset: 2px; }"
+    },
+    {
+      "name": "Service Directory Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Flat crisp white card on cream paper opening an interactive readiness checklist.",
+      "html": "<button type=\"button\" class=\"ds-svc-card\"><div class=\"ds-svc-tag\">UIDAI Center</div><div class=\"ds-svc-title\">Biometric Aadhaar Update</div><div class=\"ds-svc-cta\">View Checklist →</div></button>",
+      "css": ".ds-svc-card { width: 100%; text-align: left; background: #FFFFFF; border: 1px solid #E5DFD3; border-radius: 15px; padding: 18px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-svc-card:hover { transform: translateY(-2px); border-color: rgba(11, 25, 44, 0.25); box-shadow: 0 12px 28px rgba(11, 25, 44, 0.08); } .ds-svc-card:focus-visible { outline: 2.5px solid #C88A2E; outline-offset: 2px; } .ds-svc-tag { align-self: flex-start; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FDF6E7; color: #8B5712; border: 1px solid rgba(200, 138, 46, 0.4); } .ds-svc-title { font-size: 0.98rem; font-weight: 700; color: #0B192C; } .ds-svc-cta { font-size: 0.8rem; font-weight: 700; color: #0F766E; }"
+    },
+    {
+      "name": "Directory Search Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Accessible search and UPI amount field on heirloom cream surface with gold focus ring.",
+      "html": "<input type=\"search\" class=\"ds-input\" placeholder=\"Search Aadhaar, SPARSH, PAN, LIC...\" />",
+      "css": ".ds-input { width: 100%; height: 48px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid #E5DFD3; background: #FAF9F6; color: #0F172A; font-family: inherit; font-size: 0.94rem; font-weight: 500; transition: border-color 180ms ease, box-shadow 180ms ease; } .ds-input::placeholder { color: #526071; opacity: 1; } .ds-input:focus-visible { outline: 2.5px solid #C88A2E; outline-offset: 2px; border-color: #C88A2E; }"
+    },
+    {
+      "name": "Verified Shield Brand Lockup",
+      "kind": "nav",
+      "refersTo": "button-outline",
+      "description": "Clean faceted navy shield mark beside full brand name and Instagram-style verified checkmark.",
+      "html": "<div class=\"ds-brand\"><svg width=\"36\" height=\"36\" viewBox=\"0 0 64 64\" style=\"border-radius:10px;\"><rect width=\"64\" height=\"64\" fill=\"#0B192C\"/><path d=\"M32 7L53 15.5V31.5C53 44.5 44 54.8 32 58C20 54.8 11 44.5 11 31.5V15.5L32 7Z\" fill=\"#13294B\" stroke=\"#E5A93B\" stroke-width=\"2.6\"/><path d=\"M21 41V22.5L32 33L43 22.5V41\" stroke=\"#FFFFFF\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-brand-name\">Munna CSC Khour</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\"><path fill=\"#0095F6\" d=\"M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z\"/><path fill=\"#FFFFFF\" d=\"M10.54 16.2a.9.9 0 0 1-.64-.26l-2.6-2.6a.9.9 0 1 1 1.27-1.27l1.96 1.96 4.9-4.9a.9.9 0 1 1 1.27 1.27l-5.53 5.54a.9.9 0 0 1-.63.26z\"/></svg></div>",
+      "css": ".ds-brand { display: inline-flex; align-items: center; gap: 9px; padding: 6px 10px; background: #FAF9F6; } .ds-brand-name { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 1rem; color: #0B192C; white-space: nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Civic Gold Sanctuary",
+    "overview": "Munna CSC Khour translates the atmosphere of a trusted Indian civic desk into a quiet, heirloom-warm digital system. Cream ledger paper (`#FAF9F6`) reduces screen glare while deep sovereign navy (`#0B192C`) establishes official authority for Aadhaar, SPARSH defence pension, and LIC transactions. Gold highlights stay disciplined—reserved strictly for seals, verification accents, the `M` shield border, and the primary Google 5-star review callout—while institutional WhatsApp green (`#15803D`) anchors immediate counter contact.\n\nEvery structural pattern prioritizes certainty under stressful civic errands: citizens can check exact documents in English or Hindi before visiting, step smoothly across symmetric button grids on small Android phones without header title clipping, generate centered exact-amount SBI UPI QR codes offline, or print a zero-waste A4 reference sheet for the physical desk.",
+    "keyCharacteristics": [
+      "Warm heirloom paper surfaces anchored by deep navy civic bands",
+      "Bilingual English + Devanagari typographic harmony with fluid mobile clamping",
+      "Crisp geometric alignment across responsive 2-column button grids and centered QR frames",
+      "High-contrast (>= 4.5:1) amber (#8B5712) and emerald labels on light backgrounds",
+      "Hardware back-gesture (popstate) safe drawers paired with subtle eased motion (cubic-bezier(0.22, 1, 0.36, 1))"
+    ],
+    "rules": [
+      {
+        "name": "The Accessible Gold Rule",
+        "body": "Never place bright yellow-gold (#E5A93B or #F4C46B) as text on white or cream backgrounds; always pair #8B5712 (colors.gold-text-aa) on light paper and reserve #E5A93B/#F4C46B for dark navy surfaces or dark-ink button fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Action Green Rule",
+        "body": "#15803D belongs only to WhatsApp contact and completed readiness verification states so green always reads as human response or ready.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero-Ellipsis Header Rule",
+        "body": "\"Munna CSC Khour\" and \"SBI • Dynamic UPI\" use fluid clamp() scaling and compact action controls below 640px so the brand identity never truncates with ... on 360px viewports.",
+        "section": "typography"
+      },
+      {
+        "name": "The Balance Wrap Rule",
+        "body": "Multi-word floating titles and modal headings apply text-wrap: balance and text-wrap: pretty on captions to eliminate orphan single-word lines.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Canvas Rule",
+        "body": "Standard directory service cards rest flat (#FFFFFF + 1px solid #E5DFD3) directly on #FAF9F6 cream without card-inside-card outer wrappers; shadows engage smoothly on hover or hero focal frames.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep 44x44px minimum touch targets on every button, close icon, chip, and list button under 860px.",
+      "Do preserve The Accessible Gold Rule (#8B5712 ink on light paper; #0B192C ink on gold CTA fills).",
+      "Do center every QR barcode mathematically (offset = Math.round((size - cellSize * count) / 2)) and in CSS (margin: 0 auto flex-centered frame) across desktop, mobile, fullscreen, and A4 screens.",
+      "Do synchronize every visible string, placeholder, toast, and dynamic CTA across both en and hi dictionaries and pass ?lang= between pages.",
+      "Do bump asset query tags (?v=N) and sw.js CACHE_NAME whenever icons or core assets change."
+    ],
+    "donts": [
+      "Don't truncate \"Munna CSC Khour\" or \"SBI • Dynamic UPI\" with text-overflow: ellipsis on narrow 360px viewports.",
+      "Don't add overlapping status badges onto the header shield SVG next to the adjacent blue verified badge.",
+      "Don't wrap service item grids inside redundant card-in-card outer boxes on #FAF9F6.",
+      "Don't apply fixed A4 pixel/mm min-height to .poster inside @media screen (keep 272mm strictly inside @media print).",
+      "Don't re-show the floating PWA install popup (#installBanner) inside standalone mode, or use colored neon CSS glow shadows."
+    ]
+  }
+}

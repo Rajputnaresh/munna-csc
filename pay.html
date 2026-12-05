@@ -1228,6 +1228,14 @@
         if (dict[k]) el.setAttribute("placeholder", dict[k]);
       });
       document.getElementById("langToggleText").textContent = dict.toggleBtn;
+      document.getElementById("langToggle").setAttribute("aria-label", currentLang === "hi" ? "Switch language to English" : "भाषा हिंदी में बदलें");
+      document.querySelectorAll('a[href^="index.html"], a[href^="poster.html"]').forEach((link) => {
+        try {
+          const url = new URL(link.getAttribute("href"), window.location.origin);
+          url.searchParams.set("lang", currentLang);
+          link.setAttribute("href", url.pathname.replace(/^\//, "") + url.search + url.hash);
+        } catch (_) {}
+      });
       updateQR();
     }
 
