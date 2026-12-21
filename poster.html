@@ -8,7 +8,8 @@
   <meta name="theme-color" content="#0B192C" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <style>
     @page { size: A4 portrait; margin: 10mm; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -408,7 +409,7 @@
           <div class="qr-hi">BHIM • GPay • PhonePe • Paytm</div>
           <div class="qr-meta qr-meta--navy">SBIBHIM...5412@sbipay</div>
         </div>
-        <img width="96" height="96" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3DSBIBHIM.INSTANT60130926539525412%40sbipay%26pn%3DMunna%2520CSC%2520Khour%26cu%3DINR%26tn%3DMunna%2520CSC%2520Payment%26mode%3D01%26orgid%3D180080%26purpose%3D00" alt="SBI UPI QR" />
+        <img width="96" height="96" data-qr="upi://pay?pa=SBIBHIM.INSTANT60130926539525412@sbipay&pn=Munna%20CSC%20Khour&cu=INR&tn=Munna%20CSC%20Payment&mode=01&orgid=180080&purpose=00" alt="SBI UPI QR" />
       </div>
 
       <div class="qr-box">
@@ -417,7 +418,7 @@
           <div class="qr-hi">प्रिंट या फॉर्म के लिए फाइल भेजें</div>
           <div class="qr-meta">+91 9419256218</div>
         </div>
-        <img width="96" height="96" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/919419256218" alt="WhatsApp QR" />
+        <img width="96" height="96" data-qr="https://wa.me/919419256218" alt="WhatsApp QR" />
       </div>
 
       <div class="qr-box">
@@ -426,7 +427,7 @@
           <div class="qr-hi">लोकेशन और रिव्यू के लिए स्कैन करें</div>
           <div class="qr-meta qr-meta--navy">Munna CSC, Khour</div>
         </div>
-        <img width="96" height="96" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://share.google/CBUksULEj8CdGu1ei" alt="Google Maps QR" />
+        <img width="96" height="96" data-qr="https://share.google/CBUksULEj8CdGu1ei" alt="Google Maps QR" />
       </div>
     </section>
 
@@ -438,7 +439,32 @@
       <a class="foot-phone" href="tel:+919419256218">9419256218</a>
     </footer>
   </main>
+  <script src="assets/qrcode.min.js"></script>
   <script>
+    document.querySelectorAll("img[data-qr]").forEach((img) => {
+      if (typeof qrcode !== "function") return;
+      const qr = qrcode(0, "M");
+      qr.addData(img.getAttribute("data-qr"));
+      qr.make();
+      const count = qr.getModuleCount();
+      const size = 200;
+      const cell = Math.max(1, Math.floor((size - 16) / count));
+      const offset = Math.round((size - cell * count) / 2);
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#0B192C";
+      for (let r = 0; r < count; r++) {
+        for (let col = 0; col < count; col++) {
+          if (qr.isDark(r, col)) ctx.fillRect(offset + col * cell, offset + r * cell, cell, cell);
+        }
+      }
+      img.src = c.toDataURL("image/png");
+    });
+
     document.getElementById("posterBackBtn")?.addEventListener("click", (e) => {
       try {
         if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
