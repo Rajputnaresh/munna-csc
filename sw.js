@@ -1,4 +1,4 @@
-const CACHE_NAME = "munna-csc-v8";
+const CACHE_NAME = "munna-csc-v9";
 
 const APP_SHELL = [
   "./",
@@ -20,7 +20,9 @@ const APP_SHELL = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(APP_SHELL.map((asset) => cache.add(asset)))
+    ).then(() => self.skipWaiting())
   );
 });
 
@@ -39,19 +41,30 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/") {
+  const isHtml = request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/";
+
+  if (isHtml) {
+    // Stale-While-Revalidate: serve cached HTML instantaneously (<10ms, never hangs on slow/down origin)
+    // while refreshing silently in background for the next visit.
     event.respondWith(
-      fetch(request)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(request, { ignoreSearch: true }).then((cached) => {
+          const networkUpdate = fetch(request)
+            .then((res) => {
+              if (res && res.status === 200) {
+                cache.put(request, res.clone());
+              }
+              return res;
+            })
+            .catch(() => null);
+
+          if (cached) {
+            event.waitUntil(networkUpdate);
+            return cached;
           }
-          return res;
+          return networkUpdate.then((res) => res || cache.match("./index.html", { ignoreSearch: true }));
         })
-        .catch(() =>
-          caches.match(request, { ignoreSearch: true }).then((cached) => cached || caches.match("./index.html"))
-        )
+      )
     );
     return;
   }
