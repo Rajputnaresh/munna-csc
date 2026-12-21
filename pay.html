@@ -1523,34 +1523,25 @@
       }
     }
 
-    async function copyCardBlobToClipboard(blob) {
-      if (blob && navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
+    async function copyCardBlobToClipboard(blobOrPromise) {
+      if (blobOrPromise && navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
         try {
-          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blobOrPromise })]);
           return true;
         } catch (_) {}
       }
       return false;
     }
 
-    async function openWaShareModal(state, triggerEl) {
+    function openWaShareModal(state, triggerEl) {
       waShareState = state;
       lastWaShareTrigger = triggerEl || document.getElementById("waRequestBtn");
       waShareImg.src = state.dataUrl;
       waOpenChatBtn.href = state.waUrl;
-      const canNativeFileShare = Boolean(navigator.share && navigator.canShare && state.file && navigator.canShare({ files: [state.file] }));
-      waNativeShareBtn.style.display = canNativeFileShare ? "inline-flex" : "none";
-
-      const copied = await copyCardBlobToClipboard(state.blob);
-      if (copied) {
-        waShareHint.textContent = currentLang === "hi"
-          ? "QR कार्ड फोटो क्लिपबोर्ड में कॉपी हो गई है! नीचे 'WhatsApp खोलें' दबाएं और चैट में Paste (Ctrl+V / Cmd+V) करें।"
-          : "QR Card image copied to clipboard! Tap 'Open WhatsApp & Paste QR' below and paste (Ctrl+V / Cmd+V) right inside chat.";
-      } else {
-        waShareHint.textContent = currentLang === "hi"
-          ? "WhatsApp लिंक में केवल टेक्स्ट खुलता है — 'QR PNG सेव करें' या 'QR फोटो कॉपी करें' दबाकर चैट में इमेज भेजें।"
-          : "WhatsApp links cannot auto-attach local files — tap 'Copy QR Image' or 'Save QR PNG' below, then attach inside chat.";
-      }
+      waNativeShareBtn.style.display = "none";
+      waShareHint.textContent = currentLang === "hi"
+        ? "QR फोटो क्लिपबोर्ड में कॉपी की जा रही है — 'WhatsApp खोलें' दबाकर चैट में Paste (Ctrl+V / Cmd+V) करें या PNG सेव करें।"
+        : "Copying QR card image — tap 'Open WhatsApp & Paste QR' below and paste (Ctrl+V / Cmd+V) in chat, or save the PNG.";
 
       if (!waShareHasHistory) {
         try {
@@ -1562,11 +1553,31 @@
       waShareOverlay.classList.add("open");
       waShareOverlay.setAttribute("aria-hidden", "false");
       requestAnimationFrame(() => waOpenChatBtn.focus());
+
+      // Synchronous ClipboardItem promise inside click preserves Safari/Chrome gesture token
+      copyCardBlobToClipboard(state.blobPromise).then((copied) => {
+        if (waShareState !== state) return;
+        waShareHint.textContent = copied
+          ? (currentLang === "hi"
+              ? "QR कार्ड फोटो क्लिपबोर्ड में कॉपी हो गई है! नीचे 'WhatsApp खोलें' दबाएं और चैट में Paste (Ctrl+V / Cmd+V) करें।"
+              : "QR Card image copied to clipboard! Tap 'Open WhatsApp & Paste QR' below and paste (Ctrl+V / Cmd+V) right inside chat.")
+          : (currentLang === "hi"
+              ? "WhatsApp लिंक में केवल टेक्स्ट खुलता है — 'QR PNG सेव करें' या 'सीधे शेयर शीट से फोटो भेजें' दबाकर इमेज भेजें।"
+              : "WhatsApp links cannot auto-attach local files — tap 'Save QR PNG' or 'Send Image Directly' below to send the QR photo.");
+      });
+
+      state.blobPromise.then((blob) => {
+        if (!blob || waShareState !== state) return;
+        state.blob = blob;
+        state.file = new File([blob], state.filename, { type: "image/png" });
+        const canNativeFileShare = Boolean(navigator.share && navigator.canShare?.({ files: [state.file] }));
+        waNativeShareBtn.style.display = canNativeFileShare ? "inline-flex" : "none";
+      });
     }
 
     waCopyImgBtn.addEventListener("click", async () => {
       if (!waShareState) return;
-      const ok = await copyCardBlobToClipboard(waShareState.blob);
+      const ok = await copyCardBlobToClipboard(waShareState.blob || waShareState.blobPromise);
       if (ok) {
         showToast(currentLang === "hi" ? "QR फोटो कॉपी हुई — WhatsApp में Paste करें!" : "QR image copied — paste directly in WhatsApp!");
       } else {
@@ -1581,15 +1592,13 @@
       showToast(currentLang === "hi" ? "QR PNG डाउनलोड हुई!" : "Branded Payment QR PNG downloaded!");
     });
 
-    waNativeShareBtn.addEventListener("click", async () => {
+    waNativeShareBtn.addEventListener("click", () => {
       if (!waShareState?.file || !navigator.share) return;
-      try {
-        await navigator.share({
-          files: [waShareState.file],
-          title: "Munna CSC Khour — UPI QR",
-          text: waShareState.msg
-        });
-      } catch (_) {}
+      navigator.share({
+        files: [waShareState.file],
+        title: "Munna CSC Khour — UPI QR",
+        text: waShareState.msg
+      }).catch(() => {});
     });
 
     closeWaShareBtn.addEventListener("click", () => closeWaShareModal());
@@ -1597,7 +1606,7 @@
       if (e.target === waShareOverlay) closeWaShareModal();
     });
 
-    document.getElementById("waRequestBtn").addEventListener("click", async (e) => {
+    document.getElementById("waRequestBtn").addEventListener("click", (e) => {
       const triggerEl = e.currentTarget;
       clearPayError();
       const rawPhone = custPhoneInput.value.replace(/\D/g, "");
@@ -1646,29 +1655,12 @@
       const filename = `munna-csc-upi-${amount > 0 ? amount : "qr"}.png`;
       const out = renderBrandedCardCanvas(uri, amount, tn);
       const dataUrl = out.toDataURL("image/png");
-      const blob = await new Promise((res) => out.toBlob(res, "image/png"));
-      const qrFile = blob ? new File([blob], filename, { type: "image/png" }) : null;
+      const blobPromise = new Promise((res) => out.toBlob(res, "image/png"));
       const waUrl = targetPhone
         ? `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`
         : `https://wa.me/?text=${encodeURIComponent(msg)}`;
 
-      // Mobile native share sheet passes image files directly when no specific phone target is set;
-      // on Desktop Chrome/Safari macOS canShare returns true but lacks WhatsApp share target or hangs.
-      const isMobileShare = Boolean(window.matchMedia?.("(pointer: coarse)")?.matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
-      if (isMobileShare && !targetPhone && qrFile && navigator.share && navigator.canShare?.({ files: [qrFile] })) {
-        try {
-          await navigator.share({
-            files: [qrFile],
-            title: "Munna CSC Khour — UPI QR",
-            text: msg
-          });
-          return;
-        } catch (err) {
-          if (err?.name === "AbortError") return;
-        }
-      }
-
-      await openWaShareModal({ canvas: out, dataUrl, blob, file: qrFile, filename, msg, waUrl }, triggerEl);
+      openWaShareModal({ canvas: out, dataUrl, blobPromise, blob: null, file: null, filename, msg, waUrl }, triggerEl);
     });
 
     // Copy UPI ID with Fallback
